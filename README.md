@@ -6,4 +6,4 @@ An offline learning game for two young Rangers (Navigator and Swift): fractions,
 - Install on Android: open the link in Chrome, then ⋮ → Install app. Works offline after the first visit.
 - Progress is saved on each phone only. No accounts, no ads, no data sent anywhere.
 
-Version 0.4 — Chapter 1 (The Whispering River). New Game gives fresh puzzles every time.
+Version 0.5 — Chapter 1 (The Whispering River) and Chapter 2 (The Orchid Canopy). New Game gives fresh puzzles every time.

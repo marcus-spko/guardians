@@ -103,7 +103,7 @@ label{font-weight:700;font-size:14px}
 .slot{width:62px;height:62px;border-radius:14px;border:3px dashed rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.4)}
 .row{display:flex;gap:8px}.row .btn{margin:6px 0}
 /* chess */
-.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:380px;margin:8px auto;border-radius:8px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.25);border:4px solid #6b4a2b}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:380px;margin:8px auto;border-radius:8px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.25);border:4px solid #6b4a2b}
 .sq{aspect-ratio:1/1;position:relative;padding:0;display:flex;align-items:center;justify-content:center}
 .sq.l{background:#f0d9b5}.sq.d{background:#b58863}
 .sq.sel{background:#f6e27a!important}.sq.last{box-shadow:inset 0 0 0 3px rgba(242,182,50,.9)}
@@ -112,8 +112,8 @@ label{font-weight:700;font-size:14px}
 .pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 1px #000}.pc.b{color:#1d1a17}
 .sq i{position:absolute;font-style:normal;font-size:9px;font-weight:700;opacity:.7}.sq .rk{left:2px;top:1px}.sq .fl{right:2px;bottom:0}
 /* 5x5 */
-.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:360px;margin:8px auto}
-.c5{aspect-ratio:1/1;border-radius:50%;position:relative;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#1d3b2a;padding:0}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:360px;margin:8px auto}
+.c5{min-width:0;overflow:hidden;aspect-ratio:1/1;border-radius:50%;position:relative;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#1d3b2a;padding:0}
 .c5.pad{background:#7cc47f;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
 .c5.goal{background:#c9a26b;border-radius:16px}
 .c5.trail{background:#b8e2a0}
@@ -186,6 +186,12 @@ table.rep{width:100%;border-collapse:collapse;font-size:14px}table.rep td,table.
 .pick.on{border-color:#f2b632;background:#fff3cf}
 .sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d8ccb0}
 .sw.on{box-shadow:0 0 0 4px #f2b632}
+.chapcard{display:block;width:100%;text-align:left;background:#fdf6e3;color:#2b2416;border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 4px 0 rgba(0,0,0,.2);border:3px solid #f2b632}
+.chapcard.locked{opacity:.55;border-color:#bbb}.chapcard .chn{font-size:12px;font-weight:800;color:#8a5a2e;letter-spacing:1px}.chapcard .cht{font-size:21px;font-weight:800}.chapcard .chs{font-size:14px;opacity:.8}.chapcard .chb{margin-top:6px;font-weight:800;color:#2e7d32}
+.beegrid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.beegrid .grp{background:rgba(255,255,255,.7);border-radius:10px;padding:4px 6px;font-size:18px;letter-spacing:-2px}
+.vine{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:10px 0;font-size:24px;font-weight:800}.vine span{background:#c8e6c9;border-radius:12px;padding:8px 10px;min-width:44px;text-align:center}.vine span.hole{background:#f2b632}.vine i{font-style:normal;color:#2e7d32}
+.dancecard{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}.dancecard span{background:#fff;border-radius:12px;padding:6px 8px;font-size:26px;position:relative}.dancecard small{position:absolute;top:1px;left:4px;font-size:10px;font-weight:800;color:#8a5a2e}
+.arrows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}.arrows button{font-size:30px;padding:10px 0;border-radius:16px;background:#fdf6e3;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .thaw{animation:thaw 2.2s ease forwards}
@@ -384,7 +390,7 @@ function showTitle(){
     <button class="btn primary" id="play">▶ Play</button>
     <button class="btn" id="jr">📖 Ranger Journal</button>
     ${G.avatar?'<button class="btn" id="avb">👕 My Ranger</button>':''}
-    ${G.progress.intro?'<button class="btn" id="ng">🔄 New Game (new puzzles)</button>':''}
+    ${G.progress.intro?`<button class="btn" id="ng">🔄 New Game · Chapter ${G.chap||1} (new puzzles)</button>`:''}
     <button class="btn ghost" id="gu">🔒 Grown-ups</button>
   </div>`;
   $('.title svg').classList.add('hero');
@@ -400,8 +406,9 @@ function play(){
   ensureDaily();
   if(!G.daily.ok){if(todayDuties().length===0){G.daily.ok=true;save();}else{showDuties();return;}}
   if(G.daily.secs>=limitSecs()){showRest();return;}
+  if(!G.avatar&&G.progress.intro){showAvatar(play);return;}
+  if((G.unlocked||1)>=2||chFreed(1)||(G.chap||1)>1){showChapters();return;}
   if(!G.progress.intro){showIntro();return;}
-  if(!G.avatar){showAvatar(showWorld);return;}
   showWorld();
 }
 function showDuties(){
@@ -460,12 +467,12 @@ function showIntro(){
 }
 
 /* ========== MAP ========== */
-const NODES={
+const NODES1={
   nav:[{id:'n1',ic:'🐒',lb:'Monkey Market',x:22,y:84,run:()=>pFruit()},{id:'n2',ic:'🗺️',lb:'Torn Map',x:72,y:68,run:()=>pMap()},{id:'n3',ic:'♟️',lb:'Stone Chess Table',x:27,y:48,run:()=>pChess1()}],
   swift:[{id:'s1',ic:'✨',lb:'Firefly Trail',x:22,y:84,run:()=>pFirefly()},{id:'s2',ic:'🪷',lb:'Lily Pad Pond',x:72,y:68,run:()=>pLily()},{id:'s3',ic:'🐜',lb:'Ant Highway',x:27,y:48,run:()=>pAnts()}]
 };
 const OPT=[{id:'riddle',ic:'🗿',lb:'Riddle Stone',x:83,y:89,need:null,run:()=>pRiddle()},{id:'twin',ic:'🪨',lb:'Twin Stone',x:13,y:65,need:0,run:()=>pTwin()},{id:'shrine',ic:'🏛️',lb:'Chess Shrine',x:80,y:43,need:1,run:()=>pShrine()}];
-function soloDone(){return NODES[G.role].every(n=>G.progress.done[n.id]);}
+function soloDone(){return CHP().nodes[G.role].every(n=>G.progress.done[n.id]);}
 function showMap(){showWorld();}
 
 /* ========== PUZZLE SHELL ========== */
@@ -473,7 +480,7 @@ function startPuzzle(id){PZ={id,hints:0,mist:0,t0:Date.now()};IN_PUZZLE=true;}
 function pzMiss(skill,item){if(PZ)PZ.mist++;logA(skill,item,false);}
 function finishPuzzle(force){IN_PUZZLE=false;let s=3;if(PZ.hints>=1)s--;if(PZ.hints>=4||PZ.mist>=4)s--;s=Math.max(1,s);if(force!=null)s=force;const p=G.progress.done[PZ.id];G.progress.done[PZ.id]={stars:Math.max(s,p?p.stars:0)};save();return s;}
 function shell(title,sub,body,o){
-  o=o||{};SCREEN='puzzle';
+  o=o||{};SCREEN='puzzle';{const t=$('.toast');if(t)t.remove();}
   app.innerHTML=`<div class="screen pz ${o.cls||''}" style="${o.bg?'background:'+o.bg:''}"><div class="pz-top"><button class="iconbtn back">‹</button><div class="pz-title"><b>${title}</b><span>${sub||''}</span></div><div class="clock" id="clock"></div></div><div class="pz-body">${body}</div>${o.hints?'<div class="pz-foot"><button class="btn ghost tip">💡 Kancil\'s Tip</button></div>':''}</div>`;
   $('.back').onclick=()=>{IN_PUZZLE=false;(o.onBack||showMap)();};
   if(o.hints){let used=0;$('.tip').onclick=()=>{const hs=o.hints();if(used>=hs.length){tipBubble("That's all my tips for this one. Take your time — you can do it!");return;}const h=hs[used];used++;if(PZ)PZ.hints++;if(typeof h==='object'){h.fx&&h.fx();tipBubble(h.t);}else tipBubble(h);};}
@@ -581,13 +588,13 @@ function genBoulders(){
     return{nums,t,expr};}
 }
 const FEATHER_SPOTS={f3:[[2,3],[10,3],[11,4],[1,6],[11,6],[2,7],[10,7]],f2:[[11,15],[11,11],[10,10],[11,13],[8,16],[9,10]],f1:[[10,21],[1,19],[11,22],[2,18],[10,18],[11,20],[9,23]]};
-function featherSpot(id){if(!sd())return null;return pick(RR('feather-'+id),FEATHER_SPOTS[id]);}
+function featherSpot(id){if(!sd())return null;return pick(RR('feather-'+id),CHP().spots[id]);}
 function halfA(seed){if(!seed)return{txt:'2/5 of 90',v:36,p:2,q:5,N:90};const r=RR('gateA',seed);for(;;){const q=ri(r,2,6),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const k=ri(r,3,20),v=p*k;if(v<10||v>99)continue;return{txt:`${p}/${q} of ${q*k}`,v,p,q,N:q*k};}}
 function halfB(seed){if(!seed)return{txt:'the number of ants in 8 rows of 9',v:72,a:8,b:9};const r=RR('gateB',seed);for(;;){const a=ri(r,2,9),b=ri(r,2,9);if(a*b<10)continue;return{txt:`the number of ants in ${a} rows of ${b}`,v:a*b,a,b};}}
 const TSY=['🌙','⭐','🍃','💧','🔥','🌸'];
 function twinHalf(seed,role){if(!seed)return role==='nav'?['🌙','⭐']:['🍃','💧'];return shuffle(TSY.slice(),RR('twin-'+role,seed)).slice(0,2);}
 /* Team Link: each phone has its own Ranger Code (its seed + a check digit that depends on the role) */
-function rangerCode(seed,role){const s=String(seed||0).padStart(3,'0');return s+((+s[0]*3+ +s[1]*7+ +s[2]*9+(role==='nav'?4:0))%10);}
+function rangerCode(seed,role){const s=String(seed||0).padStart(3,'0');return s+((+s[0]*3+ +s[1]*7+ +s[2]*9+(role==='nav'?4:0)+(G&&G.chap||1)*3)%10);}
 function parseCode(v,role){if(!/^\d{4}$/.test(v))return null;const s=+v.slice(0,3);return rangerCode(s,role)===v?s:null;}
 function validLink(){return !!(G.link&&G.link.mine===sd());}
 function navSeed(){return isNav()?sd():G.link.partner;}
@@ -757,7 +764,7 @@ function treasureWin(id,name,emoji){G.progress.treasures[id]=true;save();sfx('wi
   app.innerHTML=`<div class="screen story" style="background:${BG.river}"><div class="scene" style="flex-direction:column"><div style="font-size:90px">${emoji}</div><h2 style="color:#fff">Secret treasure found!</h2><p style="color:#f2d27a;font-weight:700;font-size:20px">${name}</p><p class="small" style="color:#fff">Saved in your Ranger Journal.</p></div><button class="btn primary" id="nx">Back to the map ▸</button></div>`;$('#nx').onclick=showMap;}
 function pRiddle(){
   startPuzzle('riddle');
-  const nav=isNav();const Q=genRiddle();
+  const nav=isNav();const Q=G.chap===2?genRiddle2():genRiddle();
   shell('Riddle Stone','Secret side quest',`<div class="dlg" style="margin:10px 0"><div class="portrait" style="font-size:44px;display:flex;align-items:center;justify-content:center">🗿</div><div class="bubble"><div class="who">Riddle Stone</div>${Q.q}</div></div><div id="np"></div>${nav?'<p class="small center">Use the / key to write a fraction, like 3/4.</p>':''}`,{hints:()=>Q.h,bg:BG.stone});
   const win=()=>{IN_PUZZLE=false;flash(true,'The stone opens!',()=>treasureWin('riddle','Riddle Pearl','🔮'));};
   numpad($('#np'),{max:4,slash:nav,onSubmit:(v,clr)=>{
@@ -770,8 +777,8 @@ function pRiddle(){
 function pShrine(){
   startPuzzle('shrine');
   const win=()=>{IN_PUZZLE=false;treasureWin('shrine','Crystal Pawn','💠');};
-  if(isNav()){const C=genChess('shrineN');mate2(C.P,'Chess Shrine','Secret side quest · Mate in 2',win,C.h,'mate2');}
-  else{const C=genChess('shrineS');mate1(C.P,'Chess Shrine','Secret side quest · Mate in 1',win,C.h,'mate1');}
+  if(isNav()){const C=G.chap===2?genChess2('shrineN'):genChess('shrineN');mate2(C.P,'Chess Shrine','Secret side quest · Mate in 2',win,C.h,'mate2');}
+  else{const C=G.chap===2?genChess2('shrineS'):genChess('shrineS');mate1(C.P,'Chess Shrine','Secret side quest · Mate in 1',win,C.h,'mate1');}
 }
 function pTwin(){
   if(!validLink()){teamLink(pTwin,showMap,'Twin Stone · Link');return;}
@@ -833,7 +840,7 @@ function gateLock(){
   numpad($('#np'),{max:4,label:'Unlock the Moon Gate 🌙',onSubmit:(v,clr)=>{if(v===code){logA('team','gate code',true);gateWin();}else{pzMiss('team','gate code');flash(false,v.length<4?'The code has 4 digits.':'The lock won\'t turn. Check both halves together!');clr();}}});
 }
 function gateWin(){
-  const s=finishPuzzle();G.progress.tarsi=true;
+  const s=finishPuzzle();G.progress.tarsi=true;G.unlocked=Math.max(G.unlocked||1,2);
   G.stats=G.stats||{adv:0,best:0};G.stats.adv++;const tot=Object.values(G.progress.done).reduce((a,d)=>a+(d.stars||0),0);G.stats.best=Math.max(G.stats.best||0,tot);save();
   story([
     {who:'narr',art:ART.gate,text:'Click… click… CLUNK. The Moon Gate swings open, and silver light pours out. The Grey Mist melts away!'},
@@ -847,7 +854,7 @@ function gateWin(){
 }
 
 /* ========== WORLD: walk around the Whispering River (v0.3) ========== */
-const WMAP=[
+const WMAP1=[
 "hhhhhhhhhhhhh",
 "hhhhh#G#hhhhh",
 "h#####C#####h",
@@ -874,7 +881,7 @@ const WMAP=[
 "##.,..=..,.##",
 "###...@...###",
 "hhhhhhhhhhhhh"];
-const WW=13,WH=WMAP.length,STEP_T=0.17;
+let WMAP=WMAP1,WW=13,WH=WMAP1.length;const STEP_T=0.17;
 const NODE_ART={nav:['mira','map','board'],swift:['firefly','pond','ant']};
 const NODE_NAME={nav:['Mira the Monkey','the Torn Map','the Stone Chess Table'],swift:['the Firefly Lanterns','the Lily Pad Pond','Chief Ant']};
 const SKINS=['#f6d2b5','#e8b48f','#c98e62','#8d5a3b'];
@@ -882,12 +889,14 @@ const SHIRTS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#fdd835'];
 let W=null;
 const IMG={};
 function svgImg(svg){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));return i;}
-function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond'].forEach(k=>IMG[k]=svgImg(ART[k]()));IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.ok=true;}
-function mistOpen(id){const d=G.progress.done,n=NODES[G.role];return id==='A'?!!d[n[0].id]:id==='B'?!!G.progress.boulder:soloDone();}
+function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond','pip','nuri','nest','bee','statue','gecko'].forEach(k=>IMG[k]=svgImg(ART[k]()));IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.cendra=svgImg(ART.cendra(false));IMG.cendraF=svgImg(ART.cendra(true));IMG.ok=true;}
+function mistOpen(id){const d=G.progress.done,n=CHP().nodes[G.role];return id==='A'?!!d[n[0].id]:id==='B'?!!G.progress.boulder:soloDone();}
 function worldBuild(){
-  const base=[],objs=[],boulders=[],plates=[],feathers=[];let start=null,bi=0;const nums=[5,7,4];
+  WMAP=CHP().map;WW=WMAP[0].length;WH=WMAP.length;const canopy=CHP().style==='canopy';
+  const base=[],objs=[],boulders=[],plates=[],feathers=[];let start=null,bi=0;const nums=[5,7,4,3];
   for(let y=0;y<WH;y++){base.push([]);for(let x=0;x<WW;x++){const c=WMAP[y][x];
-    let b='grass';if(c==='#')b='tree';else if(c==='h'||c==='G')b='hill';else if(c==='~')b='water';else if(c==='b'||c==='B')b='bridge';else if(c==='='||c==='A'||c==='C')b='path';else if(c===',')b='flower';
+    let b='grass';if(canopy){b='deck';if(c==='v'||c==='G')b='void';else if(c==='#')b='foliage';else if(c==='='||'ABC'.includes(c))b='rope';else if(c==='H')b='hidden';else if(c==='o')b='orchid';}
+    else{if(c==='#')b='tree';else if(c==='h'||c==='G')b='hill';else if(c==='~')b='water';else if(c==='b'||c==='B')b='bridge';else if(c==='='||c==='A'||c==='C')b='path';else if(c===',')b='flower';}
     base[y].push(b);
     if(c==='G')objs.push({k:'gate',x,y,solid:true});
     if('ABC'.includes(c))objs.push({k:'mist',id:c,x,y});
@@ -902,50 +911,41 @@ function worldBuild(){
     if(c==='F')feathers.push({x,y});
     if(c==='@')start={x,y};
   }}
-  objs.push({k:'tarsi',x:5,y:3,solid:true,show:()=>G.progress.tarsi});
-  feathers.sort((a,b)=>a.y-b.y);['f3','f2','f1'].forEach((id,i)=>feathers[i].id=id);
-  const BG0=genBoulders();boulders.forEach((b,i)=>b.n=BG0.nums[i]);
-  feathers.forEach(f=>{const sp=featherSpot(f.id);if(sp){f.x=sp[0];f.y=sp[1];}});
+  objs.push({k:'guardian',x:5,y:3,solid:true,show:()=>G.progress.tarsi});
+  if(feathers.length){feathers.sort((a,b)=>a.y-b.y);['f3','f2','f1'].forEach((id,i)=>feathers[i].id=id);feathers.forEach(f=>{const sp=featherSpot(f.id);if(sp){f.x=sp[0];f.y=sp[1];}});}
+  else ['f1','f2','f3'].forEach(id=>{const sp=featherSpot(id);if(sp)feathers.push({id,x:sp[0],y:sp[1]});});
+  const CR=CHP().crates();boulders.forEach((b,i)=>{b.f=CR.vals[i];b.n=flab(CR.vals[i]);});
   if(G.progress.bpos)G.progress.bpos.forEach((p,i)=>{boulders[i].x=p[0];boulders[i].y=p[1];});
-  return{base,objs,boulders,plates,feathers,start};
+  return{base,objs,boulders,plates,feathers,start,cr:CR};
 }
-function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];return b==='tree'||b==='hill'||b==='water';}
+function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];if(b==='hidden')return !(G.progress.rev&&G.progress.rev[x+','+y]);return b==='tree'||b==='hill'||b==='water'||b==='void'||b==='foliage';}
 function solidAt(x,y){for(const o of W.objs){if(o.x!==x||o.y!==y)continue;if(o.k==='mist'){if(!mistOpen(o.id))return o;}else if(o.solid&&(!o.show||o.show()))return o;}for(const b of W.boulders)if(b.x===x&&b.y===y)return b;return null;}
 function walkable(x,y){return !baseBlocked(x,y)&&!solidAt(x,y);}
-function objective(){
-  const n=NODES[G.role],d=G.progress.done,nm=NODE_NAME[G.role];
-  if(!d[n[0].id])return `Find ${nm[0]} near the start and help them.`;
-  if(!d[n[1].id])return `The Mist has cleared! Go north and find ${nm[1]}.`;
-  if(!G.progress.boulder)return 'Mist is blocking the bridge! Read the old sign, then push two number boulders onto the stone plates.';
-  if(!d[n[2].id])return `Cross the bridge and find ${nm[2]} in the northern woods.`;
-  if(!d.coop)return 'Your clues are ready! Sit with your partner and walk to the Moon Gate at the very top.';
-  return 'Tarsi is free! Look for secret treasures, or wait for Chapter 2.';
-}
-function boulderTarget(){return genBoulders().t;}
-function signText(){return `<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>${genBoulders().expr}</b>. Then the Mist on the bridge will lift."`;}
+function objective(){return CHP().objective();}
+function signText(){return CHP().sign();}
 function interact(o){
   const p=W.p;G.world={x:p.x,y:p.y,dir:p.dir};save();
-  const n=NODES[G.role],d=G.progress.done;
+  const n=CHP().nodes[G.role],d=G.progress.done;
   switch(o.k){
-    case 'node':{if(o.i>0&&!d[n[o.i-1].id]){toast(`Help ${NODE_NAME[G.role][o.i-1]} first!`);return;}if(o.i===2&&!G.progress.boulder){toast('Clear the Mist on the bridge first.');return;}W.stop();sfx('tap');n[o.i].run();return;}
-    case 'gate':if(!soloDone()){toast('The Moon Gate is sealed. Find your three clues first.');return;}W.stop();sfx('tap');pGate();return;
-    case 'mist':toast(o.id==='A'?`The Mist is too thick! Help ${NODE_NAME[G.role][0]} first.`:o.id==='B'?'A wall of Mist covers the bridge. Maybe the stone plates nearby can clear it…':'Thick Mist hides the Moon Gate. Finish your three places first.',3000);return;
+    case 'node':{if(o.i>0&&!d[n[o.i-1].id]){toast(`Help ${CHP().nn[G.role][o.i-1]} first!`);return;}if(o.i===2&&!G.progress.boulder){toast(G.chap===2?'Get the rope lift working first.':'Clear the Mist on the bridge first.');return;}W.stop();sfx('tap');n[o.i].run();return;}
+    case 'gate':if(!soloDone()){toast(`The ${CHP().gateName} is sealed. Find your three clues first.`);return;}W.stop();sfx('tap');CHP().gate();return;
+    case 'mist':toast(CHP().mist(o.id),3000);return;
     case 'shrine':if(G.progress.treasures.shrine){toast('💎 You already found the Crystal Pawn here!');return;}W.stop();pShrine();return;
     case 'twin':if(G.progress.treasures.twin){toast('💎 You already found the Silver Leaf here!');return;}W.stop();pTwin();return;
     case 'riddle':if(G.progress.treasures.riddle){toast('💎 You already found the Riddle Pearl here!');return;}W.stop();pRiddle();return;
     case 'kancil':tipBubble(fill('{name}! '+objective()),'kancil');return;
     case 'sign':tipBubble(signText(),'sign');return;
-    case 'tarsi':tipBubble('Thank you for freeing me, Rangers! My Night Eyes see eleven more Guardians waiting…','tarsi');return;
+    case 'guardian':tipBubble(CHP().guardTalk,CHP().gArt);return;
   }
 }
 function checkPlates(){
   const on=W.boulders.filter(b=>W.plates.some(p=>p.x===b.x&&p.y===b.y));
   if(on.length<2)return;
-  const sum=on[0].n+on[1].n,t=boulderTarget();
-  if(sum===t){G.progress.boulder=true;G.progress.bpos=W.boulders.map(b=>[b.x,b.y]);logA(isNav()?'frac':'mult',genBoulders().expr+' (boulders)',true);save();sfx('win');toast('✨ The plates glow! The Mist on the bridge melts away!',3500);W.fade=1;}
-  else{logA(isNav()?'frac':'mult',genBoulders().expr+' (boulders)',false);sfx('bad');toast(`The plates add up to ${sum}. The Mist doesn't move… Try other boulders!`,3200);}
+  const CR=W.cr,sum=fadd(on[0].f,on[1].f),it=CR.expr+' (balance)',skill=isNav()?'frac':(G.chap===1?'mult':'add');
+  if(feq(sum,CR.t)){G.progress.boulder=true;G.progress.bpos=W.boulders.map(b=>[b.x,b.y]);logA(skill,it,true);save();sfx('win');toast(G.chap===2?'✨ The pans balance! The rope lift creaks to life!':'✨ The plates glow! The Mist on the bridge melts away!',3500);}
+  else{logA(skill,it,false);sfx('bad');toast(`They add up to ${flab(sum)}, not ${CR.expr}. Nothing happens… Try other ${CHP().crateWord.toLowerCase()}!`,3200);}
 }
-function resetBoulders(){if(G.progress.boulder)return;W.boulders.forEach(b=>{b.x=b.sx;b.y=b.sy;b.ax=null;});sfx('tap');toast('Boulders are back where they started.');}
+function resetBoulders(){if(G.progress.boulder)return;W.boulders.forEach(b=>{b.x=b.sx;b.y=b.sy;b.ax=null;});sfx('tap');toast(CHP().crateWord+' are back where they started.');}
 function tryStep(dx,dy){
   const p=W.p;p.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';
   const nx=p.x+dx,ny=p.y+dy;
@@ -967,7 +967,7 @@ function tryStep(dx,dy){
 function startMove(nx,ny){const p=W.p;p.from={x:p.x,y:p.y};p.x=nx;p.y=ny;p.mt=0;p.moving=true;}
 function arrive(){
   const p=W.p;p.moving=false;
-  const f=W.feathers.find(f=>f.x===p.x&&f.y===p.y&&!G.progress.treasures[f.id]);
+  const f=W.feathers.find(f=>f.x===p.x&&f.y===p.y&&!G.progress.treasures[f.id]&&(!CHP().hiddenFeathers||(G.progress.rev&&G.progress.rev[f.id])));
   if(f){G.progress.treasures[f.id]=true;save();sfx('sparkle');const n=['f1','f2','f3'].filter(k=>G.progress.treasures[k]).length;toast(`🪶 Golden Feather found! (${n}/3)`);}
   if(W.pushed){const b=W.pushed;W.pushed=null;checkPlates();}
   if(!W.path.length&&W.goal){const g=W.goal;W.goal=null;const dx=g.x-p.x,dy=g.y-p.y;if(Math.abs(dx)+Math.abs(dy)===1){p.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';const o=solidAt(g.x,g.y);if(o&&o.k!=='boulder')interact(o);}}
@@ -996,7 +996,9 @@ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();}
 function drawStatic(T,dpr){
   const cv=document.createElement('canvas');cv.width=WW*T*dpr;cv.height=WH*T*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const canopy=CHP().style==='canopy';
   for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const b=W.base[y][x],X=x*T,Y=y*T;
+    if(canopy){paintCanopy(c,b,x,y,X,Y,T);continue;}
     if(b==='water'||b==='bridge'){c.fillStyle='#4c9fd8';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=T*.04;c.beginPath();const o=hash(x,y)*T*.4;c.arc(X+T*.3+o,Y+T*.4,T*.14,Math.PI*1.1,Math.PI*1.9);c.stroke();}
     else if(b==='hill'){c.fillStyle='#93a882';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#a9bc97';ell(c,X+T*(.3+hash(x,y)*.4),Y+T*.6,T*.35,T*.18);}
     else{c.fillStyle=(x+y)%2?'#8fca6d':'#93ce71';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='#76b459';c.lineWidth=T*.035;for(let i=0;i<3;i++){const gx=X+T*hash(x*3+i,y),gy=Y+T*hash(x,y*3+i);c.beginPath();c.moveTo(gx,gy);c.lineTo(gx-T*.04,gy-T*.1);c.moveTo(gx,gy);c.lineTo(gx+T*.04,gy-T*.1);c.stroke();}}
@@ -1004,7 +1006,7 @@ function drawStatic(T,dpr){
     if(b==='flower'){[['#f48fb1',.25,.3],['#fff176',.7,.55],['#ffffff',.4,.75]].forEach(([col,fx,fy])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,X+T*fx+Math.cos(a)*T*.05,Y+T*fy+Math.sin(a)*T*.05,T*.04,T*.04);}c.fillStyle='#ffb300';ell(c,X+T*fx,Y+T*fy,T*.03,T*.03);});}
     if(b==='bridge'){c.fillStyle='#a8774a';c.fillRect(X+T*.12,Y,T*.76,T+1);c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=1;i<5;i++){c.beginPath();c.moveTo(X+T*.12,Y+i*T/5);c.lineTo(X+T*.88,Y+i*T/5);c.stroke();}c.fillStyle='#6b4423';c.fillRect(X+T*.08,Y,T*.06,T+1);c.fillRect(X+T*.86,Y,T*.06,T+1);}
   }
-  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='foliage'){paintFoliage(c,x,y,T);continue;}if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
     c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.55,Y+T*.85,T*.42,T*.16);
     c.fillStyle='#7b5233';rr(c,X+T*.42,Y+T*.5,T*.16,T*.38,T*.05);c.fill();
     c.fillStyle='#2f7a3a';ell(c,X+T*.5+j,Y+T*.42,T*.46,T*.4);c.fillStyle='#3f8f45';ell(c,X+T*.42+j,Y+T*.34,T*.32,T*.28);c.fillStyle='#5cae5c';ell(c,X+T*.36+j,Y+T*.26,T*.14,T*.11);}
@@ -1044,11 +1046,13 @@ function drawWorld(time){
   // water shimmer
   c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=T*.03;
   for(let y=Math.max(0,Math.floor(camY/T));y<Math.min(WH,Math.ceil((camY+vh)/T));y++)for(let x=0;x<WW;x++){if(W.base[y][x]!=='water')continue;const o=Math.sin(time*1.5+x*1.3+y)*T*.12;c.beginPath();c.moveTo(x*T+T*.2+o,y*T+T*.72);c.lineTo(x*T+T*.5+o,y*T+T*.72);c.stroke();}
+  // hidden planks revealed by Night Eyes
+  if(G.progress.rev)for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='hidden'&&G.progress.rev[x+','+y]){const X=x*T,Y=y*T;c.fillStyle='rgba(179,157,219,.35)';c.fillRect(X,Y,T,T);c.fillStyle='#b39ddb';for(let i=0;i<4;i++)c.fillRect(X+T*.18,Y+i*T/4+T*.04,T*.64,T*.15);c.strokeStyle='#ede7f6';c.lineWidth=T*.05;c.beginPath();c.moveTo(X+T*.14,Y);c.lineTo(X+T*.14,Y+T);c.moveTo(X+T*.86,Y);c.lineTo(X+T*.86,Y+T);c.stroke();}}
   // plates
   W.plates.forEach(pl=>{const on=W.boulders.some(b=>b.x===pl.x&&b.y===pl.y);c.fillStyle=G.progress.boulder?'#fff59d':on?'#cfd8dc':'#b0bec5';ell(c,pl.x*T+T/2,pl.y*T+T/2,T*.4,T*.3);c.strokeStyle=G.progress.boulder?'#ffd54f':'#78909c';c.lineWidth=T*.05;c.beginPath();c.ellipse(pl.x*T+T/2,pl.y*T+T/2,T*.4,T*.3,0,0,Math.PI*2);c.stroke();c.fillStyle='#78909c';c.font=`700 ${T*.22}px sans-serif`;c.textAlign='center';c.textBaseline='middle';if(!on)c.fillText('◇',pl.x*T+T/2,pl.y*T+T/2);});
   if(W.tapMark){W.tapMark.t+=1/60;if(W.tapMark.t>0.6)W.tapMark=null;else{c.strokeStyle=`rgba(255,255,255,${1-W.tapMark.t/0.6})`;c.lineWidth=T*.05;c.beginPath();c.ellipse(W.tapMark.x*T+T/2,W.tapMark.y*T+T*.7,T*.3*(1+W.tapMark.t),T*.14*(1+W.tapMark.t),0,0,Math.PI*2);c.stroke();}}
   // feathers
-  W.feathers.forEach(f=>{if(G.progress.treasures[f.id])return;const X=f.x*T+T/2,Y=f.y*T+T/2+Math.sin(time*2+f.x)*T*.04;c.save();c.translate(X,Y);c.rotate(-.5);c.fillStyle='#ffca28';ell(c,0,0,T*.09,T*.2);c.strokeStyle='#c79100';c.lineWidth=T*.025;c.beginPath();c.moveTo(0,-T*.2);c.lineTo(0,T*.24);c.stroke();c.restore();const s=(Math.sin(time*3+f.y)+1)/2;if(s>.85){c.fillStyle='#fff';c.font=`${T*.25}px sans-serif`;c.textAlign='center';c.fillText('✦',X+T*.22,Y-T*.2);}});
+  W.feathers.forEach(f=>{if(G.progress.treasures[f.id])return;if(CHP().hiddenFeathers&&!(G.progress.rev&&G.progress.rev[f.id]))return;const X=f.x*T+T/2,Y=f.y*T+T/2+Math.sin(time*2+f.x)*T*.04;c.save();c.translate(X,Y);c.rotate(-.5);c.fillStyle='#ffca28';ell(c,0,0,T*.09,T*.2);c.strokeStyle='#c79100';c.lineWidth=T*.025;c.beginPath();c.moveTo(0,-T*.2);c.lineTo(0,T*.24);c.stroke();c.restore();const s=(Math.sin(time*3+f.y)+1)/2;if(s>.85){c.fillStyle='#fff';c.font=`${T*.25}px sans-serif`;c.textAlign='center';c.fillText('✦',X+T*.22,Y-T*.2);}});
   // sprites sorted by y
   const list=[];
   W.objs.forEach(o=>{if(o.show&&!o.show())return;if(o.k==='mist'&&mistOpen(o.id))return;list.push(o);});
@@ -1060,23 +1064,24 @@ function drawWorld(time){
     const X=o.x*T,Y=o.y*T,cx=X+T/2;
     switch(o.k){
       case 'player':drawAvatar(c,px*T+T/2,py*T+T/2,T*1.05,G.avatar||{skin:SKINS[1],shirt:SHIRTS[1],hair:'short',hat:true},p.dir,p.moving?(p.mt+p.ph):0,p.moving);break;
-      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);c.fillStyle='#fff';c.font=`800 ${T*.36}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
+      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);if(CHP().style==='canopy'){c.fillStyle='#b07d47';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.05;c.strokeRect(BX-T*.3,BY-T*.26,T*.6,T*.54);}else{c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);}c.fillStyle='#fff';c.font=`800 ${T*(String(o.n).length>2?.25:.36)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
       case 'mist':{for(let i=0;i<4;i++){const a=time*.8+i*1.7;c.fillStyle=`rgba(236,240,244,${.75-i*.1})`;ell(c,cx+Math.sin(a)*T*.25,Y+T*.5+Math.cos(a*1.3)*T*.15,T*(.45+i*.08),T*(.32+i*.05));}break;}
+      case 'gate':if(CHP().style==='canopy'){c.fillStyle='#6d4c41';rr(c,X-T*.6,Y+T*.55,T*2.2,T*.18,T*.08);c.fill();c.fillStyle='#8d6e63';ell(c,cx,Y+T*.55,T*.62,T*.28);c.fillStyle='#5d4037';ell(c,cx,Y+T*.48,T*.46,T*.16);[[-.55,.4,'#ce93d8'],[.55,.45,'#f48fb1'],[.1,.75,'#ba68c8']].forEach(([fx,fy,col])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,cx+T*fx+Math.cos(a)*T*.09,Y+T*fy+Math.sin(a)*T*.09,T*.08,T*.08);}c.fillStyle='#fff59d';ell(c,cx+T*fx,Y+T*fy,T*.04,T*.04);});if(!G.progress.tarsi&&IMG.cendraF.complete)c.drawImage(IMG.cendraF,cx-T*.5,Y-T*.55,T,T);break;}
       case 'gate':{c.fillStyle='#8d8d86';ell(c,cx,Y+T*.4,T*.78,T*.78);c.fillStyle='#1f2d3d';ell(c,cx,Y+T*.4,T*.55,T*.55);c.fillStyle='#fff3b0';c.beginPath();c.arc(cx+T*.08,Y+T*.4,T*.34,0,Math.PI*2);c.fill();c.fillStyle='#1f2d3d';c.beginPath();c.arc(cx+T*.22,Y+T*.32,T*.3,0,Math.PI*2);c.fill();if(G.progress.tarsi){c.fillStyle='rgba(255,243,176,.25)';ell(c,cx,Y+T*.4,T*(.9+Math.sin(time*2)*.05),T*(.9+Math.sin(time*2)*.05));}break;}
-      case 'node':{const art=NODE_ART[G.role][o.i];const im=IMG[art];const bob=Math.sin(time*2.2+o.i)*T*.04;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.34,T*.1);if(im&&im.complete)c.drawImage(im,X-T*.1,Y-T*.15+bob,T*1.2,T*1.2);break;}
+      case 'node':{const art=CHP().art[G.role][o.i];const im=IMG[art];const bob=Math.sin(time*2.2+o.i)*T*.04;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.34,T*.1);if(im&&im.complete)c.drawImage(im,X-T*.1,Y-T*.15+bob,T*1.2,T*1.2);break;}
       case 'kancil':{const bob=Math.sin(time*1.6)*T*.03;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.3,T*.1);if(IMG.kancil.complete)c.drawImage(IMG.kancil,X-T*.05,Y-T*.1+bob,T*1.1,T*1.1);break;}
-      case 'tarsi':{if(IMG.tarsi.complete)c.drawImage(IMG.tarsi,X,Y-T*.05+Math.sin(time*3)*T*.04,T,T);break;}
+      case 'guardian':{const im=IMG[CHP().gArt];if(im&&im.complete)c.drawImage(im,X,Y-T*.05+Math.sin(time*3)*T*.04,T,T);break;}
       case 'riddle':case 'twin':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.86,T*.36,T*.1);c.fillStyle='#9e9e96';rr(c,X+T*.16,Y+T*.05,T*.68,T*.82,T*.3);c.fill();c.fillStyle='#b9b9b0';rr(c,X+T*.24,Y+T*.12,T*.3,T*.5,T*.15);c.fill();c.fillStyle='#ffd54f';c.font=`800 ${T*.38}px sans-serif`;c.textAlign='center';c.textBaseline='middle';if(o.k==='riddle')c.fillText('?',cx,Y+T*.48);else{c.strokeStyle='#5f5f58';c.lineWidth=T*.04;c.beginPath();c.moveTo(cx,Y+T*.08);c.lineTo(cx-T*.06,Y+T*.4);c.lineTo(cx+T*.04,Y+T*.6);c.lineTo(cx,Y+T*.86);c.stroke();c.font=`${T*.22}px sans-serif`;c.fillText(twinHalf(sd(),G.role)[0],cx+(isNav()?-T*.16:T*.16),Y+T*.48);}break;}
       case 'shrine':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.9,T*.42,T*.1);c.fillStyle='#d7ccc8';c.fillRect(X+T*.1,Y+T*.72,T*.8,T*.14);c.fillStyle='#efebe9';c.fillRect(X+T*.2,Y+T*.32,T*.12,T*.42);c.fillRect(X+T*.68,Y+T*.32,T*.12,T*.42);c.fillStyle='#bcaaa4';c.beginPath();c.moveTo(X+T*.04,Y+T*.34);c.lineTo(cx,Y+T*.02);c.lineTo(X+T*.96,Y+T*.34);c.closePath();c.fill();c.fillStyle='#4fc3f7';c.font=`700 ${T*.34}px serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('♟︎',cx,Y+T*.54);break;}
       case 'sign':{c.fillStyle='#6b4423';c.fillRect(cx-T*.05,Y+T*.4,T*.1,T*.5);c.fillStyle='#a8774a';rr(c,X+T*.1,Y+T*.12,T*.8,T*.38,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=0;i<3;i++){c.beginPath();c.moveTo(X+T*.2,Y+T*(.22+i*.1));c.lineTo(X+T*.8,Y+T*(.22+i*.1));c.stroke();}break;}
     }
     // markers
-    if(o.k==='node'){const d=G.progress.done[NODES[G.role][o.i].id];const avail=(o.i===0||G.progress.done[NODES[G.role][o.i-1].id])&&(o.i<2||G.progress.boulder);
+    if(o.k==='node'){const d=G.progress.done[CHP().nodes[G.role][o.i].id];const avail=(o.i===0||G.progress.done[CHP().nodes[G.role][o.i-1].id])&&(o.i<2||G.progress.boulder);
       if(d){c.fillStyle='#4caf6a';ell(c,X+T*.92,Y+T*.02,T*.15,T*.15);c.fillStyle='#fff';c.font=`800 ${T*.2}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('✓',X+T*.92,Y+T*.03);}
       else if(avail)bang(c,cx,Y-T*.25+Math.sin(time*5)*T*.06,T);}
     if(o.k==='gate'&&soloDone()&&!G.progress.done.coop)bang(c,cx,Y-T*.5+Math.sin(time*5)*T*.06,T);
     if((o.k==='riddle'||o.k==='twin'||o.k==='shrine')&&G.progress.treasures[o.k]){c.font=`${T*.3}px sans-serif`;c.textAlign='center';c.fillText('💎',X+T*.85,Y+T*.05);}
-    if(o.k!=='player'&&o.k!=='boulder'&&o.k!=='mist'&&near(o)){const lbl=o.k==='node'?NODES[G.role][o.i].lb:{gate:'Moon Gate',kancil:'Old Kancil',riddle:'Riddle Stone',twin:'Twin Stone',shrine:'Chess Shrine',sign:'Old Sign',tarsi:'Tarsi'}[o.k];if(lbl){c.font=`700 ${Math.max(11,T*.24)}px sans-serif`;const w=c.measureText(lbl).width+T*.24;c.fillStyle='rgba(0,0,0,.55)';rr(c,cx-w/2,Y+T*1.0,w,T*.34,T*.1);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,cx,Y+T*1.17);}}
+    if(o.k!=='player'&&o.k!=='boulder'&&o.k!=='mist'&&near(o)){const lbl=o.k==='node'?CHP().nodes[G.role][o.i].lb:{gate:CHP().gateName,guardian:CHP().guardian.split(' ')[0],kancil:'Old Kancil',riddle:'Riddle Stone',twin:'Twin Stone',shrine:'Chess Shrine',sign:'Old Sign'}[o.k];if(lbl){c.font=`700 ${Math.max(11,T*.24)}px sans-serif`;const w=c.measureText(lbl).width+T*.24;c.fillStyle='rgba(0,0,0,.55)';rr(c,cx-w/2,Y+T*1.0,w,T*.34,T*.1);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,cx,Y+T*1.17);}}
   });
   // fireflies ambience
   for(let i=0;i<7;i++){const fx=(hash(i,7)*WW*T+Math.sin(time*.5+i)*T*1.5),fy=(hash(7,i)*WH*T+Math.cos(time*.4+i*2)*T);const a=(Math.sin(time*2+i)+1)/2;c.fillStyle=`rgba(255,245,157,${.25+a*.5})`;ell(c,fx,fy,T*.05,T*.05);}
@@ -1093,15 +1098,15 @@ function showWorld(){
   W.p={x:st.x,y:st.y,dir:st.dir||'up',moving:false,mt:0,ph:0,from:{x:st.x,y:st.y}};
   W.stop=()=>{W.path=[];W.goal=null;W.hold=null;};
   app.innerHTML=`<div class="screen worldscr">
-    <div class="bar"><button class="iconbtn" id="home">⌂</button><div class="who">${esc(G.name)}<span>${isNav()?'🧭 NAVIGATOR':'⚡ SWIFT'} · CHAPTER 1</span></div><div class="clock" id="clock"></div><button class="iconbtn" id="jr">📖</button></div>
+    <div class="bar"><button class="iconbtn" id="home">⌂</button><div class="who">${esc(G.name)}<span>${isNav()?'🧭 NAVIGATOR':'⚡ SWIFT'} · CHAPTER ${G.chap||1}</span></div><div class="clock" id="clock"></div><button class="iconbtn" id="jr">📖</button></div>
     <div class="goal" id="goal"></div>
     <div class="cvwrap" id="cvw"><canvas id="cv"></canvas></div>
     <div class="ctrl"><div class="dpad"><button data-d="up" class="du">▲</button><button data-d="left" class="dl">◀</button><button data-d="right" class="dr">▶</button><button data-d="down" class="dd">▼</button><div class="dc"></div></div>
-      <div class="acts"><button class="abtn" id="ab">Talk</button><button class="rbtn" id="rb">↺ Boulders</button></div></div>
+      <div class="acts"><button class="abtn" id="ab">Talk</button>${G.chap===2?'<button class="rbtn" id="eb" style="visibility:visible;background:#d1c4e9">👁 Night Eyes</button>':''}<button class="rbtn" id="rb">↺ ${CHP().crateWord}</button></div></div>
   </div>`;
   $('#home').onclick=()=>{W.stop();G.world={x:W.p.x,y:W.p.y,dir:W.p.dir};save();showTitle();};
   $('#jr').onclick=()=>{W.stop();G.world={x:W.p.x,y:W.p.y,dir:W.p.dir};save();showJournal(showWorld);};
-  $('#ab').onclick=actionBtn;$('#rb').onclick=resetBoulders;
+  $('#ab').onclick=actionBtn;$('#rb').onclick=resetBoulders;if($('#eb'))$('#eb').onclick=()=>{W.eye=5;sfx('sparkle');toast('👁 Tarsi\'s Night Eyes are glowing!',1500);};
   $$('[data-d]').forEach(b=>{const d=b.dataset.d;const on=e=>{e.preventDefault();W.path=[];W.goal=null;W.hold=d;b.classList.add('on');};const off=()=>{if(W.hold===d)W.hold=null;b.classList.remove('on');};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off));b.addEventListener('contextmenu',e=>e.preventDefault());});
   const cv=$('#cv');
   cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const T=W.T;const p=W.p;const t=p.moving?Math.min(1,p.mt):1;const px=p.moving?p.from.x+(p.x-p.from.x)*t:p.x,py=p.moving?p.from.y+(p.y-p.from.y)*t:p.y;let camX=(px+.5)*T-W.vw/2,camY=(py+.5)*T-W.vh/2;camX=Math.max(0,Math.min(WW*T-W.vw,camX));camY=Math.max(0,Math.min(WH*T-W.vh,camY));if(WW*T<W.vw)camX=(WW*T-W.vw)/2;tapTile(Math.floor((e.clientX-r.left+camX)/T),Math.floor((e.clientY-r.top+camY)/T));});
@@ -1128,7 +1133,9 @@ function worldFrame(ts){
   if(SCREEN!=='world'){W.raf=null;return;}
   const g=$('#goal');const obj='🎯 '+objective();if(g&&g.textContent!==obj)g.textContent=obj;
   const rb=$('#rb');if(rb){const show=!G.progress.boulder&&p.y>=10&&p.y<=16;rb.style.visibility=show?'visible':'hidden';}
+  if(W.eye>0){W.eye-=dt;nightEyes();}
   drawWorld(ts/1000);
+  if(W.eye>0){const c=W.ctx;c.setTransform(W.dpr,0,0,W.dpr,0,0);const g=c.createRadialGradient(W.vw/2,W.vh/2,W.T*1.5,W.vw/2,W.vh/2,W.T*5);g.addColorStop(0,'rgba(94,53,177,0)');g.addColorStop(1,'rgba(49,27,146,.55)');c.fillStyle=g;c.fillRect(0,0,W.vw,W.vh);}
   W.raf=requestAnimationFrame(worldFrame);
 }
 document.addEventListener('keydown',e=>{if(SCREEN!=='world'||!W)return;const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];if(m){e.preventDefault();W.path=[];W.hold=m;}else if(e.key===' '||e.key==='Enter'){e.preventDefault();actionBtn();}});
@@ -1162,17 +1169,331 @@ function showAvatar(next){
   render();raf=requestAnimationFrame(loop);
 }
 
+/* ================= CHAPTER 2: THE ORCHID CANOPY ================= */
+const WMAP2=[
+"vvvvvvvvvvvvv",
+"vvvvv#G#vvvvv",
+"vvvvvvCvvvvvv",
+"v#+++++++++#v",
+"v++++++++3++v",
+"v+S+++++++++v",
+"v++o+++++o++v",
+"v#+++++++++#v",
+"vvvvvvBvvvvvv",
+"vvvvvv=vvvvvv",
+"v#+++++++++#v",
+"v+P+P+++++++v",
+"v+++++++++2+v",
+"v+O+O+++++++v",
+"v++O+O+++W++v",
+"v+Y+++++++++v",
+"v#+++++++++#v",
+"vvvvvvAvvvvvv",
+"vvvvvvHvvvvvv",
+"vvvvvvHvvvvvv",
+"v#+++++++++#v",
+"v+++++++R+++v",
+"v++1++++++++v",
+"v+++++++++o+v",
+"v++K++++++++v",
+"v#++++@++++#v",
+"vvvvvvvvvvvvv"];
+Object.assign(ART,{
+pip:()=>`<svg viewBox="0 0 120 120"><path d="M14 70Q30 40 60 46Q90 40 106 70Q90 84 60 80Q30 84 14 70Z" fill="#9e9a94" opacity=".7"/><ellipse cx="30" cy="34" rx="12" ry="16" fill="#8d877f"/><ellipse cx="30" cy="36" rx="6" ry="9" fill="#f3b8b0"/><ellipse cx="90" cy="34" rx="12" ry="16" fill="#8d877f"/><ellipse cx="90" cy="36" rx="6" ry="9" fill="#f3b8b0"/><circle cx="60" cy="60" r="34" fill="#a8a29a"/><path d="M60 26v34" stroke="#4e4a45" stroke-width="7" stroke-linecap="round"/><ellipse cx="60" cy="80" rx="18" ry="13" fill="#f5efe6"/><circle cx="46" cy="58" r="9" fill="#1b1b1b"/><circle cx="74" cy="58" r="9" fill="#1b1b1b"/><circle cx="43" cy="55" r="3" fill="#fff"/><circle cx="71" cy="55" r="3" fill="#fff"/><ellipse cx="60" cy="74" rx="4" ry="3" fill="#e57373"/><path d="M54 80q6 5 12 0" stroke="#5d4037" stroke-width="2" fill="none"/></svg>`,
+nuri:()=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="84" rx="28" ry="26" fill="#2e7d32"/><path d="M34 80q-14 10-10 30q14-8 20-22z" fill="#1b5e20"/><path d="M86 80q14 10 10 30q-14-8-20-22z" fill="#1b5e20"/><circle cx="60" cy="48" r="30" fill="#e53935"/><path d="M36 30q24-20 48 0q-24-6-48 0z" fill="#1e88e5"/><circle cx="48" cy="46" r="7" fill="#fff"/><circle cx="72" cy="46" r="7" fill="#fff"/><circle cx="49" cy="47" r="4" fill="#111"/><circle cx="73" cy="47" r="4" fill="#111"/><path d="M52 58q8-4 16 0q-2 14-8 16q-6-2-8-16z" fill="#ff9800"/><ellipse cx="60" cy="92" rx="14" ry="10" fill="#fdd835" opacity=".8"/></svg>`,
+nest:()=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="78" rx="52" ry="26" fill="#795548"/><ellipse cx="60" cy="70" rx="40" ry="16" fill="#5d4037"/><g>${Array.from({length:16},(_,i)=>`<rect x="${36+(i%4)*12}" y="${60+Math.floor(i/4)*5}" width="12" height="5" fill="${(i+Math.floor(i/4))%2?'#3e2723':'#d7ccc8'}"/>`).join('')}</g><path d="M10 80q20 6 30-2M110 80q-20 6-30-2M20 92q40 12 80 0" stroke="#a1887f" stroke-width="4" fill="none"/></svg>`,
+bee:()=>`<svg viewBox="0 0 120 120"><ellipse cx="40" cy="40" rx="20" ry="14" fill="#e3f2fd" opacity=".9" transform="rotate(-30 40 40)"/><ellipse cx="80" cy="40" rx="20" ry="14" fill="#e3f2fd" opacity=".9" transform="rotate(30 80 40)"/><ellipse cx="60" cy="72" rx="34" ry="28" fill="#fdd835"/><path d="M40 52v40M60 46v52M80 52v40" stroke="#3e2723" stroke-width="8"/><circle cx="60" cy="44" r="20" fill="#3e2723"/><circle cx="53" cy="42" r="5" fill="#fff"/><circle cx="67" cy="42" r="5" fill="#fff"/><path d="M53 52q7 5 14 0" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M52 26q-6-12-14-14M68 26q6-12 14-14" stroke="#3e2723" stroke-width="3" fill="none"/></svg>`,
+statue:()=>`<svg viewBox="0 0 120 120"><rect x="28" y="92" width="64" height="18" rx="4" fill="#8d8d86"/><rect x="36" y="84" width="48" height="10" rx="3" fill="#a1a198"/><path d="M42 84C40 64 46 54 56 46L50 32L60 34L66 24L72 30C86 36 92 52 88 64L78 62L72 70L84 84Z" fill="#b0b0a8" stroke="#6f6f68" stroke-width="3"/><circle cx="68" cy="40" r="3" fill="#4e4e48"/></svg>`,
+gecko:()=>`<svg viewBox="0 0 120 120"><path d="M60 92q30 10 34-14q2-14-12-12" stroke="#5c7cba" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="56" cy="74" rx="26" ry="20" fill="#6f8fcf"/><path d="M34 82l-14 10M78 82l14 10M38 64l-16-8M74 64l16-8" stroke="#6f8fcf" stroke-width="7" stroke-linecap="round"/><ellipse cx="56" cy="44" rx="26" ry="20" fill="#7c9be0"/><circle cx="42" cy="38" r="9" fill="#ffeb3b"/><circle cx="70" cy="38" r="9" fill="#ffeb3b"/><rect x="40" y="31" width="4" height="14" rx="2" fill="#111"/><rect x="68" y="31" width="4" height="14" rx="2" fill="#111"/><path d="M44 54q12 6 24 0" stroke="#3a4f80" stroke-width="3" fill="none"/><g fill="#ff8a65"><circle cx="48" cy="70" r="4"/><circle cx="62" cy="78" r="4"/><circle cx="66" cy="66" r="3"/></g></svg>`,
+cendra:(fz)=>{const c=fz?{b:'#8f969c',t:'#b9bec2',p:'#cfd3d6',h:'#a4aaaf',e:'#6f757b'}:{b:'#7b1f2a',t:'#ffb300',p:'#ffd54f',h:'#2e7d32',e:'#111'};return `<svg viewBox="0 0 120 120"><path d="M58 70C30 74 10 96 6 116C30 104 46 96 60 86Z" fill="${c.t}"/><path d="M62 70C90 74 110 96 114 116C90 104 74 96 60 86Z" fill="${c.p}"/><path d="M56 86q-10 20-24 30M64 86q10 20 24 30" stroke="${c.e}" stroke-width="2" fill="none"/><ellipse cx="60" cy="70" rx="20" ry="24" fill="${c.b}"/><circle cx="60" cy="38" r="18" fill="${c.b}"/><path d="M48 46q12 10 24 0q-2 12-12 14q-10-2-12-14z" fill="${c.h}"/><circle cx="54" cy="34" r="4" fill="#fff"/><circle cx="55" cy="35" r="2" fill="${c.e}"/><path d="M68 36l12 4-12 3z" fill="${fz?'#9aa0a6':'#90a4ae'}"/><path d="M52 22q8-10 16 0" stroke="${c.t}" stroke-width="4" fill="none"/>${fz?'<path d="M46 52l8 10-4 8M70 60l-6 12" stroke="#5f656b" stroke-width="2" fill="none"/>':''}</svg>`;},
+hornbill:()=>`<svg viewBox="0 0 160 140"><ellipse cx="80" cy="92" rx="40" ry="34" fill="#78828a"/><path d="M44 96q-30 10-38 36q30-6 46-24z" fill="#5f6a72"/><circle cx="96" cy="50" r="24" fill="#8a949b"/><path d="M114 44q34-4 42 14q-20 8-42 2z" fill="#d6c27a"/><path d="M108 30q24-14 40 2q-18 2-40 8z" fill="#b8a35e"/><circle cx="100" cy="46" r="5" fill="#fff"/><circle cx="101" cy="47" r="2.5" fill="#222"/><path d="M96 56q-4 4-10 2" stroke="#5f6a72" stroke-width="2" fill="none"/></svg>`,
+drawing13:()=>`<svg viewBox="0 0 160 160"><rect x="14" y="20" width="132" height="120" rx="10" fill="#d7ccc8"/>${Array.from({length:13},(_,i)=>`<circle cx="${34+(i%5)*23}" cy="${46+Math.floor(i/5)*34}" r="9" fill="${i===12?'#78828a':'#8d6e63'}" opacity="${i===12?1:.7}"/>`).join('')}<path d="M128 112l10-4-10-3" fill="#d6c27a"/></svg>`
+});
+Object.assign(WHO,{pip:'Pip the Sugar Glider',nuri:'Nuri the Lory',bee:'Lebah the Bee',gecko:'Tokek the Gecko',cendra:'Cendra',hornbill:'The Grey Hornbill',statue:'Knight Statue',nest:'The Old Nest'});
+const NODES2={
+  nav:[{id:'n1',lb:'Glider Garden',run:()=>pGlider()},{id:'n2',lb:'Leaf Bridge',run:()=>pLeaf()},{id:'n3',lb:'Old Nest',run:()=>pNest()}],
+  swift:[{id:'s1',lb:'Bee Garden',run:()=>pBee()},{id:'s2',lb:'Knight Statue',run:()=>pStatue()},{id:'s3',lb:'Number Vines',run:()=>pVines()}]
+};
+/* ---- fraction helpers ---- */
+function fsimp(f){const g=gcd(Math.abs(f[0]),f[1])||1;return[f[0]/g,f[1]/g];}
+function fadd(a,b){return fsimp([a[0]*b[1]+b[0]*a[1],a[1]*b[1]]);}
+function fsub(a,b){return fsimp([a[0]*b[1]-b[0]*a[1],a[1]*b[1]]);}
+function feq(a,b){return a[0]*b[1]===b[0]*a[1];}
+function flab(f){return f[1]===1?String(f[0]):f[0]+'/'+f[1];}
+function readFrac(v){const p=v.split('/');if(p.length===1&&/^\d+$/.test(v))return[+v,1];if(p.length!==2||!+p[1]||p[0]==='')return null;return[+p[0],+p[1]];}
+/* ---- crates / balance lift ---- */
+function crates2(){
+  const r=RR('crates2');
+  if(isNav()){const pool=[[1,2],[1,3],[1,4],[1,6],[2,3],[3,4],[1,8],[3,8],[5,8],[1,5],[2,5],[3,5]];
+    for(;;){const v=shuffle(pool.slice(),r).slice(0,4);const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];const pr=pick(r,pairs);const t=fadd(v[pr[0]],v[pr[1]]);if(t[0]>t[1])continue;if(pairs.filter(p=>feq(fadd(v[p[0]],v[p[1]]),t)).length!==1)continue;return{vals:v,t,expr:flab(t)};}}
+  for(;;){const v=shuffle([2,3,4,5,6,7,8,9,10,11,12],r).slice(0,4).map(n=>[n,1]);const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];const pr=pick(r,pairs);const t=fadd(v[pr[0]],v[pr[1]]);if(pairs.filter(p=>feq(fadd(v[p[0]],v[p[1]]),t)).length!==1)continue;
+    const fac=[];for(let a=2;a<=5;a++)for(let b=a;b<=5;b++)if(a*b===t[0])fac.push(`${a} × ${b}`);return{vals:v,t,expr:fac.length&&r()<.6?pick(r,fac):String(t[0])};}
+}
+function crates1(){const b=genBoulders();return{vals:b.nums.map(n=>[n,1]),t:[b.t,1],expr:b.expr};}
+/* ---- generators ---- */
+function genGlider(){
+  const r=RR('glider');const out=[];
+  {let d,a,b;for(;;){d=pick(r,[4,6,8,10,12]);a=ri(r,1,d-2);b=ri(r,1,d-1-a);if(gcd(a+b,d)>1)break;}const s=fsimp([a+b,d]);out.push({q:`Pip mixes ${fracH(a,d)} cup of red nectar with ${fracH(b,d)} cup of yellow nectar. How much nectar is that? <b>Simplify your answer.</b>`,ans:s,bars:[[a,d],[b,d]],it:`${a}/${d}+${b}/${d}`,h:['The bottom numbers are the same, so just add the top numbers.',`${a}/${d} + ${b}/${d} = ${a+b}/${d}.`,`Now simplify ${a+b}/${d}: divide the top and bottom by ${gcd(a+b,d)}.`]});}
+  {let d,a,b;for(;;){d=pick(r,[6,8,9,10,12]);a=ri(r,3,d-1);b=ri(r,1,a-1);if(gcd(a-b,d)>1)break;}const s=fsimp([a-b,d]);out.push({q:`Pip had ${fracH(a,d)} of a cake. He shared ${fracH(b,d)} with Nuri. How much cake is left? <b>Simplify your answer.</b>`,ans:s,bars:[[a,d],[b,d]],it:`${a}/${d}−${b}/${d}`,h:['Same bottom numbers? Subtract the top numbers.',`${a}/${d} − ${b}/${d} = ${a-b}/${d}.`,`Now simplify ${a-b}/${d}: divide the top and bottom by ${gcd(a-b,d)}.`]});}
+  {let d1,k,d2,a,b,s;for(;;){d1=pick(r,[2,3,4,5]);k=pick(r,[2,3]);d2=d1*k;a=ri(r,1,d1-1);b=ri(r,1,d2-1);if(gcd(a,d1)!==1||gcd(b,d2)!==1)continue;s=fadd([a,d1],[b,d2]);if(s[0]<s[1])break;}out.push({q:`Pip glides ${fracH(a,d1)} of the way to the orchids, rests, then glides ${fracH(b,d2)} more. How far has he gone? <b>Simplify your answer.</b>`,ans:s,bars:[[a,d1],[b,d2]],it:`${a}/${d1}+${b}/${d2}`,h:[`The bottom numbers are different. Change ${a}/${d1} into ${d2}ths.`,`${a}/${d1} = ${a*k}/${d2}. Now add: ${a*k}/${d2} + ${b}/${d2}.`,`${a*k+b}/${d2} — can it be simpler?`]});}
+  return out;
+}
+function genLeaf(){
+  const r=RR('leaf');const out=[];const pool=[];for(let d=2;d<=12;d++)for(let n=1;n<d;n++)if(gcd(n,d)===1)pool.push([n,d]);
+  for(let i=0;i<6;i++){
+    if(i%2===0){let a,b;for(;;){a=pick(r,pool);b=pick(r,pool);if(a[1]===b[1]||feq(a,b))continue;if(Math.abs(a[0]/a[1]-b[0]/b[1])<0.04)continue;break;}out.push({k:'cmp',a,b,it:`${flab(a)} vs ${flab(b)}`});}
+    else{let base,k;for(;;){base=pick(r,pool.filter(f=>f[1]<=6));k=ri(r,2,4);if(base[1]*k<=24)break;}const n=base[0]*k,d=base[1]*k;const opts=[base];const cands=[[base[0]+1,base[1]],[base[0],base[1]+1],[Math.max(1,base[0]-1),base[1]],[n/ (k>2?k-1:1)|0,d/(k>2?k-1:1)|0],[base[1],base[0]+base[1]]];for(const c of cands){if(c[0]>0&&c[1]>0&&!feq(c,base)&&!opts.some(o=>o[0]===c[0]&&o[1]===c[1]))opts.push(c);if(opts.length===4)break;}out.push({k:'simp',f:[n,d],ans:base,opts:shuffle(opts,r),it:`simplify ${n}/${d}`});}
+  }
+  return out;
+}
+function halfA2(seed){const r=RR('gate2A',seed);for(;;){const q=pick(r,[2,3,4,5,6,10,12]),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const v=60*p/q;if(v<10||v>99)continue;return{txt:`the minutes in ${p}/${q} of an hour`,v,p,q};}}
+function halfB2(seed){const r=RR('gate2B',seed);for(;;){const a=ri(r,2,5),b=ri(r,2,5);if(a*b<10)continue;return{txt:`the petals on ${a} flowers with ${b} petals each`,v:a*b,a,b};}}
+function genBee(){
+  const r=RR('bee');const out=[];
+  for(let i=0;i<8;i++){
+    if(i%3===2){const a=ri(r,4,15),b=ri(r,3,12);const c=a+b;const ch=new Set([c]);for(const x of [c+1,c-1,c+2,c-2,c+10])if(x>0)ch.add(x);out.push({q:`${a} bees are in the garden. ${b} more bees fly in. How many bees now?`,vis:'',ans:c,opts:shuffle([...ch].slice(0,4),r),it:`${a}+${b}`});}
+    else{const a=ri(r,2,5),b=ri(r,2,5);const c=a*b;const ch=new Set([c]);for(const x of [c+a,c-a,c+b,c-b,c+1])if(x>0&&x!==c)ch.add(x);const fl=pick(r,['🌸','🌼','🌺']);out.push({q:`${a} flowers. Each flower has <b>${b}</b> petals. How many petals?`,vis:Array.from({length:a},()=>`<span class="grp">${fl.repeat(b)}</span>`).join(''),ans:c,opts:shuffle([...ch].slice(0,4),r),it:`${Math.min(a,b)}×${Math.max(a,b)}`});}
+  }
+  return out;
+}
+function knightMin(start,seeds){const sq=s=>[s.charCodeAt(0)-97,+s[1]-1],nm=p=>'abcde'[p[0]]+(p[1]+1);const S=sq(start),T=seeds.map(sq);const key=(p,m)=>p[0]+','+p[1]+','+m;const full=(1<<T.length)-1;let q=[[S,0,0]];const seen=new Set([key(S,0)]);
+  while(q.length){const [p,m,d]=q.shift();if(m===full)return d;for(const [dx,dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){const n=[p[0]+dx,p[1]+dy];if(n[0]<0||n[1]<0||n[0]>4||n[1]>4)continue;let nm2=m;T.forEach((t,i)=>{if(t[0]===n[0]&&t[1]===n[1])nm2|=1<<i;});const k=key(n,nm2);if(!seen.has(k)){seen.add(k);q.push([n,nm2,d+1]);}}}return 99;}
+function genStatue(){
+  const r=RR('statue');const all=[];for(const f of 'abcde')for(let k=1;k<=5;k++)all.push(f+k);const out=[];
+  for(let i=0;i<2;i++){const start=pick(r,['a1','e1','a5','e5']);const seeds=shuffle(all.filter(s=>s!==start&&s!=='c3'),r).slice(0,i===0?2:3);const m=knightMin(start,seeds);out.push({start,seeds,limit:m+1,min:m});}
+  return out;
+}
+function genVines(){
+  const r=RR('vines');const out=[];const rules=shuffle(['+2','+3','+5','+10','-2','x2'],r).slice(0,5);
+  for(const ru of rules){let seq=[];
+    if(ru==='x2'){let s=pick(r,[1,2,3]);for(let i=0;i<5;i++){seq.push(s);s*=2;}}
+    else if(ru==='-2'){let s=ri(r,15,30);for(let i=0;i<5;i++){seq.push(s);s-=2;}}
+    else{const st=+ru.slice(1);let s=ri(r,0,st===10?20:12);for(let i=0;i<5;i++){seq.push(s);s+=st;}}
+    const hole=ri(r,1,4);out.push({seq,hole,ans:seq[hole],rule:ru,it:'pattern '+ru});}
+  return out;
+}
+function genRiddle2(){
+  const r=RR('riddle2');
+  if(isNav()){for(;;){const d=pick(r,[4,6,8,10,12]);const a=ri(r,1,d-2),t=ri(r,a+1,d-1);const x=fsimp([t-a,d]);const tt=fsimp([t,d]),aa=fsimp([a,d]);if(x[1]===d&&tt[1]===d)continue;return{q:`The stone rumbles: <i>"I am a fraction. Add me to <b>${flab(aa)}</b> and you get <b>${flab(tt)}</b>. What am I? Answer in simplest form."</i>`,ans:x,h:[`Find a fraction that fills the gap from ${flab(aa)} to ${flab(tt)}.`,`Write both with the bottom number ${d}: ${a}/${d} and ${t}/${d}.`,`${t}/${d} − ${a}/${d} = ${t-a}/${d}. Can you simplify it?`],it:'missing addend'};}}
+  const x=ri(r,2,9),a=ri(r,1,5);return{q:`The stone rumbles: <i>"Double me, then add <b>${a}</b>. You get <b>${2*x+a}</b>. What number am I?"</i>`,ans:x,h:[`First undo the "add ${a}": ${2*x+a} − ${a} = ?`,`${2*x} is double the number.`,`Half of ${2*x} is ${x}!`],it:'double and add'};
+}
+function chessPick(kind){const r=RR('chess2-'+kind);const n=kind==='nestN'||kind==='shrineN'?POOLS.M2.length:POOLS.M1.length;let i=Math.floor(r()*n);if(kind==='shrineN'){const j=Math.floor(RR('chess2-nestN')()*n);if(i===j)i=(i+1)%n;}if(kind==='shrineS'){const j=Math.floor(RR('chess2-statueS')()*n);if(i===j)i=(i+1)%n;}return i;}
+function genChess2(kind){
+  if(kind==='nestN'||kind==='shrineN'){const P=POOLS.M2[chessPick(kind)];const k=Object.keys(P.keys)[0];const pc=pieceAt(P.fen,k.slice(0,2));return{P,h:['Your first move must leave Black with no good answer.','Look for a check or a sacrifice that forces Black\'s reply.',`Start with your ${PNAME[(pc||'q').toLowerCase()]} on ${k.slice(0,2)}.`]};}
+  const P=POOLS.M1[chessPick(kind)];const m=P.mates[0];const pc=pieceAt(P.fen,m.slice(0,2));return{P,h:['Look at every check you can give. One of them is checkmate.','Which squares can the black king run to? Cover them all.',`Try moving your ${PNAME[(pc||'q').toLowerCase()]} on ${m.slice(0,2)}.`]};
+}
+function dance2(seed){const r=rng(cyrb53(seed+'|dance'));for(;;){let p=[2,0];const seen=new Set(['2,0']);const steps=[];for(let i=0;i<6;i++){const opts=[['up',0,1],['down',0,-1],['left',-1,0],['right',1,0]].filter(([_,dx,dy])=>{const n=[p[0]+dx,p[1]+dy];return n[0]>=0&&n[1]>=0&&n[0]<5&&n[1]<5&&!seen.has(n.join());});if(!opts.length)break;const [d,dx,dy]=pick(r,opts);p=[p[0]+dx,p[1]+dy];seen.add(p.join());steps.push(d);}if(steps.length===6)return{steps,goal:'abcde'[p[0]]+(p[1]+1)};}}
+function feathers2(seed){const r=rng(cyrb53(seed+'|feathers2'));for(;;){const N=pick(r,[12,18,24,30,36]);const ds=[2,3,4,6].filter(d=>N%d===0);const a=pick(r,ds),b=pick(r,ds.filter(d=>d!==a));if(!b)continue;const rest=N-N/a-N/b;if(rest<1)continue;const ks=[2,3,4,5].filter(k=>rest*k<=60);if(!ks.length)continue;const k=pick(r,ks);return{N,a,b,rest,k,drops:rest*k};}}
+
+/* ---- puzzles ---- */
+function barRow(f,col){return `<div class="fbar" style="height:16px;margin:4px 0;display:grid;grid-template-columns:repeat(${f[1]},1fr);gap:2px;background:none">${Array.from({length:f[1]},(_,i)=>`<div style="background:${i<f[0]?col:'#e6dcc4'};border-radius:3px"></div>`).join('')}</div>`;}
+function fracPad(el,ans,it,onWin){numpad(el,{max:4,slash:true,onSubmit:(v,clr)=>{const f=readFrac(v);if(!f){flash(false,'Write it like a fraction: top / bottom.');clr();return;}if(feq(f,ans)){if(f[0]===ans[0]&&f[1]===ans[1]){logA('frac',it,true);onWin();}else{flash(false,'Right amount! Now simplify it.');clr();}}else{pzMiss('frac',it);flash(false,'Not quite. Try again!');clr();}}});}
+function pGlider(){
+  startPuzzle('n1');const R=genGlider();let r=0;
+  const round=()=>{const Q=R[r];shell('Glider Garden',`Round ${r+1} of 3`,`<div class="q card">${Q.q}</div><div class="card">${barRow(Q.bars[0],'#e57373')}${barRow(Q.bars[1],'#ffd54f')}</div><div id="np"></div><p class="small center">Use the / key to write a fraction, like 3/4.</p>`,{hints:()=>Q.h,bg:BG.forest});
+    fracPad($('#np'),Q.ans,Q.it,()=>flash(true,'Sweet nectar!',()=>{r++;r<R.length?round():done();}));};
+  const done=()=>{const s=finishPuzzle();G.progress.clues.nest=true;save();reward(s,'Glider Garden',()=>story([
+    {who:'pip',text:'Yum! Thank you, Ranger! Now I can glide again.'},
+    {who:'pip',art:ART.hornbill,text:'You\'re following grey feathers? I know whose they are! A big grey hornbill. His <b>old nest</b> is in the tallest tree. Nobody has visited him for years…'}],showMap,BG.river));};
+  story([{who:'pip',text:'Wheee— oops! I can\'t glide straight. The Mist made me dizzy and my nectar is all mixed up.'},{who:'pip',text:'Can you help me add up my fractions? Remember: always make them as simple as possible!'}],round,BG.river);
+}
+function pLeaf(){
+  startPuzzle('n2');const R=genLeaf();let r=0;
+  const round=()=>{const Q=R[r];const leaves=Array.from({length:6},(_,i)=>`<span style="font-size:24px;opacity:${i<r?1:.25}">🍃</span>`).join('');
+    if(Q.k==='cmp'){shell('Leaf Bridge',`Leaf ${r+1} of 6`,`<div class="center">${leaves}</div><div class="q card">Which branch is <b>longer</b>? Tap the bigger fraction.</div><div class="fcards"><button class="fcard" data-c="a">${fracH(...Q.a)}<div class="fbar" style="display:none"><div style="width:${Q.a[0]/Q.a[1]*100}%"></div></div></button><button class="fcard" data-c="b">${fracH(...Q.b)}<div class="fbar" style="display:none"><div style="width:${Q.b[0]/Q.b[1]*100}%"></div></div></button></div>`,{hints:()=>['Compare each fraction with one half.',`Make the bottoms the same: ${Q.a[0]}/${Q.a[1]} = ${Q.a[0]*Q.b[1]}/${Q.a[1]*Q.b[1]} and ${Q.b[0]}/${Q.b[1]} = ${Q.b[0]*Q.a[1]}/${Q.a[1]*Q.b[1]}.`,{t:'Here are the bars!',fx:()=>$$('.fbar').forEach(b=>b.style.display='')}],bg:BG.forest});
+      $$('[data-c]').forEach(b=>b.onclick=()=>{const big=Q.a[0]/Q.a[1]>Q.b[0]/Q.b[1]?'a':'b';if(b.dataset.c===big){logA('frac',Q.it,true);flash(true,'A strong leaf!',()=>{r++;r<R.length?round():done();});}else{pzMiss('frac',Q.it);flash(false,'That branch is shorter. Try the other!');}});}
+    else{shell('Leaf Bridge',`Leaf ${r+1} of 6`,`<div class="center">${leaves}</div><div class="q card">This leaf says ${fracH(...Q.f)}. Tap its <b>simplest form</b>.</div><div class="fcards">${Q.opts.map((o,i)=>`<button class="fcard" data-o="${i}">${fracH(...o)}</button>`).join('')}</div>`,{hints:()=>[`Find a number that divides both ${Q.f[0]} and ${Q.f[1]}.`,`Both ${Q.f[0]} and ${Q.f[1]} can be divided by ${gcd(Q.f[0],Q.f[1])}.`,`${Q.f[0]} ÷ ${gcd(Q.f[0],Q.f[1])} = ${Q.ans[0]}, ${Q.f[1]} ÷ ${gcd(Q.f[0],Q.f[1])} = ${Q.ans[1]}.`],bg:BG.forest});
+      $$('[data-o]').forEach(b=>b.onclick=()=>{const o=Q.opts[+b.dataset.o];if(o[0]===Q.ans[0]&&o[1]===Q.ans[1]){logA('frac',Q.it,true);flash(true,'A strong leaf!',()=>{r++;r<R.length?round():done();});}else{pzMiss('frac',Q.it);flash(false,feq(o,Q.f)?'Same size, but not the simplest!':'That\'s a different size. Try again!');}});}
+  };
+  const done=()=>{const s=finishPuzzle();G.progress.clues.forgot=true;save();reward(s,'Leaf Bridge',()=>story([
+    {who:'nuri',text:'Squawk! The leaf bridge is finished! Thank you, Ranger.'},
+    {who:'nuri',art:ART.hornbill,text:'Let me tell you a secret. Long ago, the grey hornbill carried messages for the Great Tree. When his feathers turned grey and he flew slowly… <b>everyone forgot about him</b>.'}],showMap,BG.river));};
+  story([{who:'nuri',text:'Hello, Ranger! The Mist blew away my leaf bridge. I need six strong leaves to fix it.'},{who:'nuri',text:'Only the right fractions make strong leaves. Ready?'}],round,BG.river);
+}
+function pNest(){
+  startPuzzle('n3');const C=genChess2('nestN');const A=halfA2(sd());
+  story([{who:'narr',art:ART.nest,text:'High in the tallest tree is a huge, empty nest. In the middle, someone has carved a chessboard.'},{who:'narr',art:ART.nest,text:'<i>"Checkmate in TWO moves, and my secrets are yours."</i>'}],()=>{
+    mate2(C.P,'Old Nest','Mate in 2',()=>{const s=finishPuzzle();G.progress.clues.thirteen=true;G.progress.clues.codeA=true;save();reward(s,'Old Nest',()=>story([
+      {who:'narr',art:ART.drawing13,text:'Under the board you find an old drawing of the Guardians. You count them… <b>THIRTEEN</b>, not twelve! The last one is a hornbill.'},
+      {who:'kancil',text:'Thirteen Guardians… I had forgotten. Oh dear. I think we ALL forgot.'},
+      {who:'narr',text:`A note in the nest says: <b>"The FIRST half of the Sky Perch code is ${A.txt}."</b> It is saved in your journal.`}],showMap,BG.river));},C.h,'mate2');
+  },BG.river);
+}
+function pBee(){
+  startPuzzle('s1');const R=genBee();let i=0;
+  const draw=()=>{const Q=R[i];shell('Bee Garden',`Flower ${i+1} of 8`,`<div class="lanterns">${R.map((_,j)=>`<div class="lantern ${j<i?'lit':''}"></div>`).join('')}</div><div class="q card">${Q.q}</div>${Q.vis?`<div class="beegrid">${Q.vis}</div>`:''}<div class="choices">${Q.opts.map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div>`,{bg:BG.forest,hints:()=>Q.vis?['Count the petals in one flower first.','Then count by that number for each flower.','Or tap each petal in your head: one, two, three…']:['Start at the bigger number and count on.','Use your fingers for the small number!']});
+    $$('[data-v]').forEach(b=>b.onclick=()=>{if(+b.dataset.v===Q.ans){logA(Q.vis?'mult':'add',Q.it,true);sfx('good');i++;i<R.length?draw():done();}else{pzMiss(Q.vis?'mult':'add',Q.it);sfx('bad');b.style.opacity='.3';b.disabled=true;}});};
+  const done=()=>{const s=finishPuzzle();G.progress.clues.song=true;save();reward(s,'Bee Garden',()=>story([
+    {who:'bee',text:'Bzzz! All the flowers are counted! You\'re a great helper.'},
+    {who:'bee',art:ART.hornbill,text:'Every night, we hear the grey hornbill singing a <b>very sad song</b> from the tallest tree. Bzz… it makes us sad too.'}],showMap,BG.river));};
+  story([{who:'bee',text:'Bzzz! Hello, Ranger! I\'m Lebah. The Mist mixed up my flower count!'},{who:'bee',text:'Help me count the petals and the bees. Tap the right answer!'}],draw,BG.river);
+}
+function pStatue(){
+  startPuzzle('s2');const R=genStatue();const CH2=genChess2('statueS');let r=0;
+  const round=()=>{
+    if(r===2){mate1(CH2.P,'Knight Statue','Round 3 of 3 · Mate in 1',()=>done(),CH2.h,'mate1');return;}
+    const Q=R[r];let cur=Q.start,hops=0;const got=new Set();
+    shell('Knight Statue',`Round ${r+1} of 3`,`<div class="q card">Hop like a chess knight and collect <b>all ${Q.seeds.length} seeds 🌰</b> in <b>${Q.limit} hops</b> or fewer.</div><div class="total">Hops: <b id="hp">0</b> / ${Q.limit}</div><div id="g"></div><button class="btn ghost" id="rs">↺ Start again</button>`,{hints:()=>['Plan ahead: which seed is closest in knight hops?',`It can be done in ${Q.min} hops.`,'Knights can reach every square — sometimes you need to go the long way round.'],bg:BG.stone});
+    const draw=()=>grid5($('#g'),{cls:s=>[s===cur?'cur':'',kn(cur,s)?'can':'','pad'].join(' '),cell:s=>s===cur?'<span class="kn">♞︎</span>':(Q.seeds.includes(s)&&!got.has(s)?'🌰':''),tap:s=>{if(s===cur)return;if(!kn(cur,s)){toast('Knights hop in an L-shape!');return;}sfx('tap');cur=s;hops++;if(Q.seeds.includes(s))got.add(s);$('#hp').textContent=hops;
+      if(got.size===Q.seeds.length){logA('chess','knight seeds',true);draw();flash(true,'All seeds collected!',()=>{r++;round();});return;}
+      if(hops>=Q.limit){pzMiss('chess','knight seeds');flash(false,'Out of hops! Try a different route.');reset();return;}draw();}});
+    const reset=()=>{cur=Q.start;hops=0;got.clear();$('#hp').textContent=0;draw();};$('#rs').onclick=reset;draw();
+  };
+  const done=()=>{const s=finishPuzzle();G.progress.clues.sky=true;save();reward(s,'Knight Statue',()=>story([
+    {who:'narr',art:ART.statue,text:'The knight statue turns slowly. Words appear on its base:'},
+    {who:'narr',art:ART.statue,text:'<i>"The thirteenth Guardian watches the SKY."</i> Thirteenth? Kancil only talked about twelve…'}],showMap,BG.river));};
+  story([{who:'narr',art:ART.statue,text:'A stone knight stands among the vines. Seeds are scattered all around it.'},{who:'kancil',text:'Collect the seeds the way a knight moves, {name}. You love chess, don\'t you?'}],round,BG.river);
+}
+function pVines(){
+  startPuzzle('s3');const R=genVines();const B=halfB2(sd());let r=0;
+  const round=()=>{const Q=R[r];shell('Number Vines',`Vine ${r+1} of 5`,`<div class="q card">Tokek's vine has a missing number. What goes in the <b>?</b></div><div class="vine">${Q.seq.map((n,i)=>`<span class="${i===Q.hole?'hole':''}">${i===Q.hole?'?':n}</span>`).join('<i>→</i>')}</div><div id="np"></div>`,{hints:()=>['Look at how the numbers change from one to the next.',Q.rule==='x2'?'Each number is double the one before.':Q.rule==='-2'?'Each number is 2 less than the one before.':`Each number is ${Q.rule.slice(1)} more than the one before.`,`The missing number is between ${Q.seq[Q.hole-1]} and ${Q.hole<4?Q.seq[Q.hole+1]:'the end'}.`],bg:BG.forest});
+    numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(+v===Q.ans){logA('pattern',Q.it,true);flash(true,'The vine grows!',()=>{r++;r<R.length?round():done();});}else{pzMiss('pattern',Q.it);flash(false,'Hmm, look at the pattern again!');clr();}}});};
+  const done=()=>{const s=finishPuzzle();G.progress.clues.alone=true;G.progress.clues.codeB=true;save();reward(s,'Number Vines',()=>story([
+    {who:'gecko',text:'TO-KEK! TO-KEK! My vines are growing again! Thank you!'},
+    {who:'gecko',art:ART.hornbill,text:'I see the hornbill every day. He doesn\'t want to hurt anyone, Ranger. He just <b>doesn\'t want to be alone</b> any more.'},
+    {who:'gecko',text:`Oh! And I found a carving: <b>"The SECOND half of the Sky Perch code is ${B.txt}."</b>`}],showMap,BG.river));};
+  story([{who:'gecko',text:'TO-KEK! I\'m Tokek. My number vines stopped growing when the Mist came.'},{who:'gecko',text:'Each vine follows a pattern. Find the missing numbers and they\'ll grow again!'}],round,BG.river);
+}
+/* ---- team mission ch2 ---- */
+function pGate2(){
+  const C=G.progress.coop;
+  if(G.progress.done.coop){story([{who:'cendra',text:'Hello again, {name}! Thank you for setting me free. Let\'s dance!'}],showMap,BG.gate);return;}
+  teamLink(()=>{C.seed=coopSeed();if(!(C.step>=1))C.step=1;save();[null,gateFeathers,gateDance,gateLock2][C.step]();},showMap,'Sky Perch · Team Link');
+}
+function gateFeathers(){
+  startPuzzle('coop');const C=G.progress.coop;const P=feathers2(C.seed);let part=0;
+  const next=()=>{C.step=2;save();flash(true,'Cendra\'s feathers shine!',gateDance);};
+  const render=()=>{
+    if(isNav()){const txt=part===0?`Cendra has <b>${P.N} feathers</b>. ${fracH(1,P.a)} of them are gold, and ${fracH(1,P.b)} are blue. The rest are red. <b>How many red feathers?</b>`:`Tell the Swift: <b>"${P.rest} red feathers!"</b><br><br>The Swift will count the dew drops. <b>Type the number of drops</b> the Swift tells you:`;
+      shell('Sky Perch · Feathers','Team mission 1 of 3',`<div class="q card">🧭 ${txt}</div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>part===0?[`Gold: 1/${P.a} of ${P.N} = ${P.N/P.a}.`,`Blue: 1/${P.b} of ${P.N} = ${P.N/P.b}.`,`Red = ${P.N} − ${P.N/P.a} − ${P.N/P.b}.`]:['Ask the Swift: "How many drops?"']});
+      numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(part===0){if(+v===P.rest){logA('frac','feathers rest',true);flash(true,'Correct! Now tell the Swift.',()=>{part=1;render();});}else{pzMiss('frac','feathers rest');flash(false,'Check your fractions again!');clr();}}else{if(+v===P.drops)next();else{flash(false,'That doesn\'t match. Ask the Swift again!');clr();}}}});}
+    else{const txt=part===0?'Cendra\'s red feathers need dew to shine. <b>Ask the Navigator: "How many red feathers?"</b> Type their answer:':`Each red feather needs <b>${P.k} drops</b> of dew. How many drops for <b>${P.rest} feathers</b>?`;
+      shell('Sky Perch · Feathers','Team mission 1 of 3',`<div class="q card">⚡ ${txt}</div>${part===1?`<div class="beegrid">${Array.from({length:P.rest},()=>`<span class="grp">${'💧'.repeat(P.k)}</span>`).join('')}</div>`:''}<div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>part===0?['The Navigator works it out first. Ask them!']:[`Count by ${P.k}s, ${P.rest} times.`,'You can count the drops in the picture!']});
+      numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(part===0){if(+v===P.rest)flash(true,'Got it!',()=>{part=1;render();});else{flash(false,'Ask the Navigator to check again!');clr();}}else{if(+v===P.drops){logA('mult','dew drops',true);app.querySelector('.pz-body').innerHTML=`<div class="q card center">⚡ Tell the Navigator: <b style="font-size:26px">"${P.drops} drops!"</b></div><button class="btn primary" id="ok">The Navigator typed it ▸</button>`;$('#ok').onclick=next;}else{pzMiss('mult','dew drops');flash(false,'Count again!');clr();}}}});}
+  };render();
+}
+function gateDance(){
+  startPuzzle('coop');const C=G.progress.coop;const D=dance2(C.seed);const word=WORDS[C.seed%WORDS.length];
+  const next=()=>{C.step=3;save();flash(true,'What a beautiful dance!',gateLock2);};
+  const AR={up:'⬆️',down:'⬇️',left:'⬅️',right:'➡️'};
+  if(isNav()){const opts=shuffle([word,...shuffle(WORDS.filter(w=>w!==word)).slice(0,3)]);
+    shell('Sky Perch · Dance','Team mission 2 of 3',`<div class="q card">🧭 You found Cendra's <b>dance card</b>! Read the steps to the Swift, one at a time:<div class="dancecard">${D.steps.map((s,i)=>`<span><small>${i+1}</small>${AR[s]}</span>`).join('')}</div>The Swift moves the little bird. If every step is right, the bird lands on the orchid.</div><div class="card"><b>When the dance is done, the Swift hears a secret word. Tap the word they tell you:</b><div class="row" style="flex-wrap:wrap">${opts.map(w=>`<button class="btn small" data-w="${w}">${w}</button>`).join('')}</div></div>`,{cls:'night',bg:BG.gate,hints:()=>['Say each step clearly: "Step one: up!"','Wait for the Swift to tap before you say the next step.']});
+    $$('[data-w]').forEach(b=>b.onclick=()=>{if(b.dataset.w===word){logA('team','dance',true);next();}else flash(false,'That\'s not the word. Ask the Swift again!');});}
+  else{let cur='c1',seq=[];
+    shell('Sky Perch · Dance','Team mission 2 of 3',`<div class="q card">⚡ Cendra's dance is a secret! <b>Ask the Navigator for each step</b>, then tap the arrow. Steps: <b id="sc">0</b> / 6</div><div id="g"></div><div class="arrows"><button data-a="up">⬆️</button><button data-a="left">⬅️</button><button data-a="down">⬇️</button><button data-a="right">➡️</button></div><button class="btn ghost" id="rs">↺ Start the dance again</button>`,{cls:'night',bg:BG.gate,hints:()=>['Ask: "What is step one?"','If you make a mistake, start the dance again.']});
+    const draw=()=>grid5($('#g'),{cls:s=>[s===cur?'cur':'',s===D.goal?'goal':'fog'].join(' '),cell:s=>s===cur?'🐦':(s===D.goal?'🌺':''),tap:()=>{}});
+    const reset=()=>{cur='c1';seq=[];$('#sc').textContent=0;draw();};
+    $$('[data-a]').forEach(b=>b.onclick=()=>{const d=b.dataset.a;const v={up:[0,1],down:[0,-1],left:[-1,0],right:[1,0]}[d];const x=cur.charCodeAt(0)-97+v[0],y=+cur[1]+v[1];if(x<0||x>4||y<1||y>5){toast('Oops, that\'s off the branch!');return;}sfx('tap');cur='abcde'[x]+y;seq.push(d);$('#sc').textContent=seq.length;draw();
+      if(seq.length===6){if(seq.join()===D.steps.join()){logA('team','dance',true);app.querySelector('.pz-body').innerHTML=`<div class="q card center">⚡ Perfect dance! Cendra's orchid whispers a secret word:<div class="codebig" style="font-size:34px;letter-spacing:3px">${word}</div>Tell the Navigator!</div><button class="btn primary" id="ok">The Navigator tapped it ▸</button>`;$('#ok').onclick=next;}else{pzMiss('team','dance');flash(false,'Cendra lost the rhythm! Ask the Navigator again from step one.');reset();}}});
+    $('#rs').onclick=reset;draw();}
+}
+function gateLock2(){
+  startPuzzle('coop');const nav=isNav();const A=halfA2(navSeed()),B=halfB2(swiftSeed());
+  const code=String(A.v).padStart(2,'0')+String(B.v).padStart(2,'0');
+  const clue=nav?`🔢 <b>FIRST two digits:</b> ${A.txt}`:`🔢 <b>LAST two digits:</b> ${B.txt}`;
+  shell('Sky Perch · Lock','Team mission 3 of 3',`<div style="width:120px;margin:0 auto">${ART.cendra(true)}</div><div class="q card">A <b>4-digit lock</b> of vines holds Cendra. You have half of the code; your partner has the other half. Solve your half, then put them together!<div class="clue" style="margin-top:8px">${clue}</div></div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>nav?['An hour has 60 minutes.',`1/${A.q} of 60 is ${60/A.q}, so ${A.p}/${A.q} is ${A.v}. Your half goes first!`]:[`${B.a} flowers with ${B.b} petals is ${B.a} × ${B.b}.`,`Count by ${B.b}s, ${B.a} times: that's ${B.v}. The Navigator's half goes first!`]});
+  numpad($('#np'),{max:4,label:'Free Cendra 🌺',onSubmit:(v,clr)=>{if(v===code){logA('team','sky code',true);gateWin2();}else{pzMiss('team','sky code');flash(false,v.length<4?'The code has 4 digits.':'The vines hold tight. Check both halves together!');clr();}}});
+}
+function gateWin2(){
+  const s=finishPuzzle();G.progress.tarsi=true;G.unlocked=Math.max(G.unlocked||1,3);
+  G.stats=G.stats||{adv:0,best:0};G.stats.adv++;const tot=Object.values(G.progress.done).reduce((a,d)=>a+(d.stars||0),0);G.stats.best=Math.max(G.stats.best||0,tot);save();
+  story([
+    {who:'narr',art:()=>ART.cendra(true),text:'Snap, snap, SNAP! The vines fall away and warm sunlight pours onto the Sky Perch.'},
+    {who:'cendra',art:()=>ART.cendra(false),cls:'thaw',text:'Oh! I can move! I can DANCE! Thank you, Rangers!'},
+    {who:'cendra',text:'My gift is the <b>Sky Dance</b>. When I dance, the orchids bloom and the canopy fills with colour again.'},
+    {who:'cendra',art:ART.hornbill,text:'The hornbill\'s name is <b>Raja Kelabu</b>, the Grey King. He was the <b>thirteenth Guardian</b>, the Guardian of the Sky. We all forgot him… and he became so lonely.'},
+    {who:'kancil',text:'Then we will not fight him, Rangers. We will <b>help</b> him. A friend who was forgotten needs to be found again.'},
+    {who:'cendra',text:'He flew towards the <b>Volcano Isle</b>. Komo the Komodo lives there… and Komo is in danger!'},
+    {who:'narr',art:()=>ART.tree(false),text:`<b>Chapter 2 complete!</b> Two Guardians are free. Chapter 3: <b>The Volcano Isle</b> is coming soon…`}
+  ],()=>reward(s,'Team Mission',showMap),BG.gate);
+}
+function showIntro2(){
+  const role=isNav()?[{who:'kancil',text:'{name}, our Navigator: find out <b>where</b> the hornbill came from.'}]:[{who:'kancil',text:'{name}, our Swift: find out <b>why</b> the hornbill took the Guardians.'}];
+  story([
+    {who:'narr',art:()=>ART.tree(false),text:'Tarsi is free, and one branch of the Great Tree is green again. But many Guardians are still made of stone.'},
+    {who:'kancil',art:ART.feather,text:'Rangers! This grey feather belongs to a <b>hornbill</b>. Hornbills live high up in the treetops… in the <b>Orchid Canopy</b>.'},
+    {who:'narr',art:()=>ART.cendra(true),text:'Up in the canopy lives <b>Cendra the Bird-of-Paradise</b>. Her dance makes the orchids bloom. Last night, the Mist turned her to stone.'},
+    {who:'tarsi',text:'I\'m coming too! Tap the <b>👁 Night Eyes</b> button and I\'ll light up hidden things near you — secret bridges, and maybe golden feathers!'},
+    ...role,
+    {who:'kancil',text:'Climb to <b>Cendra\'s Sky Perch</b> at the very top, and free her together. Off you go!'}
+  ],()=>{G.progress.intro=true;save();showWorld();},BG.river);
+}
+/* ---- chapter config ---- */
+const CH={
+  1:{n:1,name:'The Whispering River',guardian:'Tarsi the Tarsier',gArt:'tarsi',map:WMAP1,style:'river',nodes:NODES1,art:{nav:['mira','map','board'],swift:['firefly','pond','ant']},nn:{nav:['Mira the Monkey','the Torn Map','the Stone Chess Table'],swift:['the Firefly Lanterns','the Lily Pad Pond','Chief Ant']},
+     crates:crates1,crateWord:'Boulders',gateName:'Moon Gate',gate:()=>pGate(),intro:()=>showIntro(),spots:FEATHER_SPOTS,
+     sign:()=>`<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>${crates1().expr}</b>. Then the Mist on the bridge will lift."`,
+     mist:id=>id==='A'?`The Mist is too thick! Help ${CH[1].nn[G.role][0]} first.`:id==='B'?'A wall of Mist covers the bridge. Maybe the stone plates nearby can clear it…':'Thick Mist hides the Moon Gate. Finish your three places first.',
+     guardTalk:'Thank you for freeing me, Rangers! My Night Eyes see more Guardians waiting…',
+     clues:()=>isNav()?[['mistNorth','🗺️ The Grey Mist rolled down from the North Hills.'],['mapGate','🗺️ The map shows Tarsi frozen at the Moon Gate.'],['feather','🪶 A huge grey feather — bigger than any forest bird.'],['codeA',`🔢 Moon Gate code, FIRST two digits: ${halfA(sd()).txt}.`]]:[['tarsiTaken','✨ The fireflies saw Tarsi carried off toward the Moon Gate.'],['footprints','👣 Giant bird footprints by the pond.'],['shadow','🐜 A huge shadow with a horn on its beak. It sounded sad.'],['codeB',`🔢 Moon Gate code, LAST two digits: ${halfB(sd()).txt}.`]],
+     hints:['Hidden near the start','Hidden near the river','Hidden in the northern woods'],
+     objective:()=>{const n=CH[1].nodes[G.role],d=G.progress.done,nm=CH[1].nn[G.role];
+       if(!d[n[0].id])return `Find ${nm[0]} near the start and help them.`;
+       if(!d[n[1].id])return `The Mist has cleared! Go north and find ${nm[1]}.`;
+       if(!G.progress.boulder)return 'Mist is blocking the bridge! Read the old sign, then push two number boulders onto the stone plates.';
+       if(!d[n[2].id])return `Cross the bridge and find ${nm[2]} in the northern woods.`;
+       if(!d.coop)return 'Your clues are ready! Sit with your partner and walk to the Moon Gate at the very top.';
+       return 'Tarsi is free! Look for secret treasures, start a New Game, or play Chapter 2.';}},
+  2:{n:2,name:'The Orchid Canopy',guardian:'Cendra the Bird-of-Paradise',gArt:'cendra',map:WMAP2,style:'canopy',nodes:NODES2,art:{nav:['pip','nuri','nest'],swift:['bee','statue','gecko']},nn:{nav:['Pip the Sugar Glider','Nuri the Lory','the Old Nest'],swift:['Lebah the Bee','the Knight Statue','Tokek the Gecko']},
+     crates:crates2,crateWord:'Crates',gateName:'Sky Perch',gate:()=>pGate2(),intro:()=>showIntro2(),spots:{f1:[[1,21],[11,21],[10,24],[2,25],[11,23],[9,20]],f2:[[11,11],[11,15],[10,10],[11,13],[8,16],[9,10]],f3:[[1,4],[11,4],[2,3],[10,3],[11,6],[1,6]]},hiddenFeathers:true,
+     sign:()=>`<b>The Balance Lift sign says:</b><br>"Push two crates onto the two pans. Together they must weigh exactly <b>${crates2().expr}</b>. Then the rope lift will carry you up!"`,
+     mist:id=>id==='A'?`Thick Mist! Help ${CH[2].nn[G.role][0]} first.`:id==='B'?'The rope lift is stuck. Balance the crates on the pans first!':'Thick Mist hides Cendra\'s Sky Perch. Finish your three places first.',
+     guardTalk:'Thank you, Rangers! Look how the orchids bloom when I dance! 💃🌺',
+     clues:()=>isNav()?[['nest','🪺 The hornbill\'s old nest is in the tallest tree. Nobody visits him.'],['forgot','📜 He once carried messages for the Great Tree. Then everyone forgot him.'],['thirteen','🖼️ An old drawing shows THIRTEEN Guardians. The last one is a hornbill.'],['codeA',`🔢 Sky Perch code, FIRST two digits: ${halfA2(sd()).txt}.`]]:[['song','🐝 Every night the hornbill sings a very sad song.'],['sky','♞ "The thirteenth Guardian watches the SKY."'],['alone','🦎 He doesn\'t want to hurt anyone. He just doesn\'t want to be alone.'],['codeB',`🔢 Sky Perch code, LAST two digits: ${halfB2(sd()).txt}.`]],
+     hints:['Only Night Eyes can see it…','Glowing somewhere in the middle canopy','Hidden high in the treetops'],
+     objective:()=>{const n=CH[2].nodes[G.role],d=G.progress.done,nm=CH[2].nn[G.role];
+       if(!d[n[0].id])return `Find ${nm[0]} in the garden and help.`;
+       if(!(G.progress.rev&&G.progress.rev['6,18']&&G.progress.rev['6,19']))return 'There\'s a hidden bridge to the north! Walk to the edge and tap 👁 Night Eyes.';
+       if(!d[n[1].id])return `Cross the hidden bridge and find ${nm[1]}.`;
+       if(!G.progress.boulder)return 'The rope lift is stuck! Read the sign, then push two crates onto the pans so they balance.';
+       if(!d[n[2].id])return `Ride up and find ${nm[2]} in the high canopy.`;
+       if(!d.coop)return 'Your clues are ready! Meet your partner at Cendra\'s Sky Perch at the very top.';
+       return 'Cendra is free! Hunt for golden feathers with Night Eyes, or start a New Game.';}}
+};
+function CHP(){return CH[G.chap||1];}
+function freshProgress(){return{intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};}
+function chFreed(n){if((G.chap||1)===n)return !!G.progress.tarsi;return !!(G.cp&&G.cp[n]&&G.cp[n].progress&&G.cp[n].progress.tarsi);}
+function switchChapter(n){
+  const cur=G.chap||1;if(n===cur)return;G.cp=G.cp||{};
+  G.cp[cur]={progress:G.progress,seed:G.seed||0,link:G.link||null,world:G.world||null};
+  const b=G.cp[n];delete G.cp[n];
+  if(b){G.progress=b.progress;G.seed=b.seed;G.link=b.link;G.world=b.world;}else{G.progress=freshProgress();G.seed=1+Math.floor(Math.random()*999);G.link=null;G.world=null;}
+  G.chap=n;save();
+}
+function showChapters(){
+  SCREEN='chapters';
+  const card=(n,title,sub,open,done)=>`<button class="chapcard ${open?'':'locked'}" data-ch="${n}"><div class="chn">Chapter ${n}</div><div class="cht">${title}</div><div class="chs">${sub}</div><div class="chb">${done?'✅ Guardian freed':open?'▶ Play':'🔒 Locked'}</div></button>`;
+  app.innerHTML=`<div class="screen title" style="text-align:left"><div class="pz-top"><button class="iconbtn" id="bk">‹</button><div class="pz-title" style="color:#fff"><b>Choose a chapter</b><span>Ranger ${esc(G.name)}</span></div></div>
+    ${card(1,'The Whispering River','Free Tarsi the Tarsier',true,chFreed(1))}
+    ${card(2,'The Orchid Canopy','Free Cendra the Bird-of-Paradise',chFreed(1),chFreed(2))}
+    ${card(3,'The Volcano Isle','Komo the Komodo — coming soon',false,false)}</div>`;
+  $('#bk').onclick=showTitle;
+  $$('[data-ch]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ch;if(n===3){toast('Chapter 3 is coming soon!');return;}if(n===2&&!chFreed(1)){toast('Free Tarsi in Chapter 1 first!');return;}sfx('tap');switchChapter(n);if(!G.progress.intro)CHP().intro();else showWorld();});
+}
+
+function paintCanopy(c,b,x,y,X,Y,T){
+  if(b==='void'||b==='hidden'||b==='rope'||b==='foliage'){const g=c.createLinearGradient(X,Y,X,Y+T);g.addColorStop(0,'#1d4a2c');g.addColorStop(1,'#163b23');c.fillStyle=g;c.fillRect(X,Y,T+1,T+1);c.fillStyle='rgba(76,140,80,.35)';ell(c,X+T*(.2+hash(x,y)*.6),Y+T*(.3+hash(y,x)*.4),T*.18,T*.08);}
+  if(b==='rope'){c.fillStyle='#a1764a';for(let i=0;i<4;i++)c.fillRect(X+T*.18,Y+i*T/4+T*.04,T*.64,T*.15);c.strokeStyle='#d7b98e';c.lineWidth=T*.05;c.beginPath();c.moveTo(X+T*.14,Y);c.lineTo(X+T*.14,Y+T);c.moveTo(X+T*.86,Y);c.lineTo(X+T*.86,Y+T);c.stroke();}
+  if(b==='deck'||b==='orchid'){c.fillStyle='#c19a6b';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='#9c7448';c.lineWidth=T*.03;for(let i=1;i<4;i++){c.beginPath();c.moveTo(X,Y+i*T/4);c.lineTo(X+T,Y+i*T/4);c.stroke();}c.fillStyle='#8b6239';ell(c,X+T*(.2+hash(x,y)*.6),Y+T*(.12+.25*Math.floor(hash(y,x)*3)),T*.025,T*.025);
+    const below=y+1<WH?W.base[y+1][x]:'void';if(['void','hidden','rope','foliage'].includes(below)){c.fillStyle='rgba(0,0,0,.28)';c.fillRect(X,Y+T*.86,T+1,T*.14);}}
+  if(b==='orchid'){[[.3,.35,'#ce93d8'],[.68,.62,'#f48fb1']].forEach(([fx,fy,col])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,X+T*fx+Math.cos(a)*T*.07,Y+T*fy+Math.sin(a)*T*.07,T*.06,T*.06);}c.fillStyle='#fff59d';ell(c,X+T*fx,Y+T*fy,T*.035,T*.035);});}
+}
+function paintFoliage(c,x,y,T){const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;c.fillStyle='rgba(0,0,0,.2)';ell(c,X+T*.55,Y+T*.85,T*.42,T*.16);c.fillStyle='#1b5e20';ell(c,X+T*.5+j,Y+T*.45,T*.5,T*.44);c.fillStyle='#2e7d32';ell(c,X+T*.42+j,Y+T*.36,T*.34,T*.3);c.fillStyle='#66bb6a';ell(c,X+T*.36+j,Y+T*.28,T*.14,T*.11);c.strokeStyle='#4caf50';c.lineWidth=T*.04;c.beginPath();c.moveTo(X+T*.3,Y+T*.6);c.quadraticCurveTo(X+T*.2,Y+T*.9,X+T*.35,Y+T*1.05);c.stroke();c.fillStyle='#f48fb1';ell(c,X+T*.7+j,Y+T*.3,T*.05,T*.05);}
+function nightEyes(){const p=W.p;G.progress.rev=G.progress.rev||{};let nb=false,nf=false;for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='hidden'&&Math.max(Math.abs(x-p.x),Math.abs(y-p.y))<=3&&!G.progress.rev[x+','+y]){G.progress.rev[x+','+y]=1;nb=true;}}
+  W.feathers.forEach(f=>{if(!G.progress.rev[f.id]&&!G.progress.treasures[f.id]&&Math.max(Math.abs(f.x-p.x),Math.abs(f.y-p.y))<=3){G.progress.rev[f.id]=1;nf=true;}});
+  if(nb){save();sfx('sparkle');toast('👁 Tarsi found a hidden bridge!',2500);if(W.ctx)W.stat=drawStatic(W.T,W.dpr);}else if(nf){save();sfx('sparkle');toast('👁 Something golden is glimmering nearby…',2500);}}
+
 /* ========== JOURNAL ========== */
 function showJournal(back){
   SCREEN='journal';const T=G.progress.treasures,Cl=G.progress.clues;
-  const items=[['f1','🪶','Golden Feather','Hidden near the start'],['f2','🪶','Golden Feather','Hidden near the river'],['f3','🪶','Golden Feather','Hidden in the northern woods'],['riddle','🔮','Riddle Pearl','A stone that asks questions'],['shrine','💠','Crystal Pawn','A shrine for chess masters'],['twin','🍂','Silver Leaf','Two halves make one']];
-  const clues=isNav()?[['mistNorth','🗺️ The Grey Mist rolled down from the North Hills.'],['mapGate','🗺️ The map shows Tarsi frozen at the Moon Gate.'],['feather','🪶 A huge grey feather — bigger than any forest bird.'],['codeA',`🔢 Moon Gate code, FIRST two digits: ${halfA(sd()).txt}.`]]:[['tarsiTaken','✨ The fireflies saw Tarsi carried off toward the Moon Gate.'],['footprints','👣 Giant bird footprints by the pond.'],['shadow','🐜 A huge shadow with a horn on its beak. It sounded sad.'],['codeB',`🔢 Moon Gate code, LAST two digits: ${halfB(sd()).txt}.`]];
+  const HN=CHP().hints;const items=[['f1','🪶','Golden Feather',HN[0]],['f2','🪶','Golden Feather',HN[1]],['f3','🪶','Golden Feather',HN[2]],['riddle','🔮','Riddle Pearl','A stone that asks questions'],['shrine','💠','Crystal Pawn','A shrine for chess masters'],['twin','🍂','Silver Leaf','Two halves make one']];
+  const clues=CHP().clues();
   const n=items.filter(i=>T[i[0]]).length;
   app.innerHTML=`<div class="screen mapscreen"><div class="bar"><button class="iconbtn" id="bk">‹</button><div class="who">Ranger Journal<span>${esc(G.name)} · ${isNav()?'NAVIGATOR':'SWIFT'}</span></div></div>
-    <h3>💎 Secret treasures · Chapter 1 (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
+    <h3>💎 Secret treasures · Chapter ${G.chap||1} (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
     <h3 style="margin-top:14px">🔍 My clues</h3>${clues.filter(c=>Cl[c[0]]).map(c=>`<div class="clue">${c[1]}</div>`).join('')||'<p class="small">No clues yet. Explore the map!</p>'}
-    <h3 style="margin-top:14px">🐾 Guardians freed (${G.progress.tarsi?1:0}/12)</h3><div class="guard">${Array.from({length:12},(_,i)=>i===0&&G.progress.tarsi?`<div style="background:#fdf6e3">${ART.tarsi(false)}</div>`:'<div>?</div>').join('')}</div>
-    ${G.progress.tarsi?'<p class="small">Tarsi the Tarsier — gift: Night Eyes.</p>':''}</div>`;
+    <h3 style="margin-top:14px">🐾 Guardians freed (${[chFreed(1),chFreed(2)].filter(Boolean).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>i===0&&chFreed(1)?`<div style="background:#fdf6e3">${ART.tarsi(false)}</div>`:i===1&&chFreed(2)?`<div style="background:#fdf6e3">${ART.cendra(false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>').join('')}</div>
+    <p class="small">${[chFreed(1)?'Tarsi the Tarsier — Night Eyes.':'',chFreed(2)?'Cendra the Bird-of-Paradise — Sky Dance.':''].filter(Boolean).join(' ')}</p></div>`;
   $('#bk').onclick=back;
 }
 
@@ -1202,7 +1523,7 @@ function showParent(){
       <label>Role on this phone</label><select id="rl"><option value="nav" ${isNav()?'selected':''}>Navigator (older)</option><option value="swift" ${!isNav()?'selected':''}>Swift (younger)</option></select>
       <div class="small">Changing the role restarts Chapter 1 for this phone.</div><button class="btn green" id="sp">Save profile</button></div>
     <div class="card"><b>Reset</b><button class="btn ghost" id="rc">New Game with new puzzles (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
-    <p class="small center">Guardians of Nusantara · prototype v0.4</p></div>`;
+    <p class="small center">Guardians of Nusantara · prototype v0.5</p></div>`;
   $('#bk').onclick=showTitle;
   $('#p15').onclick=()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showParent();};
   $('#rd').onclick=()=>{G.daily.ok=false;save();toast('Duty check undone');showParent();};
