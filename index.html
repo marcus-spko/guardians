@@ -199,6 +199,7 @@ table.rep{width:100%;border-collapse:collapse;font-size:14px}table.rep td,table.
 /* ========== DATA (puzzles verified offline with python-chess / BFS) ========== */
 const CHESS = {"nav_m1": {"fen": "6rk/pp4pp/2pb4/q5N1/8/1P6/P4PPP/3Q1RK1", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "g5f3", "g1h1", "f1e1", "d1d6", "d1h5", "d1d5", "d1g4", "d1d4", "d1f3", "d1d3", "d1e2", "d1d2", "d1c2", "d1e1", "d1c1", "d1b1", "d1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["g5f7"]}, "swift_m1": {"fen": "r4rk1/pp3p1p/2p3p1/6N1/8/7Q/PPP2PPP/6K1", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5f3", "h3c8", "h3h7", "h3d7", "h3h6", "h3e6", "h3h5", "h3f5", "h3h4", "h3g4", "h3g3", "h3f3", "h3e3", "h3d3", "h3c3", "h3b3", "h3a3", "g1h1", "g1f1", "g2g3", "f2f3", "c2c3", "b2b3", "a2a3", "g2g4", "f2f4", "c2c4", "b2b4", "a2a4"], "mates": ["h3h7"]}, "shrine_m2": {"fen": "3r3k/pp4pp/2p1Q3/q5N1/2B5/1P6/P4PPP/5RK1", "legal": ["e6g8", "e6e8", "e6c8", "e6f7", "e6e7", "e6d7", "e6h6", "e6g6", "e6f6", "e6d6", "e6c6", "e6f5", "e6e5", "e6d5", "e6g4", "e6e4", "e6h3", "e6e3", "e6e2", "e6e1", "g5h7", "g5f7", "g5e4", "g5h3", "g5f3", "c4a6", "c4d5", "c4b5", "c4d3", "c4e2", "g1h1", "f1e1", "f1d1", "f1c1", "f1b1", "f1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "keys": {"e6g8": {"d8g8": {"legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "g5f3", "c4g8", "c4f7", "c4e6", "c4a6", "c4d5", "c4b5", "c4d3", "c4e2", "g1h1", "f1e1", "f1d1", "f1c1", "f1b1", "f1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["g5f7"]}}}}};
 const STONES = [{"safe": ["a3", "b3", "b5", "c4", "d3", "d4", "e2", "e4"], "path": ["a1", "b3", "d4", "b5", "a3", "c4", "e5"]}, {"safe": ["a3", "c1", "c2", "d1", "d3", "d4", "e2", "e3"], "path": ["a1", "c2", "d4", "e2", "c1", "d3", "e5"]}, {"safe": ["b1", "b2", "c2", "d1", "d2", "d3", "d5", "e3"], "path": ["a1", "c2", "e3", "d1", "b2", "d3", "e5"]}, {"safe": ["a4", "b2", "b3", "c2", "c4", "c5", "d5", "e4"], "path": ["a1", "b3", "c5", "a4", "b2", "c4", "e5"]}];
+const POOLS = {"M1": [{"fen": "6rk/pp4pp/2pb4/q5N1/8/1P6/P4PPP/3Q1RK1", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "g5f3", "g1h1", "f1e1", "d1d6", "d1h5", "d1d5", "d1g4", "d1d4", "d1f3", "d1d3", "d1e2", "d1d2", "d1c2", "d1e1", "d1c1", "d1b1", "d1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["g5f7"]}, {"fen": "kr6/pp4pp/4bp2/1N5q/8/6P1/PPP4P/1KR1Q3", "legal": ["b5c7", "b5a7", "b5d6", "b5d4", "b5c3", "b5a3", "e1e6", "e1e5", "e1a5", "e1e4", "e1b4", "e1e3", "e1c3", "e1f2", "e1e2", "e1d2", "e1h1", "e1g1", "e1f1", "e1d1", "c1d1", "b1a1", "g3g4", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["b5c7"]}, {"fen": "r4rk1/pp3p1p/2p3p1/6N1/8/7Q/PPP2PPP/6K1", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5f3", "h3c8", "h3h7", "h3d7", "h3h6", "h3e6", "h3h5", "h3f5", "h3h4", "h3g4", "h3g3", "h3f3", "h3e3", "h3d3", "h3c3", "h3b3", "h3a3", "g1h1", "g1f1", "g2g3", "f2f3", "c2c3", "b2b3", "a2a3", "g2g4", "f2f4", "c2c4", "b2b4", "a2a4"], "mates": ["h3h7"]}, {"fen": "1kr4r/p1p3pp/1p3p2/1N6/8/Q7/PPP2PPP/1K6", "legal": ["b5c7", "b5a7", "b5d6", "b5d4", "b5c3", "a3f8", "a3e7", "a3a7", "a3d6", "a3a6", "a3c5", "a3a5", "a3b4", "a3a4", "a3h3", "a3g3", "a3f3", "a3e3", "a3d3", "a3c3", "a3b3", "b1c1", "b1a1", "h2h3", "g2g3", "f2f3", "c2c3", "b2b3", "h2h4", "g2g4", "f2f4", "c2c4", "b2b4"], "mates": ["a3a7"]}, {"fen": "2k3n1/1p6/b4QR1/B7/8/8/PP3PPP/6K1", "legal": ["g6g8", "g6g7", "g6h6", "g6g5", "g6g4", "g6g3", "f6h8", "f6f8", "f6d8", "f6g7", "f6f7", "f6e7", "f6e6", "f6d6", "f6c6", "f6b6", "f6a6", "f6g5", "f6f5", "f6e5", "f6h4", "f6f4", "f6d4", "f6f3", "f6c3", "a5d8", "a5c7", "a5b6", "a5b4", "a5c3", "a5d2", "a5e1", "g1h1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "b2b4", "a2a4"], "mates": ["f6d8"]}, {"fen": "1r5k/1p3B1p/6n1/8/5Q2/8/5PPP/6K1", "legal": ["f7g8", "f7e8", "f7g6", "f7e6", "f7d5", "f7c4", "f7b3", "f7a2", "f4b8", "f4c7", "f4h6", "f4f6", "f4d6", "f4g5", "f4f5", "f4e5", "f4h4", "f4g4", "f4e4", "f4d4", "f4c4", "f4b4", "f4a4", "f4g3", "f4f3", "f4e3", "f4d2", "f4c1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "h2h4", "g2g4"], "mates": ["f4f6"]}, {"fen": "5k2/4ppp1/4r3/2R2R2/8/5B2/PP3PPP/6K1", "legal": ["f5f7", "f5f6", "f5h5", "f5g5", "f5e5", "f5d5", "f5f4", "c5c8", "c5c7", "c5c6", "c5e5", "c5d5", "c5b5", "c5a5", "c5c4", "c5c3", "c5c2", "c5c1", "f3a8", "f3b7", "f3c6", "f3h5", "f3d5", "f3g4", "f3e4", "f3e2", "f3d1", "g1h1", "g1f1", "h2h3", "g2g3", "b2b3", "a2a3", "h2h4", "g2g4", "b2b4", "a2a4"], "mates": ["c5c8"]}, {"fen": "3qk3/pp1ppp2/r7/4QR2/8/8/PP3PPP/6K1", "legal": ["f5f7", "f5f6", "f5h5", "f5g5", "f5f4", "f5f3", "e5h8", "e5b8", "e5g7", "e5e7", "e5c7", "e5f6", "e5e6", "e5d6", "e5d5", "e5c5", "e5b5", "e5a5", "e5f4", "e5e4", "e5d4", "e5g3", "e5e3", "e5c3", "e5e2", "e5e1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "b2b4", "a2a4"], "mates": ["e5h8"]}, {"fen": "1k6/rp6/BQp5/8/8/8/6PP/6K1", "legal": ["b6d8", "b6c7", "b6b7", "b6a7", "b6c6", "b6c5", "b6b5", "b6a5", "b6d4", "b6b4", "b6e3", "b6b3", "b6f2", "b6b2", "b6b1", "a6b7", "a6b5", "a6c4", "a6d3", "a6e2", "a6f1", "g1f2", "g1h1", "g1f1", "h2h3", "g2g3", "h2h4", "g2g4"], "mates": ["b6d8"]}, {"fen": "7k/pp5p/6pn/2rQ4/8/6B1/PP3P1P/6K1", "legal": ["d5g8", "d5d8", "d5f7", "d5d7", "d5b7", "d5e6", "d5d6", "d5c6", "d5h5", "d5g5", "d5f5", "d5e5", "d5c5", "d5e4", "d5d4", "d5c4", "d5f3", "d5d3", "d5b3", "d5g2", "d5d2", "d5h1", "d5d1", "g3b8", "g3c7", "g3d6", "g3e5", "g3h4", "g3f4", "g1g2", "g1h1", "g1f1", "h2h3", "f2f3", "b2b3", "a2a3", "h2h4", "f2f4", "b2b4", "a2a4"], "mates": ["g3e5"]}, {"fen": "2k3r1/ppp3R1/8/8/8/8/PP3PP1/3QR1K1", "legal": ["g7g8", "g7h7", "g7f7", "g7e7", "g7d7", "g7c7", "g7g6", "g7g5", "g7g4", "g7g3", "g1h2", "g1h1", "g1f1", "e1e8", "e1e7", "e1e6", "e1e5", "e1e4", "e1e3", "e1e2", "e1f1", "d1d8", "d1d7", "d1d6", "d1h5", "d1d5", "d1g4", "d1d4", "d1a4", "d1f3", "d1d3", "d1b3", "d1e2", "d1d2", "d1c2", "d1c1", "d1b1", "d1a1", "g2g3", "f2f3", "b2b3", "a2a3", "g2g4", "f2f4", "b2b4", "a2a4"], "mates": ["g7g8"]}, {"fen": "4k3/r1R2p2/2N1p3/1R6/8/8/PP5P/6K1", "legal": ["c7c8", "c7f7", "c7e7", "c7d7", "c7b7", "c7a7", "c6d8", "c6b8", "c6e7", "c6a7", "c6e5", "c6a5", "c6d4", "c6b4", "b5b8", "b5b7", "b5b6", "b5h5", "b5g5", "b5f5", "b5e5", "b5d5", "b5c5", "b5a5", "b5b4", "b5b3", "g1g2", "g1f2", "g1h1", "g1f1", "h2h3", "b2b3", "a2a3", "h2h4", "b2b4", "a2a4"], "mates": ["b5b8"]}, {"fen": "2k5/1ppp3b/8/N1Rq2r1/4R3/8/1P3PPP/6K1", "legal": ["c5c7", "c5c6", "c5d5", "c5b5", "c5c4", "c5c3", "c5c2", "c5c1", "a5b7", "a5c6", "a5c4", "a5b3", "e4e8", "e4e7", "e4e6", "e4e5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4b4", "e4a4", "e4e3", "e4e2", "e4e1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "h2h4", "g2g4", "f2f4", "b2b4"], "mates": ["e4e8"]}, {"fen": "3rk3/pp1pp1R1/8/2b5/8/7R/PP3PPP/Q5K1", "legal": ["g7g8", "g7h7", "g7f7", "g7e7", "g7g6", "g7g5", "g7g4", "g7g3", "h3h8", "h3h7", "h3h6", "h3h5", "h3h4", "h3g3", "h3f3", "h3e3", "h3d3", "h3c3", "h3b3", "h3a3", "g1h1", "g1f1", "a1f1", "a1e1", "a1d1", "a1c1", "a1b1", "g2g3", "b2b3", "a2a3", "g2g4", "b2b4", "a2a4"], "mates": ["h3h8"]}], "M2": [{"fen": "3r3k/pp4pp/2p1Q3/q5N1/2B5/1P6/P4PPP/5RK1", "legal": ["e6g8", "e6e8", "e6c8", "e6f7", "e6e7", "e6d7", "e6h6", "e6g6", "e6f6", "e6d6", "e6c6", "e6f5", "e6e5", "e6d5", "e6g4", "e6e4", "e6h3", "e6e3", "e6e2", "e6e1", "g5h7", "g5f7", "g5e4", "g5h3", "g5f3", "c4a6", "c4d5", "c4b5", "c4d3", "c4e2", "g1h1", "f1e1", "f1d1", "f1c1", "f1b1", "f1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "keys": {"e6g8": {"d8g8": {"legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "g5f3", "c4g8", "c4f7", "c4e6", "c4a6", "c4d5", "c4b5", "c4d3", "c4e2", "g1h1", "f1e1", "f1d1", "f1c1", "f1b1", "f1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["g5f7"]}}}}, {"fen": "k3r3/pp4pp/3Q1p2/1N5q/5B2/6P1/PPP4P/1KR5", "legal": ["d6f8", "d6d8", "d6b8", "d6e7", "d6d7", "d6c7", "d6f6", "d6e6", "d6c6", "d6b6", "d6a6", "d6e5", "d6d5", "d6c5", "d6d4", "d6b4", "d6d3", "d6a3", "d6d2", "d6d1", "b5c7", "b5a7", "b5d4", "b5c3", "b5a3", "f4h6", "f4g5", "f4e5", "f4e3", "f4d2", "c1h1", "c1g1", "c1f1", "c1e1", "c1d1", "b1a1", "g3g4", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "keys": {"d6b8": {"e8b8": {"legal": ["b5c7", "b5a7", "b5d6", "b5d4", "b5c3", "b5a3", "f4b8", "f4c7", "f4h6", "f4d6", "f4g5", "f4e5", "f4e3", "f4d2", "c1h1", "c1g1", "c1f1", "c1e1", "c1d1", "b1a1", "g3g4", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["b5c7"]}}}}, {"fen": "4k3/pb2pp2/3pb1R1/3r4/8/1Q6/PP3PPP/6K1", "legal": ["g6g8", "g6g7", "g6h6", "g6f6", "g6e6", "g6g5", "g6g4", "g6g3", "b3b7", "b3b6", "b3d5", "b3b5", "b3c4", "b3b4", "b3a4", "b3h3", "b3g3", "b3f3", "b3e3", "b3d3", "b3c3", "b3a3", "b3c2", "b3d1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "keys": {"g6g8": {"e8d7": {"legal": ["g8h8", "g8f8", "g8e8", "g8d8", "g8c8", "g8b8", "g8a8", "g8g7", "g8g6", "g8g5", "g8g4", "g8g3", "b3b7", "b3b6", "b3d5", "b3b5", "b3c4", "b3b4", "b3a4", "b3h3", "b3g3", "b3f3", "b3e3", "b3d3", "b3c3", "b3a3", "b3c2", "b3d1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["b3b7"]}}}}, {"fen": "b5k1/1p1Q2pp/4r3/1R6/8/4N3/PP3PPP/6K1", "legal": ["d7e8", "d7d8", "d7c8", "d7g7", "d7f7", "d7e7", "d7c7", "d7b7", "d7e6", "d7d6", "d7c6", "d7d5", "d7d4", "d7d3", "d7d2", "d7d1", "b5b7", "b5b6", "b5h5", "b5g5", "b5f5", "b5e5", "b5d5", "b5c5", "b5a5", "b5b4", "b5b3", "e3f5", "e3d5", "e3g4", "e3c4", "e3c2", "e3f1", "e3d1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "b2b4", "a2a4"], "keys": {"d7e6": {"g8h8": {"legal": ["e6g8", "e6e8", "e6c8", "e6f7", "e6e7", "e6d7", "e6h6", "e6g6", "e6f6", "e6d6", "e6c6", "e6b6", "e6a6", "e6f5", "e6e5", "e6d5", "e6g4", "e6e4", "e6c4", "e6h3", "e6b3", "b5b7", "b5b6", "b5h5", "b5g5", "b5f5", "b5e5", "b5d5", "b5c5", "b5a5", "b5b4", "b5b3", "e3f5", "e3d5", "e3g4", "e3c4", "e3c2", "e3f1", "e3d1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "b2b4", "a2a4"], "mates": ["e6e8", "e6c8"]}, "g8f8": {"legal": ["e6g8", "e6e8", "e6c8", "e6f7", "e6e7", "e6d7", "e6h6", "e6g6", "e6f6", "e6d6", "e6c6", "e6b6", "e6a6", "e6f5", "e6e5", "e6d5", "e6g4", "e6e4", "e6c4", "e6h3", "e6b3", "b5b7", "b5b6", "b5h5", "b5g5", "b5f5", "b5e5", "b5d5", "b5c5", "b5a5", "b5b4", "b5b3", "e3f5", "e3d5", "e3g4", "e3c4", "e3c2", "e3f1", "e3d1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "b2b4", "a2a4"], "mates": ["b5f5"]}}}}, {"fen": "1k2b3/p7/pppR4/8/5B2/8/P4PPP/6K1", "legal": ["d6d8", "d6d7", "d6h6", "d6g6", "d6f6", "d6e6", "d6c6", "d6d5", "d6d4", "d6d3", "d6d2", "d6d1", "f4h6", "f4g5", "f4e5", "f4g3", "f4e3", "f4d2", "f4c1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "a2a4"], "keys": {"d6d8": {"b8b7": {"legal": ["d8e8", "d8c8", "d8b8", "d8a8", "d8d7", "d8d6", "d8d5", "d8d4", "d8d3", "d8d2", "d8d1", "f4b8", "f4c7", "f4h6", "f4d6", "f4g5", "f4e5", "f4g3", "f4e3", "f4d2", "f4c1", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "a2a4"], "mates": ["d8b8"]}}}}, {"fen": "1k6/p6r/1p6/8/1N2Q3/7R/PP3PPP/6K1", "legal": ["e4e8", "e4a8", "e4h7", "e4e7", "e4b7", "e4g6", "e4e6", "e4c6", "e4f5", "e4e5", "e4d5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4f3", "e4e3", "e4d3", "e4e2", "e4c2", "e4e1", "e4b1", "b4c6", "b4a6", "b4d5", "b4d3", "b4c2", "h3h7", "h3h6", "h3h5", "h3h4", "h3g3", "h3f3", "h3e3", "h3d3", "h3c3", "h3b3", "h3a3", "g1h1", "g1f1", "g2g3", "f2f3", "b2b3", "a2a3", "g2g4", "f2f4", "a2a4"], "keys": {"h3h7": {"b8c8": {"legal": ["h7h8", "h7g7", "h7f7", "h7e7", "h7d7", "h7c7", "h7b7", "h7a7", "h7h6", "h7h5", "h7h4", "h7h3", "e4e8", "e4a8", "e4e7", "e4b7", "e4g6", "e4e6", "e4c6", "e4f5", "e4e5", "e4d5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4f3", "e4e3", "e4d3", "e4e2", "e4c2", "e4e1", "e4b1", "b4c6", "b4a6", "b4d5", "b4d3", "b4c2", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["e4e8", "e4a8"]}, "a7a6": {"legal": ["h7h8", "h7g7", "h7f7", "h7e7", "h7d7", "h7c7", "h7b7", "h7a7", "h7h6", "h7h5", "h7h4", "h7h3", "e4e8", "e4a8", "e4e7", "e4b7", "e4g6", "e4e6", "e4c6", "e4f5", "e4e5", "e4d5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4f3", "e4e3", "e4d3", "e4e2", "e4c2", "e4e1", "e4b1", "b4c6", "b4a6", "b4d5", "b4d3", "b4c2", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["e4e8", "e4b7"]}, "b6b5": {"legal": ["h7h8", "h7g7", "h7f7", "h7e7", "h7d7", "h7c7", "h7b7", "h7a7", "h7h6", "h7h5", "h7h4", "h7h3", "e4e8", "e4a8", "e4e7", "e4b7", "e4g6", "e4e6", "e4c6", "e4f5", "e4e5", "e4d5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4f3", "e4e3", "e4d3", "e4e2", "e4c2", "e4e1", "e4b1", "b4c6", "b4a6", "b4d5", "b4d3", "b4c2", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["e4e8", "e4b7"]}, "a7a5": {"legal": ["h7h8", "h7g7", "h7f7", "h7e7", "h7d7", "h7c7", "h7b7", "h7a7", "h7h6", "h7h5", "h7h4", "h7h3", "e4e8", "e4a8", "e4e7", "e4b7", "e4g6", "e4e6", "e4c6", "e4f5", "e4e5", "e4d5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4f3", "e4e3", "e4d3", "e4e2", "e4c2", "e4e1", "e4b1", "b4c6", "b4a6", "b4d5", "b4d3", "b4c2", "g1h1", "g1f1", "h2h3", "g2g3", "f2f3", "b2b3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["e4e8", "e4b7"]}}}}, {"fen": "1k6/rpp5/3rR3/8/N7/7B/PP3PP1/6K1", "legal": ["e6e8", "e6e7", "e6h6", "e6g6", "e6f6", "e6d6", "e6e5", "e6e4", "e6e3", "e6e2", "e6e1", "a4b6", "a4c5", "a4c3", "h3f5", "h3g4", "g1h2", "g1h1", "g1f1", "g2g3", "f2f3", "b2b3", "a2a3", "g2g4", "f2f4", "b2b4"], "keys": {"e6e8": {"d6d8": {"legal": ["e8h8", "e8g8", "e8f8", "e8d8", "e8e7", "e8e6", "e8e5", "e8e4", "e8e3", "e8e2", "e8e1", "a4b6", "a4c5", "a4c3", "h3c8", "h3d7", "h3e6", "h3f5", "h3g4", "g1h2", "g1h1", "g1f1", "g2g3", "f2f3", "b2b3", "a2a3", "g2g4", "f2f4", "b2b4"], "mates": ["e8d8"]}}}}, {"fen": "3k4/2pp2bp/1R1bp3/4r3/8/6Q1/PPP3PP/1K6", "legal": ["b6b8", "b6b7", "b6d6", "b6c6", "b6a6", "b6b5", "b6b4", "b6b3", "g3g7", "g3g6", "g3g5", "g3e5", "g3h4", "g3g4", "g3f4", "g3h3", "g3f3", "g3e3", "g3d3", "g3c3", "g3b3", "g3a3", "g3f2", "g3e1", "b1c1", "b1a1", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "keys": {"b6b8": {"d8e7": {"legal": ["b8h8", "b8g8", "b8f8", "b8e8", "b8d8", "b8c8", "b8a8", "b8b7", "b8b6", "b8b5", "b8b4", "b8b3", "g3g7", "g3g6", "g3g5", "g3e5", "g3h4", "g3g4", "g3f4", "g3h3", "g3f3", "g3e3", "g3d3", "g3c3", "g3b3", "g3a3", "g3f2", "g3e1", "b1c1", "b1a1", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["g3g7"]}}}}, {"fen": "1k5b/pp2Q1p1/3r4/6R1/8/3N4/PPP3PP/1K6", "legal": ["e7f8", "e7e8", "e7d8", "e7g7", "e7f7", "e7d7", "e7c7", "e7b7", "e7f6", "e7e6", "e7d6", "e7e5", "e7e4", "e7e3", "e7e2", "e7e1", "g5g7", "g5g6", "g5h5", "g5f5", "g5e5", "g5d5", "g5c5", "g5b5", "g5a5", "g5g4", "g5g3", "d3e5", "d3c5", "d3f4", "d3b4", "d3f2", "d3e1", "d3c1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "g2g4", "c2c4", "b2b4", "a2a4"], "keys": {"e7d6": {"b8c8": {"legal": ["d6f8", "d6d8", "d6b8", "d6e7", "d6d7", "d6c7", "d6h6", "d6g6", "d6f6", "d6e6", "d6c6", "d6b6", "d6a6", "d6e5", "d6d5", "d6c5", "d6f4", "d6d4", "d6b4", "d6g3", "d6a3", "g5g7", "g5g6", "g5h5", "g5f5", "g5e5", "g5d5", "g5c5", "g5b5", "g5a5", "g5g4", "g5g3", "d3e5", "d3c5", "d3f4", "d3b4", "d3f2", "d3e1", "d3c1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "g2g4", "c2c4", "b2b4", "a2a4"], "mates": ["g5c5"]}, "b8a8": {"legal": ["d6f8", "d6d8", "d6b8", "d6e7", "d6d7", "d6c7", "d6h6", "d6g6", "d6f6", "d6e6", "d6c6", "d6b6", "d6a6", "d6e5", "d6d5", "d6c5", "d6f4", "d6d4", "d6b4", "d6g3", "d6a3", "g5g7", "g5g6", "g5h5", "g5f5", "g5e5", "g5d5", "g5c5", "g5b5", "g5a5", "g5g4", "g5g3", "d3e5", "d3c5", "d3f4", "d3b4", "d3f2", "d3e1", "d3c1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "g2g4", "c2c4", "b2b4", "a2a4"], "mates": ["d6f8", "d6d8"]}}}}, {"fen": "3b2k1/7p/4Rppp/8/2B5/8/PPP4P/1K6", "legal": ["e6e8", "e6e7", "e6f6", "e6d6", "e6c6", "e6b6", "e6a6", "e6e5", "e6e4", "e6e3", "e6e2", "e6e1", "c4a6", "c4d5", "c4b5", "c4d3", "c4b3", "c4e2", "c4f1", "b1c1", "b1a1", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "b2b4", "a2a4"], "keys": {"e6e8": {"g8g7": {"legal": ["e8h8", "e8g8", "e8f8", "e8d8", "e8e7", "e8e6", "e8e5", "e8e4", "e8e3", "e8e2", "e8e1", "c4g8", "c4f7", "c4e6", "c4a6", "c4d5", "c4b5", "c4d3", "c4b3", "c4e2", "c4f1", "b1c1", "b1a1", "h2h3", "c2c3", "b2b3", "a2a3", "h2h4", "b2b4", "a2a4"], "mates": ["e8g8"]}}}}, {"fen": "6k1/r6p/6p1/8/3Q2N1/R7/PPP3PP/1K6", "legal": ["g4h6", "g4f6", "g4e5", "g4e3", "g4f2", "d4h8", "d4d8", "d4g7", "d4d7", "d4a7", "d4f6", "d4d6", "d4b6", "d4e5", "d4d5", "d4c5", "d4f4", "d4e4", "d4c4", "d4b4", "d4a4", "d4e3", "d4d3", "d4c3", "d4f2", "d4d2", "d4g1", "d4d1", "a3a7", "a3a6", "a3a5", "a3a4", "a3h3", "a3g3", "a3f3", "a3e3", "a3d3", "a3c3", "a3b3", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "h2h4", "c2c4", "b2b4"], "keys": {"a3a7": {"g8f8": {"legal": ["a7a8", "a7h7", "a7g7", "a7f7", "a7e7", "a7d7", "a7c7", "a7b7", "a7a6", "a7a5", "a7a4", "a7a3", "g4h6", "g4f6", "g4e5", "g4e3", "g4f2", "d4h8", "d4d8", "d4g7", "d4d7", "d4f6", "d4d6", "d4b6", "d4e5", "d4d5", "d4c5", "d4f4", "d4e4", "d4c4", "d4b4", "d4a4", "d4e3", "d4d3", "d4c3", "d4f2", "d4d2", "d4g1", "d4d1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["d4h8", "d4d8"]}, "h7h6": {"legal": ["a7a8", "a7h7", "a7g7", "a7f7", "a7e7", "a7d7", "a7c7", "a7b7", "a7a6", "a7a5", "a7a4", "a7a3", "g4h6", "g4f6", "g4e5", "g4e3", "g4f2", "d4h8", "d4d8", "d4g7", "d4d7", "d4f6", "d4d6", "d4b6", "d4e5", "d4d5", "d4c5", "d4f4", "d4e4", "d4c4", "d4b4", "d4a4", "d4e3", "d4d3", "d4c3", "d4f2", "d4d2", "d4g1", "d4d1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["d4d8", "d4g7"]}, "g6g5": {"legal": ["a7a8", "a7h7", "a7g7", "a7f7", "a7e7", "a7d7", "a7c7", "a7b7", "a7a6", "a7a5", "a7a4", "a7a3", "g4h6", "g4f6", "g4e5", "g4e3", "g4f2", "d4h8", "d4d8", "d4g7", "d4d7", "d4f6", "d4d6", "d4b6", "d4e5", "d4d5", "d4c5", "d4f4", "d4e4", "d4c4", "d4b4", "d4a4", "d4e3", "d4d3", "d4c3", "d4f2", "d4d2", "d4g1", "d4d1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["d4d8", "d4g7"]}, "h7h5": {"legal": ["a7a8", "a7h7", "a7g7", "a7f7", "a7e7", "a7d7", "a7c7", "a7b7", "a7a6", "a7a5", "a7a4", "a7a3", "g4h6", "g4f6", "g4e5", "g4e3", "g4f2", "d4h8", "d4d8", "d4g7", "d4d7", "d4f6", "d4d6", "d4b6", "d4e5", "d4d5", "d4c5", "d4f4", "d4e4", "d4c4", "d4b4", "d4a4", "d4e3", "d4d3", "d4c3", "d4f2", "d4d2", "d4g1", "d4d1", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "a2a3", "h2h4", "c2c4", "b2b4", "a2a4"], "mates": ["d4d8", "d4g7"]}}}}, {"fen": "6k1/5ppr/3Rr3/8/7N/B7/1PP3PP/1K6", "legal": ["d6d8", "d6d7", "d6e6", "d6c6", "d6b6", "d6a6", "d6d5", "d6d4", "d6d3", "d6d2", "d6d1", "h4g6", "h4f5", "h4f3", "a3c5", "a3b4", "b1a2", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "g2g4", "c2c4", "b2b4"], "keys": {"d6d8": {"e6e8": {"legal": ["d8e8", "d8c8", "d8b8", "d8a8", "d8d7", "d8d6", "d8d5", "d8d4", "d8d3", "d8d2", "d8d1", "h4g6", "h4f5", "h4f3", "a3f8", "a3e7", "a3d6", "a3c5", "a3b4", "b1a2", "b1c1", "b1a1", "h2h3", "g2g3", "c2c3", "b2b3", "g2g4", "c2c4", "b2b4"], "mates": ["d8e8"]}}}}], "LS": [{"pads": {"a2": 7, "a3": 7, "a4": 4, "a5": 3, "b1": 4, "b2": 4, "b3": 3, "b4": 2, "b5": 5, "c1": 7, "c2": 9, "c3": 9, "c4": 2, "c5": 8, "d1": 4, "d2": 7, "d3": 4, "d4": 6, "d5": 7, "e1": 4, "e2": 3, "e3": 8, "e4": 3}, "t": 18, "sol": ["a1", "c2", "a3", "c4", "e5"]}, {"pads": {"a2": 9, "a3": 5, "a4": 6, "a5": 8, "b1": 9, "b2": 3, "b3": 5, "b4": 7, "b5": 5, "c1": 7, "c2": 3, "c3": 5, "c4": 7, "c5": 8, "d1": 4, "d2": 7, "d3": 6, "d4": 4, "d5": 6, "e1": 1, "e2": 6, "e3": 5, "e4": 4}, "t": 20, "sol": ["a1", "b3", "a5", "c4", "e5"]}, {"pads": {"a2": 8, "a3": 1, "a4": 7, "a5": 4, "b1": 4, "b2": 2, "b3": 8, "b4": 3, "b5": 5, "c1": 5, "c2": 6, "c3": 2, "c4": 9, "c5": 4, "d1": 9, "d2": 3, "d3": 6, "d4": 9, "d5": 2, "e1": 2, "e2": 3, "e3": 3, "e4": 3}, "t": 21, "sol": ["a1", "b3", "a5", "c4", "e5"]}, {"pads": {"a2": 2, "a3": 3, "a4": 4, "a5": 6, "b1": 7, "b2": 3, "b3": 8, "b4": 2, "b5": 6, "c1": 9, "c2": 3, "c3": 4, "c4": 8, "c5": 4, "d1": 2, "d2": 7, "d3": 4, "d4": 3, "d5": 3, "e1": 8, "e2": 4, "e3": 3, "e4": 5}, "t": 22, "sol": ["a1", "b3", "a5", "c4", "e5"]}, {"pads": {"a2": 8, "a3": 8, "a4": 5, "a5": 6, "b1": 7, "b2": 6, "b3": 2, "b4": 9, "b5": 1, "c1": 4, "c2": 8, "c3": 9, "c4": 9, "c5": 1, "d1": 8, "d2": 7, "d3": 9, "d4": 1, "d5": 4, "e1": 2, "e2": 8, "e3": 7, "e4": 8}, "t": 24, "sol": ["a1", "c2", "e3", "c4", "e5"]}, {"pads": {"a2": 3, "a3": 9, "a4": 3, "a5": 7, "b1": 5, "b2": 6, "b3": 1, "b4": 7, "b5": 9, "c1": 3, "c2": 9, "c3": 7, "c4": 7, "c5": 7, "d1": 4, "d2": 2, "d3": 3, "d4": 5, "d5": 7, "e1": 9, "e2": 7, "e3": 9, "e4": 2}, "t": 25, "sol": ["a1", "c2", "e3", "c4", "e5"]}], "LP": [{"pads": {"a2": 3, "a3": 3, "a4": 3, "a5": 2, "b1": 4, "b2": 5, "b3": 4, "b4": 2, "b5": 6, "c1": 3, "c2": 4, "c3": 2, "c4": 6, "c5": 3, "d1": 5, "d2": 3, "d3": 2, "d4": 5, "d5": 3, "e1": 6, "e2": 5, "e3": 3, "e4": 2}, "t": 24, "sol": ["a1", "b3", "c5", "d3", "e5"]}, {"pads": {"a2": 2, "a3": 5, "a4": 5, "a5": 5, "b1": 5, "b2": 4, "b3": 3, "b4": 2, "b5": 5, "c1": 4, "c2": 6, "c3": 4, "c4": 2, "c5": 5, "d1": 6, "d2": 5, "d3": 4, "d4": 4, "d5": 5, "e1": 4, "e2": 4, "e3": 6, "e4": 5}, "t": 30, "sol": ["a1", "b3", "a5", "c4", "e5"]}, {"pads": {"a2": 6, "a3": 5, "a4": 2, "a5": 3, "b1": 5, "b2": 5, "b3": 4, "b4": 2, "b5": 4, "c1": 3, "c2": 4, "c3": 5, "c4": 3, "c5": 6, "d1": 5, "d2": 2, "d3": 3, "d4": 5, "d5": 2, "e1": 2, "e2": 2, "e3": 3, "e4": 3}, "t": 36, "sol": ["a1", "b3", "a5", "c4", "e5"]}, {"pads": {"a2": 5, "a3": 4, "a4": 4, "a5": 3, "b1": 5, "b2": 2, "b3": 6, "b4": 3, "b5": 3, "c1": 5, "c2": 2, "c3": 6, "c4": 5, "c5": 4, "d1": 2, "d2": 6, "d3": 5, "d4": 6, "d5": 3, "e1": 4, "e2": 2, "e3": 4, "e4": 5}, "t": 40, "sol": ["a1", "c2", "e3", "c4", "e5"]}, {"pads": {"a2": 5, "a3": 5, "a4": 3, "a5": 3, "b1": 6, "b2": 3, "b3": 4, "b4": 4, "b5": 4, "c1": 3, "c2": 2, "c3": 6, "c4": 3, "c5": 6, "d1": 5, "d2": 4, "d3": 6, "d4": 4, "d5": 4, "e1": 6, "e2": 3, "e3": 6, "e4": 5}, "t": 48, "sol": ["a1", "b3", "d2", "c4", "e5"]}, {"pads": {"a2": 6, "a3": 2, "a4": 3, "a5": 5, "b1": 4, "b2": 4, "b3": 2, "b4": 4, "b5": 3, "c1": 4, "c2": 4, "c3": 6, "c4": 6, "c5": 3, "d1": 4, "d2": 5, "d3": 5, "d4": 2, "d5": 2, "e1": 3, "e2": 3, "e3": 3, "e4": 2}, "t": 60, "sol": ["a1", "b3", "a5", "c4", "e5"]}]};
 const LILY1 = {"a2":9,"a3":1,"a4":8,"a5":9,"b1":7,"b2":7,"b3":7,"b4":7,"b5":2,"c1":8,"c2":7,"c3":1,"c4":4,"c5":2,"d1":4,"d2":8,"d3":3,"d4":2,"d5":6,"e1":1,"e2":2,"e3":1,"e4":3};
 const LILY2 = {"a2":6,"a3":6,"a4":6,"a5":4,"b1":3,"b2":6,"b3":3,"b4":3,"b5":5,"c1":3,"c2":3,"c3":6,"c4":5,"c5":4,"d1":2,"d2":2,"d3":4,"d4":5,"d5":4,"e1":3,"e2":6,"e3":4,"e4":5};
 const GATE_CODE = '3672';
@@ -249,7 +250,7 @@ mist:()=>`<svg viewBox="0 0 200 160"><g fill="#cfd5db" opacity=".9"><ellipse cx=
 gate:()=>`<svg viewBox="0 0 200 200"><rect x="20" y="170" width="160" height="20" rx="6" fill="#8d8d86"/><circle cx="100" cy="100" r="78" fill="#9e9e96"/><circle cx="100" cy="100" r="56" fill="#1f2d3d"/><path d="M118 62a40 40 0 1 0 0 76a32 32 0 1 1 0-76z" fill="#fff3b0"/><g fill="#7d7d76"><rect x="94" y="16" width="12" height="18" rx="3"/><rect x="94" y="166" width="12" height="10" rx="3"/><rect x="16" y="94" width="18" height="12" rx="3"/><rect x="166" y="94" width="18" height="12" rx="3"/></g></svg>`,
 map:()=>`<svg viewBox="0 0 200 160"><path d="M14 20l54-8 64 10 54-8v130l-54 8-64-10-54 8z" fill="#f3e2b3" stroke="#b98d4b" stroke-width="3"/><path d="M40 120q20-40 50-30t60-50" stroke="#b5552b" stroke-width="4" stroke-dasharray="8 8" fill="none"/><path d="M142 32l14 14m0-14l-14 14" stroke="#c62828" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="120" r="6" fill="#2e7d32"/></svg>`,
 feather:()=>`<svg viewBox="0 0 120 160"><path d="M60 10C96 40 92 110 62 150C30 110 26 40 60 10Z" fill="#8f979e"/><path d="M60 18V156" stroke="#5d646a" stroke-width="4"/><path d="M60 50l-20-12M60 70l22-14M60 92l-24-14M60 112l20-14" stroke="#6f777d" stroke-width="3"/></svg>`,
-tablet:()=>`<svg viewBox="0 0 160 160"><rect x="26" y="14" width="108" height="136" rx="16" fill="#a1a198"/><rect x="36" y="24" width="88" height="116" rx="10" fill="#b9b9b0"/><text x="80" y="78" text-anchor="middle" font-size="34" font-weight="700" fill="#5a5a52">2/5</text><text x="80" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#5a5a52">of 90</text></svg>`,
+tablet:(h)=>{h=h||{p:2,q:5,N:90};return `<svg viewBox="0 0 160 160"><rect x="26" y="14" width="108" height="136" rx="16" fill="#a1a198"/><rect x="36" y="24" width="88" height="116" rx="10" fill="#b9b9b0"/><text x="80" y="78" text-anchor="middle" font-size="34" font-weight="700" fill="#5a5a52">${h.p}/${h.q}</text><text x="80" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#5a5a52">of ${h.N}</text></svg>`;},
 foot:()=>`<svg viewBox="0 0 160 160"><g fill="#6d4c33"><path d="M80 140l-6-50 6-6 6 6z"/><path d="M76 88L34 40l8-6 42 48z"/><path d="M84 88l42-48-8-6-42 48z"/><path d="M78 90V22h4v68z"/><circle cx="80" cy="140" r="12"/></g></svg>`,
 shadow:()=>`<svg viewBox="0 0 200 140"><path d="M10 80q50-50 90-10q40-40 90 10q-40-10-70 10l-20 30-20-30q-30-20-70-10z" fill="#37474f" opacity=".85"/><path d="M100 60q16-30 44-34q-10 16-34 40z" fill="#455a64"/><path d="M128 30q16-6 20 4q-10 0-20-4z" fill="#ffca28"/></svg>`,
 board:()=>`<svg viewBox="0 0 160 160"><rect x="10" y="40" width="140" height="90" rx="12" fill="#9e9e96"/><g>${Array.from({length:16},(_,i)=>`<rect x="${30+(i%4)*25}" y="${48+Math.floor(i/4)*18}" width="25" height="18" fill="${(i+Math.floor(i/4))%2?'#6d6d66':'#cfcfc6'}"/>`).join('')}</g><rect x="20" y="130" width="16" height="22" fill="#7d7d76"/><rect x="124" y="130" width="16" height="22" fill="#7d7d76"/></svg>`,
@@ -378,17 +379,19 @@ function showTitle(){
     <button class="iconbtn topright" id="snd">${G.sound===false?'🔇':'🔊'}</button>
     <div style="position:relative">${ART.tree(!G.progress.tarsi)}</div>
     <h1>Guardians of Nusantara</h1><div class="sub">THE GREY MIST</div>
-    <p style="margin:6px 0 14px">Ranger <b>${esc(G.name)}</b> · ${isNav()?'🧭 Navigator':'⚡ Swift'}</p>
+    <p style="margin:6px 0 14px">Ranger <b>${esc(G.name)}</b> · ${isNav()?'🧭 Navigator':'⚡ Swift'}${G.stats&&G.stats.adv?`<br><span style="color:#f2d27a;font-weight:700">🏆 Adventures completed: ${G.stats.adv} · best ★ ${G.stats.best}</span>`:''}</p>
     ${STORAGE_OK?'':'<div class="warn">⚠️ Saving is not working in this browser. Progress may be lost.</div>'}
     <button class="btn primary" id="play">▶ Play</button>
     <button class="btn" id="jr">📖 Ranger Journal</button>
     ${G.avatar?'<button class="btn" id="avb">👕 My Ranger</button>':''}
+    ${G.progress.intro?'<button class="btn" id="ng">🔄 New Game (new puzzles)</button>':''}
     <button class="btn ghost" id="gu">🔒 Grown-ups</button>
   </div>`;
   $('.title svg').classList.add('hero');
   $('#play').onclick=()=>{sfx('tap');play();};
   $('#jr').onclick=()=>showJournal(showTitle);
   if($('#avb'))$('#avb').onclick=()=>showAvatar(showTitle);
+  if($('#ng'))$('#ng').onclick=e=>confirm2(e.currentTarget,newGame);
   $('#gu').onclick=()=>codeEntry('Grown-up mode','parent',showParent,showTitle);
   $('#snd').onclick=()=>{G.sound=G.sound===false;save();showTitle();};
   bindFeathers();
@@ -483,13 +486,129 @@ function reward(stars,title,next){
 }
 
 /* ========== NAVIGATOR PUZZLES ========== */
-function pFruit(){
-  startPuzzle('n1');
-  const R=[
+/* ========== RANDOM PUZZLES PER NEW GAME (seed 0 = the original fixed puzzles) ========== */
+function sd(){return G.seed||0;}
+function RR(id,seed){return rng(cyrb53(String(seed==null?sd():seed)+'|'+id));}
+function ri(r,a,b){return a+Math.floor(r()*(b-a+1));}
+function pick(r,a){return a[Math.floor(r()*a.length)];}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function simp(n,d){const g=gcd(n,d);return[n/g,d/g];}
+const FRUITS=[['🥭','mangoes'],['🍊','oranges'],['🍌','bananas'],['🍎','apples'],['🍐','pears'],['🍓','strawberries']];
+function genFruit(){
+  if(!sd())return[
     {f:'🥭',n:12,q:`Mira gets ${fracH(1,3)} of the 12 mangoes. How many mangoes does Mira get?`,a:4,it:'1/3 of 12',h:['1/3 means: split into 3 equal groups.','Tap the mangoes to make 3 equal groups. How many are in each group?','12 split into 3 equal groups is 4 in each group.']},
     {f:'🍊',n:20,q:`The big monkey family gets ${fracH(3,4)} of the 20 oranges. How many oranges is that?`,a:15,it:'3/4 of 20',h:['First find 1/4: split 20 into 4 equal groups.','1/4 of 20 is 5. You need 3 of those groups.','3 groups of 5 is 15.']},
-    {f:'🍌',n:18,q:`Mira gets ${fracH(2,9)} of the 18 bananas. Bima gets ${fracH(1,3)}. How many bananas are left for the baby monkeys?`,a:8,it:'18 − 2/9 − 1/3',h:['Start with Mira: 1/9 of 18 is 2. So 2/9 is two of those.','Mira gets 4. Now find 1/3 of 18 for Bima.','Mira 4, Bima 6. Then 18 − 4 − 6 = ?']}
-  ];
+    {f:'🍌',n:18,q:`Mira gets ${fracH(2,9)} of the 18 bananas. Bima gets ${fracH(1,3)}. How many bananas are left for the baby monkeys?`,a:8,it:'18 − 2/9 − 1/3',h:['Start with Mira: 1/9 of 18 is 2. So 2/9 is two of those.','Mira gets 4. Now find 1/3 of 18 for Bima.','Mira 4, Bima 6. Then 18 − 4 − 6 = ?']}];
+  const r=RR('fruit');const F=shuffle(FRUITS.slice(),r);
+  const q1=ri(r,3,6),k1=ri(r,2,Math.floor(24/q1)),N1=q1*k1;
+  let q2,p2,k2;for(;;){q2=ri(r,3,6);p2=ri(r,2,q2-1);k2=ri(r,2,Math.floor(24/q2));if(gcd(p2,q2)===1)break;}const N2=q2*k2;
+  let N3,a,b,c,m,bi,left;for(;;){N3=pick(r,[12,18,20,24]);const ds=[2,3,4,5,6,8,9].filter(d=>N3%d===0);a=pick(r,ds);c=pick(r,ds.filter(d=>d!==a));b=ri(r,1,a-1);if(gcd(b,a)!==1)continue;m=N3*b/a;bi=N3/c;left=N3-m-bi;if(left>=1)break;}
+  return[
+    {f:F[0][0],n:N1,q:`Mira gets ${fracH(1,q1)} of the ${N1} ${F[0][1]}. How many ${F[0][1]} does Mira get?`,a:k1,it:`1/${q1} of ${N1}`,h:[`1/${q1} means: split into ${q1} equal groups.`,`Tap the fruits to make ${q1} equal groups. How many are in each group?`,`${N1} split into ${q1} equal groups is ${k1} in each group.`]},
+    {f:F[1][0],n:N2,q:`The big monkey family gets ${fracH(p2,q2)} of the ${N2} ${F[1][1]}. How many ${F[1][1]} is that?`,a:p2*k2,it:`${p2}/${q2} of ${N2}`,h:[`First find 1/${q2}: split ${N2} into ${q2} equal groups.`,`1/${q2} of ${N2} is ${k2}. You need ${p2} of those groups.`,`${p2} groups of ${k2} is ${p2*k2}.`]},
+    {f:F[2][0],n:N3,q:`Mira gets ${fracH(b,a)} of the ${N3} ${F[2][1]}. Bima gets ${fracH(1,c)}. How many ${F[2][1]} are left for the baby monkeys?`,a:left,it:`${N3} − ${b}/${a} − 1/${c}`,h:[`Start with Mira: 1/${a} of ${N3} is ${N3/a}. So ${b}/${a} is ${b} of those.`,`Mira gets ${m}. Now find 1/${c} of ${N3} for Bima.`,`Mira ${m}, Bima ${bi}. Then ${N3} − ${m} − ${bi} = ?`]}];
+}
+function genMap(){
+  const showBars=()=>$$('.fbar').forEach(b=>b.style.display='');
+  const ordTxt=cs=>cs.slice().sort((x,y)=>x[0]/x[1]-y[0]/y[1]).map(c=>c.join('/')).join(', ');
+  if(!sd())return[
+    {k:'order',cards:[[1,2],[1,4],[3,4],[1,8]],bars:true,q:'Put the map pieces in order, <b>smallest to largest</b>.',h:['Look at the green bars. Which piece has the shortest bar?','When the top number is 1, a bigger bottom number means a smaller piece.','Order: 1/8, 1/4, 1/2, 3/4.']},
+    {k:'order',cards:[[2,3],[1,2],[5,6],[1,3]],bars:false,q:'Same again, <b>smallest to largest</b>. This time the bars are hidden!',h:[{t:'I\'ll show you the bars this time. Compare them!',fx:showBars},'1/3 is less than 1/2. 2/3 is more than 1/2.','5/6 is almost one whole: it\'s the biggest.']},
+    {k:'sel',cards:[[2,4],[3,5],[4,8],[5,10],[3,8],[6,10]],bars:false,ans:['2/4','4/8','5/10'],t:[1,2],q:'Tap <b>every</b> piece that is the same size as '+fracH(1,2)+', then press Check.',h:['A fraction is one half when the top number is exactly half of the bottom number.','Half of 4 is 2. Half of 8 is 4. Half of 10 is 5.',{t:'Here are the bars. Which ones reach exactly the middle?',fx:showBars}]}];
+  const r=RR('map');const pool=[];for(let d=2;d<=8;d++)for(let n=1;n<d;n++)if(gcd(n,d)===1)pool.push([n,d]);
+  const four=ds=>{for(;;){const c=shuffle(pool.filter(f=>ds.includes(f[1])),r).slice(0,4);const v=c.map(f=>f[0]/f[1]).sort((x,y)=>x-y);if(v.every((x,i)=>i===0||x-v[i-1]>0.04))return c;}};
+  const c1=four([2,3,4,6,8]),c2=four([2,3,4,5,6,8]);
+  const t=pick(r,[[1,2],[1,3],[2,3],[1,4],[3,4]]);
+  const eq=shuffle([2,3,4,5],r).slice(0,3).map(k=>[t[0]*k,t[1]*k]);
+  const bad=[];for(const k of shuffle([2,3,4,5],r)){for(const [dn,dd] of [[1,0],[0,1],[-1,0]]){const n=t[0]*k+dn,d=t[1]*k+dd;if(n>0&&n<d&&n*t[1]!==d*t[0]&&!bad.some(x=>x[0]===n&&x[1]===d))bad.push([n,d]);}}
+  const cards=shuffle(eq.concat(shuffle(bad,r).slice(0,3)),r);
+  return[
+    {k:'order',cards:c1,bars:true,q:'Put the map pieces in order, <b>smallest to largest</b>.',h:['Look at the green bars. Which piece has the shortest bar?','When the top number is 1, a bigger bottom number means a smaller piece.','Order: '+ordTxt(c1)+'.']},
+    {k:'order',cards:c2,bars:false,q:'Same again, <b>smallest to largest</b>. This time the bars are hidden!',h:[{t:'I\'ll show you the bars this time. Compare them!',fx:showBars},'Compare each piece with 1/2: is it more than half, or less?','Order: '+ordTxt(c2)+'.']},
+    {k:'sel',cards,bars:false,ans:eq.map(e=>e.join('/')),t,q:'Tap <b>every</b> piece that is the same size as '+fracH(t[0],t[1])+', then press Check.',h:['A fraction keeps its size when you multiply the top AND the bottom by the same number.',`${t[0]}/${t[1]} = ${t[0]*2}/${t[1]*2} = ${t[0]*3}/${t[1]*3} = ${t[0]*4}/${t[1]*4} …`,{t:'Here are the bars. Which ones are exactly as long?',fx:showBars}]}];
+}
+const PNAME={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+function pieceAt(fen,s){const rows=fen.split('/');const row=rows[8-(+s[1])];let c=0;for(const ch of row){if(/\d/.test(ch)){c+=+ch;}else{if(c===s.charCodeAt(0)-97)return ch;c++;}}return null;}
+function genChess(kind){
+  if(!sd())return kind==='n3'?{P:CHESS.nav_m1,h:['Look for a check that the black king cannot escape.','The black king is stuck in the corner, boxed in by his own pieces.','What happens if your knight jumps to f7?']}
+    :kind==='shrineS'?{P:CHESS.swift_m1,h:['Look at h7. Who is guarding that square for White?','Your knight on g5 is already attacking h7.','Your queen can take on h7 — and the knight protects her!']}
+    :{P:CHESS.shrine_m2,h:['Sometimes you must give away your best piece!','What if your queen goes to g8 with check? Who can take her?','After the rook takes on g8, the king is trapped by his own pieces. Which knight jump finishes it?']};
+  const r=RR('chess-'+kind);
+  if(kind==='shrineN'){const P=pick(r,POOLS.M2);const k=Object.keys(P.keys)[0];const pc=pieceAt(P.fen,k.slice(0,2));return{P,h:['Your first move must leave Black with no good answer.','Checks and captures are good first ideas — but not always the answer!',`Start with your ${PNAME[(pc||'q').toLowerCase()]} on ${k.slice(0,2)}.`]};}
+  const P=pick(r,POOLS.M1);const m=P.mates[0];const pc=pieceAt(P.fen,m.slice(0,2));
+  return{P,h:['Look at every check you can give. One of them is checkmate.','Which squares can the black king run to? Your move must cover them all.',`Try moving your ${PNAME[(pc||'q').toLowerCase()]} on ${m.slice(0,2)}.`]};
+}
+function genLily(){
+  if(!sd())return[
+    {op:'+',t:20,pads:LILY1,sol:['a1','b3','a5','c4','e5']},
+    {op:'×',t:36,pads:LILY2,sol:['a1','c2','b4','d3','e5']}];
+  const r=RR('lily');const a=pick(r,POOLS.LS),b=pick(r,POOLS.LP);
+  return[{op:'+',t:a.t,pads:a.pads,sol:a.sol},{op:'×',t:b.t,pads:b.pads,sol:b.sol}];
+}
+function genAnts(){
+  if(!sd())return[
+    {k:'rows',cols:6,t:48,ans:8,q:'48 ants want to march in rows of <b>6</b>. How many rows do they need? Use − and + to build the rows.',it:'48÷6',h:['Count by 6s until you reach 48.','6, 12, 18, 24, 30, 36, 42, 48… how many 6s was that?','? × 6 = 48. You know 8 × 6!']},
+    {k:'num',rows:7,cols:9,ans:63,q:'The Ant Queen sends <b>7 rows of 9 ants</b>. How many ants is that?',it:'7×9',h:['That\'s 7 × 9.','9 × 7 is the same as 10 × 7, minus one 7.','70 − 7 = ?']},
+    {k:'cols',rows:6,t:42,ans:7,q:'42 ants stand in <b>6 equal rows</b>. How many ants are in each row? Build it!',it:'42÷6',h:['6 × ? = 42.','Count by 6s: 6, 12, 18, 24, 30, 36, 42…','6 × 7 = 42.']}];
+  const r=RR('ants');const cnt=(n,k)=>Array.from({length:k},(_,i)=>n*(i+1)).join(', ');
+  const c1=ri(r,4,9),a1=ri(r,3,9),t1=c1*a1;
+  const a2=ri(r,6,9),b2=ri(r,6,9);
+  const r3=ri(r,3,8),a3=ri(r,3,9),t3=r3*a3;
+  return[
+    {k:'rows',cols:c1,t:t1,ans:a1,q:`${t1} ants want to march in rows of <b>${c1}</b>. How many rows do they need? Use − and + to build the rows.`,it:`${t1}÷${c1}`,h:[`Count by ${c1}s until you reach ${t1}.`,`${cnt(c1,a1)}… how many ${c1}s was that?`,`? × ${c1} = ${t1}. You know ${a1} × ${c1}!`]},
+    {k:'num',rows:a2,cols:b2,ans:a2*b2,q:`The Ant Queen sends <b>${a2} rows of ${b2} ants</b>. How many ants is that?`,it:`${Math.min(a2,b2)}×${Math.max(a2,b2)}`,h:[`That's ${a2} × ${b2}.`,b2<10?`${b2} × ${a2} is the same as 10 × ${a2}, minus ${10-b2} × ${a2}.`:`Count by ${a2}s.`,`${10*a2} − ${(10-b2)*a2} = ?`]},
+    {k:'cols',rows:r3,t:t3,ans:a3,q:`${t3} ants stand in <b>${r3} equal rows</b>. How many ants are in each row? Build it!`,it:`${t3}÷${r3}`,h:[`${r3} × ? = ${t3}.`,`Count by ${r3}s: ${cnt(r3,a3)}…`,`${r3} × ${a3} = ${t3}.`]}];
+}
+function genRiddle(){
+  if(isNav()){
+    if(!sd())return{q:'The stone rumbles: <i>"What fraction of an hour is <b>20 minutes</b>? Answer in simplest form."</i>',ans:[1,3],h:['An hour has 60 minutes.','How many 20s fit into 60?','60 ÷ 20 = 3, so 20 minutes is 1 part out of 3.'],it:'20 min of an hour'};
+    const r=RR('riddle');
+    if(r()<.5){const m=pick(r,[10,12,15,20,30,40,45]);const s=simp(m,60);return{q:`The stone rumbles: <i>"What fraction of an hour is <b>${m} minutes</b>? Answer in simplest form."</i>`,ans:s,h:['An hour has 60 minutes.',`Write it as ${m}/60, then make it simpler.`,`${m}/60 = ${s[0]}/${s[1]}.`],it:`${m} min of an hour`};}
+    const hh=pick(r,[3,4,6,8,12,16,18]);const s=simp(hh,24);return{q:`The stone rumbles: <i>"What fraction of a whole day is <b>${hh} hours</b>? Answer in simplest form."</i>`,ans:s,h:['A day has 24 hours.',`Write it as ${hh}/24, then make it simpler.`,`${hh}/24 = ${s[0]}/${s[1]}.`],it:`${hh} h of a day`};
+  }
+  if(!sd())return{q:'The stone rumbles: <i>"I am between 40 and 50. I am in the <b>6 times table</b> AND the <b>8 times table</b>. What am I?"</i>',ans:48,h:['List the 8 times table between 40 and 50.','8 × 5 = 40, 8 × 6 = 48. Which one is also in the 6 times table?','6 × 8 = 48!'],it:'6&8 table'};
+  const r=RR('riddle');
+  for(;;){const a=ri(r,2,8),b=ri(r,a+1,9),L=a*b/gcd(a,b),D=pick(r,[10,20,30,40,50,60,70,80]);const hits=[];for(let x=D+1;x<D+10;x++)if(x%L===0)hits.push(x);if(hits.length!==1||L===b)continue;const x=hits[0];
+    return{q:`The stone rumbles: <i>"I am between ${D} and ${D+10}. I am in the <b>${a} times table</b> AND the <b>${b} times table</b>. What am I?"</i>`,ans:x,h:[`List the ${b} times table between ${D} and ${D+10}.`,`Which of those is also in the ${a} times table?`,`${x/b} × ${b} = ${x}, and ${x/a} × ${a} = ${x}!`],it:`${a}&${b} table`};}
+}
+function genBoulders(){
+  if(!sd())return{nums:[5,7,4],t:isNav()?12:11,expr:isNav()?'3/4 of 16':'(3 × 4) − 1'};
+  const r=RR('boulder');
+  for(;;){const nums=shuffle([2,3,4,5,6,7,8,9],r).slice(0,3);const pr=pick(r,[[0,1],[0,2],[1,2]]);const t=nums[pr[0]]+nums[pr[1]];const others=[[0,1],[0,2],[1,2]].filter(p=>p.join()!==pr.join()).map(p=>nums[p[0]]+nums[p[1]]);if(others.includes(t))continue;
+    let expr;
+    if(isNav()){const opts=[];for(let q=2;q<=6;q++)for(let p=1;p<q;p++)if(gcd(p,q)===1&&(t*q)%p===0&&t*q/p<=72)opts.push(`${p}/${q} of ${t*q/p}`);expr=pick(r,opts);}
+    else{const opts=[];for(let a=2;a<=6;a++)for(let b=a;b<=6;b++){const c=a*b-t;if(c>=1&&c<=9)opts.push(`(${a} × ${b}) − ${c}`);}if(!opts.length)continue;expr=pick(r,opts);}
+    return{nums,t,expr};}
+}
+const FEATHER_SPOTS={f3:[[2,3],[10,3],[11,4],[1,6],[11,6],[2,7],[10,7]],f2:[[11,15],[11,11],[10,10],[11,13],[8,16],[9,10]],f1:[[10,21],[1,19],[11,22],[2,18],[10,18],[11,20],[9,23]]};
+function featherSpot(id){if(!sd())return null;return pick(RR('feather-'+id),FEATHER_SPOTS[id]);}
+function halfA(seed){if(!seed)return{txt:'2/5 of 90',v:36,p:2,q:5,N:90};const r=RR('gateA',seed);for(;;){const q=ri(r,2,6),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const k=ri(r,3,20),v=p*k;if(v<10||v>99)continue;return{txt:`${p}/${q} of ${q*k}`,v,p,q,N:q*k};}}
+function halfB(seed){if(!seed)return{txt:'the number of ants in 8 rows of 9',v:72,a:8,b:9};const r=RR('gateB',seed);for(;;){const a=ri(r,2,9),b=ri(r,2,9);if(a*b<10)continue;return{txt:`the number of ants in ${a} rows of ${b}`,v:a*b,a,b};}}
+const TSY=['🌙','⭐','🍃','💧','🔥','🌸'];
+function twinHalf(seed,role){if(!seed)return role==='nav'?['🌙','⭐']:['🍃','💧'];return shuffle(TSY.slice(),RR('twin-'+role,seed)).slice(0,2);}
+/* Team Link: each phone has its own Ranger Code (its seed + a check digit that depends on the role) */
+function rangerCode(seed,role){const s=String(seed||0).padStart(3,'0');return s+((+s[0]*3+ +s[1]*7+ +s[2]*9+(role==='nav'?4:0))%10);}
+function parseCode(v,role){if(!/^\d{4}$/.test(v))return null;const s=+v.slice(0,3);return rangerCode(s,role)===v?s:null;}
+function validLink(){return !!(G.link&&G.link.mine===sd());}
+function navSeed(){return isNav()?sd():G.link.partner;}
+function swiftSeed(){return isNav()?G.link.partner:sd();}
+function teamLink(next,back,title){
+  const mine=rangerCode(sd(),G.role),other=isNav()?'swift':'nav';
+  shell(title||'Team Link','Link your two phones',`<div class="q card">Sit with your partner. Read <b>your Ranger Code</b> out loud:<div class="codebig">${mine}</div>Then type <b>your partner's</b> code below.</div><div class="card"><b>${isNav()?'⚡ Swift':'🧭 Navigator'}'s code:</b><div id="np"></div></div>`,{cls:'night',bg:BG.gate,onBack:back});
+  numpad($('#np'),{max:4,label:'Link phones 🔗',onSubmit:(v,clr)=>{
+    const s=parseCode(v,other);
+    if(s==null){flash(false,v===mine?'That\'s YOUR code! Type your partner\'s code.':parseCode(v,G.role)!=null?`That's a ${isNav()?'Navigator':'Swift'} code. You need your partner's!`:'That code doesn\'t work. Check it again!');clr();return;}
+    G.link={partner:s,mine:sd()};save();sfx('good');flash(true,'Phones linked! 🔗',next);}});
+}
+function coopSeed(){return 100+((navSeed()*31+swiftSeed()*17)%900);}
+function newGame(){
+  G.seed=1+Math.floor(Math.random()*999);G.progress={intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};G.world=null;G.link=null;save();
+  toast('🌱 A new adventure begins! New puzzles are waiting.',3000);play();
+}
+
+function pFruit(){
+  startPuzzle('n1');
+  const R=genFruit();
   let r=0;
   const round=()=>{const Q=R[r];
     shell('Monkey Market',`Round ${r+1} of 3`,`<div class="q card">${Q.q}</div><div class="fruits">${Array.from({length:Q.n},(_,i)=>`<button class="fruit" data-i="${i}">${Q.f}</button>`).join('')}</div><p class="small center" style="margin:2px">Tap fruits to mark them while you think.</p><div id="np"></div>`,{hints:()=>Q.h,bg:BG.forest});
@@ -504,26 +623,23 @@ function pFruit(){
 }
 function pMap(){
   startPuzzle('n2');
-  const R=[
-    {k:'order',cards:[[1,2],[1,4],[3,4],[1,8]],bars:true,q:'Put the map pieces in order, <b>smallest to largest</b>.',h:['Look at the green bars. Which piece has the shortest bar?','When the top number is 1, a bigger bottom number means a smaller piece.','Order: 1/8, 1/4, 1/2, 3/4.']},
-    {k:'order',cards:[[2,3],[1,2],[5,6],[1,3]],bars:false,q:'Same again, <b>smallest to largest</b>. This time the bars are hidden!',h:[{t:'I\'ll show you the bars this time. Compare them!',fx:()=>$$('.fbar').forEach(b=>b.style.display='')},'1/3 is less than 1/2. 2/3 is more than 1/2.','5/6 is almost one whole: it\'s the biggest.']},
-    {k:'sel',cards:[[2,4],[3,5],[4,8],[5,10],[3,8],[6,10]],bars:false,ans:['2/4','4/8','5/10'],q:'Tap <b>every</b> piece that is the same size as '+fracH(1,2)+', then press Check.',h:['A fraction is one half when the top number is exactly half of the bottom number.','Half of 4 is 2. Half of 8 is 4. Half of 10 is 5.',{t:'Here are the bars. Which ones reach exactly the middle?',fx:()=>$$('.fbar').forEach(b=>b.style.display='')}]}
-  ];
+  const R=genMap();
   let r=0;
   const round=()=>{const Q=R[r];let seq=[];const sel=new Set();
     const cardH=(c,i)=>`<button class="fcard" data-i="${i}">${fracH(c[0],c[1])}<div class="fbar" style="${Q.bars?'':'display:none'}"><div style="width:${c[0]/c[1]*100}%"></div></div></button>`;
     shell('Torn Map',`Round ${r+1} of 3`,`<div class="q card">${Q.q}</div>${Q.k==='order'?`<div class="slots">${Q.cards.map((_,i)=>`<div class="slot" id="sl${i}"></div>`).join('')}</div>`:''}<div class="fcards ${Q.k==='sel'?'three':''}">${Q.cards.map(cardH).join('')}</div>${Q.k==='order'?'<button class="btn ghost" id="un">↺ Start again</button>':'<button class="btn primary" id="ck">Check ✓</button>'}`,{hints:()=>Q.h,bg:BG.forest});
-    const val=c=>c[0]/c[1];
+    const val=c=>c[0]/c[1];const it='order '+Q.cards.map(c=>c.join('/')).join(',');
     if(Q.k==='order'){
       const draw=()=>{Q.cards.forEach((c,i)=>{$('#sl'+i).innerHTML=seq[i]!=null?fracH(...Q.cards[seq[i]]):'';});$$('.fcard').forEach(b=>b.classList.toggle('used',seq.includes(+b.dataset.i)));};
       $$('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(seq.includes(i))return;seq.push(i);sfx('tap');draw();
         if(seq.length===Q.cards.length){const ok=seq.every((x,j)=>j===0||val(Q.cards[seq[j-1]])<val(Q.cards[x]));
-          if(ok){logA('frac','order '+Q.cards.map(c=>c.join('/')).join(','),true);flash(true,'The pieces fit!',()=>{r++;r<R.length?round():done();});}
-          else{pzMiss('frac','order '+Q.cards.map(c=>c.join('/')).join(','));flash(false,'Not in order yet. Try again!');seq=[];draw();}}});
+          if(ok){logA('frac',it,true);flash(true,'The pieces fit!',()=>{r++;r<R.length?round():done();});}
+          else{pzMiss('frac',it);flash(false,'Not in order yet. Try again!');seq=[];draw();}}});
       $('#un').onclick=()=>{seq=[];draw();};
     }else{
+      const tn=Q.t.join('/');
       $$('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on');sfx('tap');});
-      $('#ck').onclick=()=>{const got=[...sel].map(i=>Q.cards[i].join('/')).sort().join();if(got===Q.ans.slice().sort().join()){logA('frac','equal to 1/2',true);flash(true,'All the halves found!',()=>{r++;r<R.length?round():done();});}else{pzMiss('frac','equal to 1/2');flash(false,sel.size<3?'There are more halves hiding!':'One of those is not a half. Check again!');}};
+      $('#ck').onclick=()=>{const got=[...sel].map(i=>Q.cards[i].join('/')).sort().join();if(got===Q.ans.slice().sort().join()){logA('frac','equal to '+tn,true);flash(true,'All the matching pieces found!',()=>{r++;r<R.length?round():done();});}else{pzMiss('frac','equal to '+tn);const wrong=[...sel].some(i=>!Q.ans.includes(Q.cards[i].join('/')));flash(false,wrong?`One of those is not the same as ${tn}. Check again!`:'There are more matching pieces hiding!');}};
     }
   };
   const done=()=>{const s=finishPuzzle();G.progress.clues.mapGate=true;save();reward(s,'Torn Map',()=>story([
@@ -561,13 +677,14 @@ function mate2(P,title,sub,onWin,hints,id){
 }
 function pChess1(){
   startPuzzle('n3');
+  const C=genChess('n3');const A=halfA(sd());
   story([{who:'narr',art:ART.board,text:'On the path north stands a stone table with a chessboard carved into it. Words are scratched on the side:'},{who:'narr',art:ART.board,text:'<i>"Checkmate in one move, and the way will open."</i>'}],()=>{
-    mate1(CHESS.nav_m1,'Stone Chess Table','Mate in 1',()=>{const s=finishPuzzle();G.progress.clues.feather=true;G.progress.clues.codeA=true;save();reward(s,'Stone Chess Table',()=>story([
+    mate1(C.P,'Stone Chess Table','Mate in 1',()=>{const s=finishPuzzle();G.progress.clues.feather=true;G.progress.clues.codeA=true;save();reward(s,'Stone Chess Table',()=>story([
       {who:'narr',art:ART.feather,text:'The stone table slides open. Inside is a <b>huge grey feather</b>… and a carved stone tablet.'},
       {who:'kancil',text:'A grey feather this big? No bird in this forest is that large… except one. Keep it safe, {name}.'},
-      {who:'narr',art:ART.tablet,text:'The tablet says: <b>"The FIRST half of the Moon Gate code is 2/5 of 90."</b> It is saved in your journal.'},
+      {who:'narr',art:()=>ART.tablet(A),text:`The tablet says: <b>"The FIRST half of the Moon Gate code is ${A.txt}."</b> It is saved in your journal.`},
       {who:'kancil',text:'Your partner will find the other half. When you both have your clues, open the Moon Gate together!'}],showMap,BG.river));},
-      ['Look for a check that the black king cannot escape.','The black king is stuck in the corner, boxed in by his own pieces.','What happens if your knight jumps to f7?'],'mate1 smothered');
+      C.h,'mate1');
   },BG.river);
 }
 
@@ -591,13 +708,13 @@ function grid5(el,o){let h='<div class="g5">';for(let r=5;r>=1;r--)for(let c=0;c
 function kn(a,b){const dx=Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),dy=Math.abs(+a[1]-+b[1]);return(dx===1&&dy===2)||(dx===2&&dy===1);}
 function pLily(){
   startPuzzle('s2');
-  const R=[
-    {op:'+',t:20,pads:LILY1,q:'Hop like a chess knight from the flower (a1) to Tarsi\'s tree (e5). The numbers you land on must <b>add up to exactly 20</b>.',h:['From a1, a knight can hop to b3 or c2.','Big numbers get you to 20 in fewer hops. Don\'t go over!','Try b3 (7), then a5 (9)… how much more do you need?']},
-    {op:'×',t:36,pads:LILY2,q:'The frogs changed the rules! <b>Multiply</b> the numbers you land on. Reach the tree with exactly <b>36</b>.',h:['36 = 3 × 3 × 4. Look for a 3, another 3, and a 4.','Every hop multiplies. If your number can\'t grow into 36, you splash!','Try c2 (3), then b4 (3), then d3 (4), then the tree.']}
-  ];
+  const L=genLily();
+  const R=L.map(q=>q.op==='+'?
+    {...q,txt:`Hop like a chess knight from the flower (a1) to Tarsi's tree (e5). The numbers you land on must <b>add up to exactly ${q.t}</b>.`,h:['From a1, a knight can hop to b3 or c2.',`Big numbers get you to ${q.t} in fewer hops. Don't go over!`,`Try ${q.sol[1]} (${q.pads[q.sol[1]]}), then ${q.sol[2]} (${q.pads[q.sol[2]]})… how much more do you need?`]}:
+    {...q,txt:`The frogs changed the rules! <b>Multiply</b> the numbers you land on. Reach the tree with exactly <b>${q.t}</b>.`,h:[`Think: which numbers multiply to make ${q.t}?`,`Every hop multiplies. If your number can't grow into ${q.t}, you splash!`,`Try ${q.sol[1]} (${q.pads[q.sol[1]]}), then ${q.sol[2]} (${q.pads[q.sol[2]]})…`]});
   let r=0;
   const round=()=>{const Q=R[r];let cur='a1',val=Q.op==='+'?0:1,trail=['a1'];
-    shell('Lily Pad Pond',`Round ${r+1} of 2`,`<div class="q card">${Q.q}</div><div class="total">${Q.op==='+'?'Total':'Product'}: <b id="tot">${val}</b> <span class="small">/ target ${Q.t}</span></div><div id="g"></div><button class="btn ghost" id="rs">↺ Back to the start</button>`,{hints:()=>Q.h,bg:BG.pond});
+    shell('Lily Pad Pond',`Round ${r+1} of 2`,`<div class="q card">${Q.txt}</div><div class="total">${Q.op==='+'?'Total':'Product'}: <b id="tot">${val}</b> <span class="small">/ target ${Q.t}</span></div><div id="g"></div><button class="btn ghost" id="rs">↺ Back to the start</button>`,{hints:()=>Q.h,bg:BG.pond});
     const draw=()=>grid5($('#g'),{cls:s=>[s===cur?'cur':'',s!==cur&&trail.includes(s)?'trail':'',kn(cur,s)?'can':'',s==='e5'?'goal':'pad'].join(' '),cell:s=>s===cur?'<span class="kn">♞︎</span>':(s==='e5'?'🌳':(s==='a1'?'🌸':Q.pads[s])),tap:s=>{if(s===cur)return;if(!kn(cur,s)){toast('Knights hop in an L: 2 squares one way, 1 square the other.');return;}hop(s);}});
     const reset=()=>{cur='a1';val=Q.op==='+'?0:1;trail=['a1'];$('#tot').textContent=val;draw();};
     const hop=s=>{sfx('tap');const n=(s==='a1'||s==='e5')?null:Q.pads[s];if(n!=null)val=Q.op==='+'?val+n:val*n;cur=s;trail.push(s);$('#tot').textContent=val;
@@ -613,27 +730,24 @@ function pLily(){
 }
 function pAnts(){
   startPuzzle('s3');
-  const R=[
-    {k:'rows',cols:6,t:48,q:'48 ants want to march in rows of <b>6</b>. How many rows do they need? Use − and + to build the rows.',it:'48÷6',h:['Count by 6s until you reach 48.','6, 12, 18, 24, 30, 36, 42, 48… how many 6s was that?','? × 6 = 48. You know 8 × 6!']},
-    {k:'num',rows:7,cols:9,q:'The Ant Queen sends <b>7 rows of 9 ants</b>. How many ants is that?',it:'7×9',h:['That\'s 7 × 9.','9 × 7 is the same as 10 × 7, minus one 7.','70 − 7 = ?']},
-    {k:'cols',rows:6,t:42,q:'42 ants stand in <b>6 equal rows</b>. How many ants are in each row? Build it!',it:'42÷6',h:['6 × ? = 42.','Count by 6s: 6, 12, 18, 24, 30, 36, 42…','6 × 7 = 42.']}
-  ];
+  const R=genAnts();const B=halfB(sd());
   let r=0;
   const grid=(rows,cols)=>`<div class="antgrid" style="grid-template-columns:repeat(${cols},auto)">${'<span>🐜</span>'.repeat(rows*cols)}</div>`;
-  const round=()=>{const Q=R[r];let rows=Q.rows||1,cols=Q.cols||1;
-    const body=()=>Q.k==='num'?`<div class="q card">${Q.q}</div>${grid(Q.rows,Q.cols)}<div id="np"></div>`:`<div class="q card">${Q.q}</div><div class="stepper">${Q.k==='rows'?'Rows':'Ants per row'}: <button id="mn">−</button><span id="sv" style="min-width:30px;text-align:center">${Q.k==='rows'?rows:cols}</span><button id="pl">+</button></div><div class="eq" id="eq"></div><div id="ag"></div><button class="btn primary" id="ck">March! ✓</button>`;
-    shell('Ant Highway',`Round ${r+1} of 3`,body(),{hints:()=>Q.h,bg:BG.forest});
-    if(Q.k==='num'){numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(+v===63){logA('mult','7×9',true);flash(true,'Perfect rows!',()=>{r++;round();});}else{pzMiss('mult','7×9');flash(false,'Count again, Ranger!');clr();}}});return;}
+  const round=()=>{const Q=R[r];let rows=Q.k==='cols'?Q.rows:1,cols=Q.k==='rows'?Q.cols:1;
+    const body=Q.k==='num'?`<div class="q card">${Q.q}</div>${grid(Q.rows,Q.cols)}<div id="np"></div>`:`<div class="q card">${Q.q}</div><div class="stepper">${Q.k==='rows'?'Rows':'Ants per row'}: <button id="mn">−</button><span id="sv" style="min-width:30px;text-align:center"></span><button id="pl">+</button></div><div class="eq" id="eq"></div><div id="ag"></div><button class="btn primary" id="ck">March! ✓</button>`;
+    shell('Ant Highway',`Round ${r+1} of 3`,body,{hints:()=>Q.h,bg:BG.forest});
+    const next=()=>{r++;r<R.length?round():done();};
+    if(Q.k==='num'){numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(+v===Q.ans){logA('mult',Q.it,true);flash(true,'Perfect rows!',next);}else{pzMiss('mult',Q.it);flash(false,'Count again, Ranger!');clr();}}});return;}
     const upd=()=>{$('#sv').textContent=Q.k==='rows'?rows:cols;$('#eq').textContent=`${rows} rows × ${cols} ants = ${rows*cols} ants (need ${Q.t})`;$('#ag').innerHTML=grid(rows,cols);};
     $('#mn').onclick=()=>{if(Q.k==='rows'){if(rows>1)rows--;}else{if(cols>1)cols--;}sfx('tap');upd();};
     $('#pl').onclick=()=>{if(Q.k==='rows'){if(rows<12)rows++;}else{if(cols<12)cols++;}sfx('tap');upd();};
-    $('#ck').onclick=()=>{if(rows*cols===Q.t){logA('mult',Q.it,true);flash(true,'Perfect rows!',()=>{r++;r<R.length?round():done();});}else{pzMiss('mult',Q.it);flash(false,rows*cols<Q.t?'Some ants are left without a place!':'Too many places — some are empty!');}};
+    $('#ck').onclick=()=>{if(rows*cols===Q.t){logA('mult',Q.it,true);flash(true,'Perfect rows!',next);}else{pzMiss('mult',Q.it);flash(false,rows*cols<Q.t?'Some ants are left without a place!':'Too many places — some are empty!');}};
     upd();
   };
   const done=()=>{const s=finishPuzzle();G.progress.clues.shadow=true;G.progress.clues.codeB=true;save();reward(s,'Ant Highway',()=>story([
     {who:'ant',text:'Hup-two! Perfect rows! You have earned our secret, Ranger.'},
     {who:'ant',art:ART.shadow,text:'Last night a <b>huge shadow with a horn on its beak</b> flew over the Moon Gate. And it made a sound… a very <b>sad</b> sound.'},
-    {who:'ant',art:ART.gate,text:'We also found this carving: <b>"The SECOND half of the Moon Gate code is the number of ants in 8 rows of 9."</b>'},
+    {who:'ant',art:ART.gate,text:`We also found this carving: <b>"The SECOND half of the Moon Gate code is ${B.txt}."</b>`},
     {who:'kancil',text:'Your partner will find the first half. When you both have your clues, open the Moon Gate together!'}],showMap,BG.river));};
   story([{who:'ant',text:'Halt! This is the Ant Highway! We march in perfect rows.'},{who:'ant',text:'The Mist mixed us all up. Help us line up, and we\'ll tell you a secret.'}],round,BG.river);
 }
@@ -643,52 +757,40 @@ function treasureWin(id,name,emoji){G.progress.treasures[id]=true;save();sfx('wi
   app.innerHTML=`<div class="screen story" style="background:${BG.river}"><div class="scene" style="flex-direction:column"><div style="font-size:90px">${emoji}</div><h2 style="color:#fff">Secret treasure found!</h2><p style="color:#f2d27a;font-weight:700;font-size:20px">${name}</p><p class="small" style="color:#fff">Saved in your Ranger Journal.</p></div><button class="btn primary" id="nx">Back to the map ▸</button></div>`;$('#nx').onclick=showMap;}
 function pRiddle(){
   startPuzzle('riddle');
-  const nav=isNav();
-  const Q=nav?{q:'The stone rumbles: <i>"What fraction of an hour is <b>20 minutes</b>? Answer in simplest form."</i>',h:['An hour has 60 minutes.','How many 20s fit into 60?','60 ÷ 20 = 3, so 20 minutes is 1 part out of 3.']}:{q:'The stone rumbles: <i>"I am between 40 and 50. I am in the <b>6 times table</b> AND the <b>8 times table</b>. What am I?"</i>',h:['List the 8 times table between 40 and 50.','8 × 5 = 40, 8 × 6 = 48. Which one is also in the 6 times table?','6 × 8 = 48!']};
+  const nav=isNav();const Q=genRiddle();
   shell('Riddle Stone','Secret side quest',`<div class="dlg" style="margin:10px 0"><div class="portrait" style="font-size:44px;display:flex;align-items:center;justify-content:center">🗿</div><div class="bubble"><div class="who">Riddle Stone</div>${Q.q}</div></div><div id="np"></div>${nav?'<p class="small center">Use the / key to write a fraction, like 3/4.</p>':''}`,{hints:()=>Q.h,bg:BG.stone});
+  const win=()=>{IN_PUZZLE=false;flash(true,'The stone opens!',()=>treasureWin('riddle','Riddle Pearl','🔮'));};
   numpad($('#np'),{max:4,slash:nav,onSubmit:(v,clr)=>{
-    if(nav){const p=v.split('/');if(p.length!==2||!+p[1]){flash(false,'Write it like a fraction: top / bottom.');clr();return;}const a=+p[0],b=+p[1];if(a*3===b){if(a===1){logA('frac','20 min of hour',true);IN_PUZZLE=false;flash(true,'The stone opens!',()=>treasureWin('riddle','Riddle Pearl','🔮'));}else{flash(false,'That\'s the right size! Now simplify it.');clr();}}else{pzMiss('frac','20 min of hour');flash(false,'The stone does not move. Think again!');clr();}}
-    else{if(+v===48){logA('mult','6&8 table',true);IN_PUZZLE=false;flash(true,'The stone opens!',()=>treasureWin('riddle','Riddle Pearl','🔮'));}else{pzMiss('mult','6&8 table');flash(false,'The stone does not move. Think again!');clr();}}
+    if(nav){const p=v.split('/');if(p.length!==2||!+p[1]){flash(false,'Write it like a fraction: top / bottom.');clr();return;}const a=+p[0],b=+p[1];
+      if(a*Q.ans[1]===b*Q.ans[0]){if(a===Q.ans[0]&&b===Q.ans[1]){logA('frac',Q.it,true);win();}else{flash(false,'That\'s the right size! Now simplify it.');clr();}}
+      else{pzMiss('frac',Q.it);flash(false,'The stone does not move. Think again!');clr();}}
+    else{if(+v===Q.ans){logA('mult',Q.it,true);win();}else{pzMiss('mult',Q.it);flash(false,'The stone does not move. Think again!');clr();}}
   }});
 }
 function pShrine(){
   startPuzzle('shrine');
   const win=()=>{IN_PUZZLE=false;treasureWin('shrine','Crystal Pawn','💠');};
-  if(isNav())mate2(CHESS.shrine_m2,'Chess Shrine','Secret side quest · Mate in 2',win,['Sometimes you must give away your best piece!','What if your queen goes to g8 with check? Who can take her?','After the rook takes on g8, the king is trapped by his own pieces. Which knight jump finishes it?'],'mate2 philidor');
-  else mate1(CHESS.swift_m1,'Chess Shrine','Secret side quest · Mate in 1',win,['Look at h7. Who is guarding that square for White?','Your knight on g5 is already attacking h7.','Your queen can take on h7 — and the knight protects her!'],'mate1 queen h7');
+  if(isNav()){const C=genChess('shrineN');mate2(C.P,'Chess Shrine','Secret side quest · Mate in 2',win,C.h,'mate2');}
+  else{const C=genChess('shrineS');mate1(C.P,'Chess Shrine','Secret side quest · Mate in 1',win,C.h,'mate1');}
 }
 function pTwin(){
+  if(!validLink()){teamLink(pTwin,showMap,'Twin Stone · Link');return;}
   startPuzzle('twin');
-  const SY=['🌙','⭐','🍃','💧','🔥','🌸'],ANS=['🌙','⭐','🍃','💧'];
-  const mine=isNav()?'🌙 ⭐ ▢ ▢':'▢ ▢ 🍃 💧';let seq=[];
-  const render=()=>{shell('Twin Stone','Secret side quest',`<div class="q card">An old stone is carved with four symbols, but half of the carving is worn away. Your half reads:<div style="font-size:34px;text-align:center;margin:8px 0;letter-spacing:6px">${mine}</div>The other half is carved on <b>your partner's</b> stone. Ask them, then enter all four symbols in order!</div><div class="slots">${[0,1,2,3].map(i=>`<div class="slot" style="font-size:30px">${seq[i]||''}</div>`).join('')}</div><div class="syms">${SY.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div><button class="btn ghost" id="cl">↺ Clear</button>`,{hints:()=>['Your partner has a Twin Stone too. Tell each other what you see!','Your half and your partner\'s half make 4 symbols together.'],bg:BG.stone});
+  const ANS=twinHalf(navSeed(),'nav').concat(twinHalf(swiftSeed(),'swift'));
+  const mineH=twinHalf(sd(),G.role);const mine=isNav()?mineH.join(' ')+' ▢ ▢':'▢ ▢ '+mineH.join(' ');let seq=[];
+  const render=()=>{shell('Twin Stone','Secret side quest',`<div class="q card">An old stone is carved with four symbols, but half of the carving is worn away. Your half reads:<div style="font-size:34px;text-align:center;margin:8px 0;letter-spacing:6px">${mine}</div>The other half is carved on <b>your partner's</b> stone. Ask them, then enter all four symbols in order!</div><div class="slots">${[0,1,2,3].map(i=>`<div class="slot" style="font-size:30px">${seq[i]||''}</div>`).join('')}</div><div class="syms">${TSY.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="cl">↺ Clear</button><button class="btn ghost" id="rl">🔗 Link again</button></div>`,{hints:()=>['Your partner has a Twin Stone too. Tell each other what you see!','The Navigator\'s half comes first, then the Swift\'s half.','If one of you started a New Game, tap "Link again" and swap codes.'],bg:BG.stone});
     $$('[data-s]').forEach(b=>b.onclick=()=>{if(seq.length>=4)return;seq.push(b.dataset.s);sfx('tap');if(seq.length===4){if(seq.join()===ANS.join()){logA('logic','twin stone',true);IN_PUZZLE=false;flash(true,'The two halves glow!',()=>treasureWin('twin','Silver Leaf','🍂'));return;}pzMiss('logic','twin stone');flash(false,'The stone stays dark. Check with your partner!');seq=[];}render();});
     $('#cl').onclick=()=>{seq=[];render();};
+    $('#rl').onclick=()=>{IN_PUZZLE=false;G.link=null;save();pTwin();};
   };render();
 }
 
 /* ========== TEAM MISSION: MOON GATE ========== */
-function checkDigit(seed){const s=String(seed);return (+s[0]*3+ +s[1]*7+ +s[2]*9)%10;}
 function bridgeParams(seed){const R=rng(seed*7+1);const o=[[12,3,4],[12,2,3],[16,3,4],[20,3,5],[20,2,5],[24,5,6],[24,3,8],[18,2,3],[15,4,5],[21,5,7]][Math.floor(R()*10)];const v=3+Math.floor(R()*7);const planks=o[0]*o[1]/o[2];return{G:o[0],p:o[1],q:o[2],v,planks,vines:planks*v};}
 function pGate(){
   const C=G.progress.coop;
   if(G.progress.done.coop){story([{who:'tarsi',text:'Hello again, {name}! The Moon Gate is open. Thank you for freeing me!'}],showMap,BG.gate);return;}
-  if(C.seed==null||C.step===0){gateSync();return;}
-  [null,gateBridge,gateStones,gateLock][C.step]();
-}
-function gateSync(){
-  startPuzzle('coop');const C=G.progress.coop;
-  const intro='<div class="q card"><b>TEAM MISSION.</b> Sit together! Your two phones show <b>different halves</b> of each puzzle. Read your screen out loud and talk to each other.</div>';
-  if(isNav()){
-    if(C.seed==null){C.seed=100+Math.floor(Math.random()*900);save();}
-    const code=String(C.seed)+checkDigit(C.seed);
-    shell('Moon Gate','Team mission · Start',`${intro}<div class="card center">Tell the Swift this <b>Mission Code</b>:<div class="codebig">${code}</div></div><button class="btn primary" id="go">The Swift typed it ▸</button><button class="btn ghost" id="nw">Make a new code</button>`,{cls:'night',bg:BG.gate});
-    $('#go').onclick=()=>{C.step=1;save();gateBridge();};
-    $('#nw').onclick=()=>{C.seed=null;save();gateSync();};
-  }else{
-    shell('Moon Gate','Team mission · Start',`${intro}<div class="card"><b>Ask the Navigator for the Mission Code</b> and type it here:<div id="np"></div></div>`,{cls:'night',bg:BG.gate});
-    numpad($('#np'),{max:4,label:'Start mission ▸',onSubmit:(v,clr)=>{if(v.length===4&&+v[3]===checkDigit(v.slice(0,3))&&+v.slice(0,3)>=100){C.seed=+v.slice(0,3);C.step=1;save();sfx('good');gateBridge();}else{flash(false,'That code doesn\'t work. Check it with the Navigator!');clr();}}});
-  }
+  teamLink(()=>{C.seed=coopSeed();if(!(C.step>=1))C.step=1;save();[null,gateBridge,gateStones,gateLock][C.step]();},showMap,'Moon Gate · Team Link');
 }
 function gateBridge(){
   startPuzzle('coop');const C=G.progress.coop;const P=bridgeParams(C.seed);let part=0;
@@ -724,13 +826,15 @@ function gateStones(){
 }
 function gateLock(){
   startPuzzle('coop');
-  const nav=isNav();
-  const clue=nav?'🔢 <b>FIRST two digits:</b> 2/5 of 90':'🔢 <b>LAST two digits:</b> the number of ants in 8 rows of 9';
-  shell('Moon Gate · Lock','Team mission 3 of 3',`<div style="width:120px;margin:0 auto">${ART.gate()}</div><div class="q card">The Moon Gate has a <b>4-digit lock</b>. You have half of the code; your partner has the other half. Solve your half, then put them together!<div class="clue" style="margin-top:8px">${clue}</div></div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>nav?['First find 1/5 of 90: 90 ÷ 5.','1/5 of 90 is 18, so 2/5 is 36. Now ask the Swift for the last two digits!']:['8 rows of 9 is 8 × 9.','8 × 9 = 72. Now ask the Navigator for the first two digits. Theirs go first!']});
-  numpad($('#np'),{max:4,label:'Unlock the Moon Gate 🌙',onSubmit:(v,clr)=>{if(v===GATE_CODE){logA('team','gate code',true);gateWin();}else{pzMiss('team','gate code');flash(false,v.length<4?'The code has 4 digits.':'The lock won\'t turn. Check both halves together!');clr();}}});
+  const nav=isNav();const A=halfA(navSeed()),B=halfB(swiftSeed());
+  const code=String(A.v).padStart(2,'0')+String(B.v).padStart(2,'0');
+  const clue=nav?`🔢 <b>FIRST two digits:</b> ${A.txt}`:`🔢 <b>LAST two digits:</b> ${B.txt}`;
+  shell('Moon Gate · Lock','Team mission 3 of 3',`<div style="width:120px;margin:0 auto">${ART.gate()}</div><div class="q card">The Moon Gate has a <b>4-digit lock</b>. You have half of the code; your partner has the other half. Solve your half, then put them together!<div class="clue" style="margin-top:8px">${clue}</div></div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>nav?[`First find 1/${A.q} of ${A.N}: ${A.N} ÷ ${A.q}.`,`1/${A.q} of ${A.N} is ${A.N/A.q}, so ${A.p}/${A.q} is ${A.v}. Now ask the Swift for the last two digits!`]:[`${B.a} rows of ${B.b} is ${B.a} × ${B.b}.`,`${B.a} × ${B.b} = ${B.v}. Now ask the Navigator for the first two digits. Theirs go first!`]});
+  numpad($('#np'),{max:4,label:'Unlock the Moon Gate 🌙',onSubmit:(v,clr)=>{if(v===code){logA('team','gate code',true);gateWin();}else{pzMiss('team','gate code');flash(false,v.length<4?'The code has 4 digits.':'The lock won\'t turn. Check both halves together!');clr();}}});
 }
 function gateWin(){
-  const s=finishPuzzle();G.progress.tarsi=true;save();
+  const s=finishPuzzle();G.progress.tarsi=true;
+  G.stats=G.stats||{adv:0,best:0};G.stats.adv++;const tot=Object.values(G.progress.done).reduce((a,d)=>a+(d.stars||0),0);G.stats.best=Math.max(G.stats.best||0,tot);save();
   story([
     {who:'narr',art:ART.gate,text:'Click… click… CLUNK. The Moon Gate swings open, and silver light pours out. The Grey Mist melts away!'},
     {who:'narr',art:()=>ART.tarsi(true),cls:'thaw',text:'The stone around Tarsi begins to crack…'},
@@ -738,7 +842,7 @@ function gateWin(){
     {who:'tarsi',text:'My gift is <b>Night Eyes</b>: I can see things others can\'t. From now on, I\'ll help you spot hidden secrets.'},
     {who:'tarsi',art:ART.shadow,text:'Before I froze, I saw who brought the Mist: a <b>great grey hornbill</b>. He didn\'t look angry, Rangers. He looked… <b>lonely</b>.'},
     {who:'kancil',text:'A grey hornbill… I must think about this. Rest well, Rangers. <b>Eleven Guardians</b> are still waiting for you.'},
-    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 1 complete!</b> Tarsi has joined your journal. Chapter 2 is coming soon…'}
+    {who:'narr',art:()=>ART.tree(false),text:`<b>Chapter 1 complete!</b> Adventures finished: ${G.stats.adv}. Want new puzzles? Tap <b>New Game</b> on the title screen. Chapter 2 is coming soon…`}
   ],()=>reward(s,'Team Mission',showMap),BG.gate);
 }
 
@@ -800,6 +904,8 @@ function worldBuild(){
   }}
   objs.push({k:'tarsi',x:5,y:3,solid:true,show:()=>G.progress.tarsi});
   feathers.sort((a,b)=>a.y-b.y);['f3','f2','f1'].forEach((id,i)=>feathers[i].id=id);
+  const BG0=genBoulders();boulders.forEach((b,i)=>b.n=BG0.nums[i]);
+  feathers.forEach(f=>{const sp=featherSpot(f.id);if(sp){f.x=sp[0];f.y=sp[1];}});
   if(G.progress.bpos)G.progress.bpos.forEach((p,i)=>{boulders[i].x=p[0];boulders[i].y=p[1];});
   return{base,objs,boulders,plates,feathers,start};
 }
@@ -815,8 +921,8 @@ function objective(){
   if(!d.coop)return 'Your clues are ready! Sit with your partner and walk to the Moon Gate at the very top.';
   return 'Tarsi is free! Look for secret treasures, or wait for Chapter 2.';
 }
-function boulderTarget(){return isNav()?12:11;}
-function signText(){return isNav()?`<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>3/4 of 16</b>. Then the Mist on the bridge will lift."`:`<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>(3 × 4) − 1</b>. Then the Mist on the bridge will lift."`;}
+function boulderTarget(){return genBoulders().t;}
+function signText(){return `<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>${genBoulders().expr}</b>. Then the Mist on the bridge will lift."`;}
 function interact(o){
   const p=W.p;G.world={x:p.x,y:p.y,dir:p.dir};save();
   const n=NODES[G.role],d=G.progress.done;
@@ -836,8 +942,8 @@ function checkPlates(){
   const on=W.boulders.filter(b=>W.plates.some(p=>p.x===b.x&&p.y===b.y));
   if(on.length<2)return;
   const sum=on[0].n+on[1].n,t=boulderTarget();
-  if(sum===t){G.progress.boulder=true;G.progress.bpos=W.boulders.map(b=>[b.x,b.y]);logA(isNav()?'frac':'mult',isNav()?'3/4 of 16 (boulders)':'(3×4)−1 (boulders)',true);save();sfx('win');toast('✨ The plates glow! The Mist on the bridge melts away!',3500);W.fade=1;}
-  else{logA(isNav()?'frac':'mult',isNav()?'3/4 of 16 (boulders)':'(3×4)−1 (boulders)',false);sfx('bad');toast(`The plates add up to ${sum}. The Mist doesn't move… Try other boulders!`,3200);}
+  if(sum===t){G.progress.boulder=true;G.progress.bpos=W.boulders.map(b=>[b.x,b.y]);logA(isNav()?'frac':'mult',genBoulders().expr+' (boulders)',true);save();sfx('win');toast('✨ The plates glow! The Mist on the bridge melts away!',3500);W.fade=1;}
+  else{logA(isNav()?'frac':'mult',genBoulders().expr+' (boulders)',false);sfx('bad');toast(`The plates add up to ${sum}. The Mist doesn't move… Try other boulders!`,3200);}
 }
 function resetBoulders(){if(G.progress.boulder)return;W.boulders.forEach(b=>{b.x=b.sx;b.y=b.sy;b.ax=null;});sfx('tap');toast('Boulders are back where they started.');}
 function tryStep(dx,dy){
@@ -960,7 +1066,7 @@ function drawWorld(time){
       case 'node':{const art=NODE_ART[G.role][o.i];const im=IMG[art];const bob=Math.sin(time*2.2+o.i)*T*.04;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.34,T*.1);if(im&&im.complete)c.drawImage(im,X-T*.1,Y-T*.15+bob,T*1.2,T*1.2);break;}
       case 'kancil':{const bob=Math.sin(time*1.6)*T*.03;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.3,T*.1);if(IMG.kancil.complete)c.drawImage(IMG.kancil,X-T*.05,Y-T*.1+bob,T*1.1,T*1.1);break;}
       case 'tarsi':{if(IMG.tarsi.complete)c.drawImage(IMG.tarsi,X,Y-T*.05+Math.sin(time*3)*T*.04,T,T);break;}
-      case 'riddle':case 'twin':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.86,T*.36,T*.1);c.fillStyle='#9e9e96';rr(c,X+T*.16,Y+T*.05,T*.68,T*.82,T*.3);c.fill();c.fillStyle='#b9b9b0';rr(c,X+T*.24,Y+T*.12,T*.3,T*.5,T*.15);c.fill();c.fillStyle='#ffd54f';c.font=`800 ${T*.38}px sans-serif`;c.textAlign='center';c.textBaseline='middle';if(o.k==='riddle')c.fillText('?',cx,Y+T*.48);else{c.strokeStyle='#5f5f58';c.lineWidth=T*.04;c.beginPath();c.moveTo(cx,Y+T*.08);c.lineTo(cx-T*.06,Y+T*.4);c.lineTo(cx+T*.04,Y+T*.6);c.lineTo(cx,Y+T*.86);c.stroke();c.font=`${T*.22}px sans-serif`;c.fillText(isNav()?'🌙':'🍃',cx+(isNav()?-T*.16:T*.16),Y+T*.48);}break;}
+      case 'riddle':case 'twin':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.86,T*.36,T*.1);c.fillStyle='#9e9e96';rr(c,X+T*.16,Y+T*.05,T*.68,T*.82,T*.3);c.fill();c.fillStyle='#b9b9b0';rr(c,X+T*.24,Y+T*.12,T*.3,T*.5,T*.15);c.fill();c.fillStyle='#ffd54f';c.font=`800 ${T*.38}px sans-serif`;c.textAlign='center';c.textBaseline='middle';if(o.k==='riddle')c.fillText('?',cx,Y+T*.48);else{c.strokeStyle='#5f5f58';c.lineWidth=T*.04;c.beginPath();c.moveTo(cx,Y+T*.08);c.lineTo(cx-T*.06,Y+T*.4);c.lineTo(cx+T*.04,Y+T*.6);c.lineTo(cx,Y+T*.86);c.stroke();c.font=`${T*.22}px sans-serif`;c.fillText(twinHalf(sd(),G.role)[0],cx+(isNav()?-T*.16:T*.16),Y+T*.48);}break;}
       case 'shrine':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.9,T*.42,T*.1);c.fillStyle='#d7ccc8';c.fillRect(X+T*.1,Y+T*.72,T*.8,T*.14);c.fillStyle='#efebe9';c.fillRect(X+T*.2,Y+T*.32,T*.12,T*.42);c.fillRect(X+T*.68,Y+T*.32,T*.12,T*.42);c.fillStyle='#bcaaa4';c.beginPath();c.moveTo(X+T*.04,Y+T*.34);c.lineTo(cx,Y+T*.02);c.lineTo(X+T*.96,Y+T*.34);c.closePath();c.fill();c.fillStyle='#4fc3f7';c.font=`700 ${T*.34}px serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('♟︎',cx,Y+T*.54);break;}
       case 'sign':{c.fillStyle='#6b4423';c.fillRect(cx-T*.05,Y+T*.4,T*.1,T*.5);c.fillStyle='#a8774a';rr(c,X+T*.1,Y+T*.12,T*.8,T*.38,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=0;i<3;i++){c.beginPath();c.moveTo(X+T*.2,Y+T*(.22+i*.1));c.lineTo(X+T*.8,Y+T*(.22+i*.1));c.stroke();}break;}
     }
@@ -1060,7 +1166,7 @@ function showAvatar(next){
 function showJournal(back){
   SCREEN='journal';const T=G.progress.treasures,Cl=G.progress.clues;
   const items=[['f1','🪶','Golden Feather','Hidden near the start'],['f2','🪶','Golden Feather','Hidden near the river'],['f3','🪶','Golden Feather','Hidden in the northern woods'],['riddle','🔮','Riddle Pearl','A stone that asks questions'],['shrine','💠','Crystal Pawn','A shrine for chess masters'],['twin','🍂','Silver Leaf','Two halves make one']];
-  const clues=isNav()?[['mistNorth','🗺️ The Grey Mist rolled down from the North Hills.'],['mapGate','🗺️ The map shows Tarsi frozen at the Moon Gate.'],['feather','🪶 A huge grey feather — bigger than any forest bird.'],['codeA','🔢 Moon Gate code, FIRST two digits: 2/5 of 90.']]:[['tarsiTaken','✨ The fireflies saw Tarsi carried off toward the Moon Gate.'],['footprints','👣 Giant bird footprints by the pond.'],['shadow','🐜 A huge shadow with a horn on its beak. It sounded sad.'],['codeB','🔢 Moon Gate code, LAST two digits: the ants in 8 rows of 9.']];
+  const clues=isNav()?[['mistNorth','🗺️ The Grey Mist rolled down from the North Hills.'],['mapGate','🗺️ The map shows Tarsi frozen at the Moon Gate.'],['feather','🪶 A huge grey feather — bigger than any forest bird.'],['codeA',`🔢 Moon Gate code, FIRST two digits: ${halfA(sd()).txt}.`]]:[['tarsiTaken','✨ The fireflies saw Tarsi carried off toward the Moon Gate.'],['footprints','👣 Giant bird footprints by the pond.'],['shadow','🐜 A huge shadow with a horn on its beak. It sounded sad.'],['codeB',`🔢 Moon Gate code, LAST two digits: ${halfB(sd()).txt}.`]];
   const n=items.filter(i=>T[i[0]]).length;
   app.innerHTML=`<div class="screen mapscreen"><div class="bar"><button class="iconbtn" id="bk">‹</button><div class="who">Ranger Journal<span>${esc(G.name)} · ${isNav()?'NAVIGATOR':'SWIFT'}</span></div></div>
     <h3>💎 Secret treasures · Chapter 1 (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
@@ -1095,8 +1201,8 @@ function showParent(){
     <div class="card"><b>Profile</b><label style="display:block">Ranger name</label><input type="text" id="nm" value="${esc(G.name)}" maxlength="14">
       <label>Role on this phone</label><select id="rl"><option value="nav" ${isNav()?'selected':''}>Navigator (older)</option><option value="swift" ${!isNav()?'selected':''}>Swift (younger)</option></select>
       <div class="small">Changing the role restarts Chapter 1 for this phone.</div><button class="btn green" id="sp">Save profile</button></div>
-    <div class="card"><b>Reset</b><button class="btn ghost" id="rc">Restart Chapter 1 (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
-    <p class="small center">Guardians of Nusantara · prototype v0.3</p></div>`;
+    <div class="card"><b>Reset</b><button class="btn ghost" id="rc">New Game with new puzzles (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
+    <p class="small center">Guardians of Nusantara · prototype v0.4</p></div>`;
   $('#bk').onclick=showTitle;
   $('#p15').onclick=()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showParent();};
   $('#rd').onclick=()=>{G.daily.ok=false;save();toast('Duty check undone');showParent();};
@@ -1105,7 +1211,7 @@ function showParent(){
   $('#add').onclick=()=>{G.settings.duties=readD();G.settings.duties.push({t:'',school:false});save();showParent();};
   $('#sv').onclick=()=>{G.settings.minutes=+$('#mins').value;G.settings.duties=readD().filter(d=>d.t);save();toast('Settings saved');showParent();};
   $('#sp').onclick=()=>{const nm=$('#nm').value.trim();if(nm)G.name=nm;const rl=$('#rl').value;if(rl!==G.role){G.role=rl;G.progress={intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};G.world=null;}save();toast('Profile saved');showParent();};
-  $('#rc').onclick=e=>confirm2(e.currentTarget,()=>{G.progress={intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};G.world=null;save();toast('Chapter 1 restarted');showParent();});
+  $('#rc').onclick=e=>confirm2(e.currentTarget,()=>{G.seed=1+Math.floor(Math.random()*999);G.link=null;G.progress={intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};G.world=null;save();toast('Chapter 1 restarted');showParent();});
   $('#rx').onclick=e=>confirm2(e.currentTarget,()=>{G=null;sset('state',null);showSetup();});
 }
 
