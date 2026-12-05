@@ -203,6 +203,8 @@ table.rep{width:100%;border-collapse:collapse;font-size:14px}table.rep td,table.
 .sc.bR{border-right:3px solid #3e2723}.sc.bB{border-bottom:3px solid #3e2723}
 .sc .cg{position:absolute;top:1px;left:3px;font-size:11px;font-style:normal;font-weight:800;color:#6d4c41}
 .spad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.spad button{min-width:48px;height:52px;border-radius:14px;background:#fdf6e3;font-size:24px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);color:#2b2416}
+.clockwrap svg{width:190px;height:190px;display:block;margin:4px auto}
+.c5.ice{background:#d6f0fb;border-radius:12px;box-shadow:inset 0 -4px 0 rgba(79,195,247,.35)}.c5.ice.rockc{background:#cfd8dc}.c5.ice.flag{background:#ffe0b2}.c5.ice.cur{background:#fff3cf}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .thaw{animation:thaw 2.2s ease forwards}
@@ -902,13 +904,14 @@ const SHIRTS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#fdd835'];
 let W=null;
 const IMG={};
 function svgImg(svg){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));return i;}
-function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond','pip','nuri','nest','bee','statue','gecko','turtle','fireant','crab','hatch','lutung','owl','porcupine','frog'].forEach(k=>IMG[k]=svgImg(ART[k]()));['clam','octopus','fish','seahorse','manta','clown','starfish'].forEach(k=>IMG[k]=svgImg(ART[k]()));['komo','bara','dugong','shark'].forEach(k=>{IMG[k]=svgImg(ART[k](false));IMG[k+'F']=svgImg(ART[k](true));});IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.cendra=svgImg(ART.cendra(false));IMG.cendraF=svgImg(ART.cendra(true));IMG.ok=true;}
+function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond','pip','nuri','nest','bee','statue','gecko','turtle','fireant','crab','hatch','lutung','owl','porcupine','frog'].forEach(k=>IMG[k]=svgImg(ART[k]()));['clam','octopus','fish','seahorse','manta','clown','starfish'].forEach(k=>IMG[k]=svgImg(ART[k]()));['gibbon','loris','kijang','edelweiss','squirrel','pangolin','argus','fowl','snowflake','icerook'].forEach(k=>IMG[k]=svgImg(ART[k]()));['komo','bara','dugong','shark','leopard','eagle'].forEach(k=>{IMG[k]=svgImg(ART[k](false));IMG[k+'F']=svgImg(ART[k](true));});IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.cendra=svgImg(ART.cendra(false));IMG.cendraF=svgImg(ART.cendra(true));IMG.ok=true;}
 function mistOpen(id){const d=G.progress.done,n=CHP().nodes[G.role];return id==='A'?!!d[n[0].id]:id==='B'?!!G.progress.boulder:soloDone();}
 function worldBuild(){
-  WMAP=CHP().map;WW=WMAP[0].length;WH=WMAP.length;const canopy=CHP().style==='canopy',volc=CHP().style==='volcano',reef=CHP().style==='reef';
+  WMAP=CHP().map;WW=WMAP[0].length;WH=WMAP.length;const canopy=CHP().style==='canopy',volc=CHP().style==='volcano',reef=CHP().style==='reef',mtn=CHP().style==='mountain';
   const base=[],objs=[],boulders=[],plates=[],feathers=[];let start=null,bi=0;const nums=[5,7,4,3];
   for(let y=0;y<WH;y++){base.push([]);for(let x=0;x<WW;x++){const c=WMAP[y][x];
-    let b='grass';if(reef){b='sand';if(c==='~')b='deep';else if(c==='h'||c==='G')b='reefwall';else if(c==='#')b='coral';else if(c==='b')b='pier';else if(c==='^')b='curN';else if(c==='v')b='curS';else if(c===',')b='weed';else if(c==='=')b='spath';else if('ABC'.includes(c))b=('~ABC^v'.includes(WMAP[y][x-1]||'')?'pier':'spath');}
+    let b='grass';if(mtn){b='snow';if(c==='~')b='cloud';else if(c==='h'||c==='G')b='cliff';else if(c==='#')b='pine';else if(c==='x')b='mrock';else if(c==='i')b='ice';else if(c==='b')b='mbridge';else if(c===',')b='edel';else if(c==='=')b='mpath';else if('ABC'.includes(c))b=(WMAP[y][x-1]==='~'?'mbridge':'mpath');}
+    else if(reef){b='sand';if(c==='~')b='deep';else if(c==='h'||c==='G')b='reefwall';else if(c==='#')b='coral';else if(c==='b')b='pier';else if(c==='^')b='curN';else if(c==='v')b='curS';else if(c===',')b='weed';else if(c==='=')b='spath';else if('ABC'.includes(c))b=('~ABC^v'.includes(WMAP[y][x-1]||'')?'pier':'spath');}
     else if(volc){b='ash';if(c==='~')b='lavasea';else if(c==='h'||c==='G')b='hill';else if(c==='#')b='rock';else if(c==='b')b='obsidian';else if(c==='L')b='lava';else if(c===',')b='vent';else if(c==='=')b='road';else if('ABC'.includes(c))b=(WMAP[y][x-1]==='~'?'obsidian':'road');}
     else if(canopy){b='deck';if(c==='v'||c==='G')b='void';else if(c==='#')b='foliage';else if(c==='='||'ABC'.includes(c))b='rope';else if(c==='H')b='hidden';else if(c==='o')b='orchid';}
     else{if(c==='#')b='tree';else if(c==='h'||c==='G')b='hill';else if(c==='~')b='water';else if(c==='b'||c==='B')b='bridge';else if(c==='='||c==='A'||c==='C')b='path';else if(c===',')b='flower';}
@@ -933,8 +936,8 @@ function worldBuild(){
   if(G.progress.bpos)G.progress.bpos.forEach((p,i)=>{boulders[i].x=p[0];boulders[i].y=p[1];});
   return{base,objs,boulders,plates,feathers,start,cr:CR};
 }
-function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];if(b==='hidden')return !(G.progress.rev&&G.progress.rev[x+','+y]);if(b==='lava')return IGNORE_LAVA?false:lavaHot();return b==='tree'||b==='hill'||b==='water'||b==='void'||b==='foliage'||b==='lavasea'||b==='rock'||b==='deep'||b==='reefwall'||b==='coral';}
-let IGNORE_LAVA=false;
+function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];if(b==='hidden')return !(G.progress.rev&&G.progress.rev[x+','+y]);if(b==='lava')return IGNORE_LAVA?false:lavaHot();return b==='tree'||b==='hill'||b==='water'||b==='void'||b==='foliage'||b==='lavasea'||b==='rock'||b==='deep'||b==='reefwall'||b==='coral'||b==='cloud'||b==='cliff'||b==='pine'||b==='mrock';}
+let IGNORE_LAVA=false,IGNORE_ICE=false;const ICE_MSG='🧊 The ice is slippery! Walk to the edge, then use the arrow buttons to slide.';
 function solidAt(x,y){for(const o of W.objs){if(o.x!==x||o.y!==y)continue;if(o.k==='mist'){if(!mistOpen(o.id))return o;}else if(o.solid&&(!o.show||o.show()))return o;}for(const b of W.boulders)if(b.x===x&&b.y===y)return b;return null;}
 function walkable(x,y){return !baseBlocked(x,y)&&!solidAt(x,y);}
 function objective(){return CHP().objective();}
@@ -971,7 +974,7 @@ function tryStep(dx,dy){
     if(o.k==='boulder'){
       if(G.progress.boulder){toast('The boulders are stuck to the plates now.');return false;}
       const bx=nx+dx,by=ny+dy;
-      const blocked=baseBlocked(bx,by)||solidAt(bx,by)||W.objs.some(q=>q.k==='mist'&&q.x===bx&&q.y===by)||by<10||by>16;
+      const blocked=baseBlocked(bx,by)||solidAt(bx,by)||W.objs.some(q=>q.k==='mist'&&q.x===bx&&q.y===by)||by<10||by>16||W.base[by][bx]==='ice';
       if(blocked){toast('This boulder won\'t move that way.',1500);return false;}
       o.ax=o.x;o.ay=o.y;o.x=bx;o.y=by;o.at=0;W.pushed=o;sfx('tap');
       startMove(nx,ny);return true;
@@ -980,10 +983,11 @@ function tryStep(dx,dy){
   }
   startMove(nx,ny);return true;
 }
-function startMove(nx,ny){const p=W.p;p.from={x:p.x,y:p.y};p.x=nx;p.y=ny;p.mt=0;p.moving=true;}
+function startMove(nx,ny){const p=W.p;p.from={x:p.x,y:p.y};p.slide=W.base[p.y][p.x]==='ice'&&W.base[ny][nx]==='ice';p.x=nx;p.y=ny;p.mt=0;p.moving=true;}
 function arrive(){
   const p=W.p;p.moving=false;if(W.base[p.y][p.x]!=='lava')W.safe={x:p.x,y:p.y};
-  {const cb=W.base[p.y][p.x];W.forced=cb==='curN'?[0,-1]:cb==='curS'?[0,1]:null;}
+  {const cb=W.base[p.y][p.x];W.forced=cb==='curN'?[0,-1]:cb==='curS'?[0,1]:null;
+   if(!W.forced&&cb==='ice'&&p.from){const dx=p.x-p.from.x,dy=p.y-p.from.y;if((dx||dy)&&Math.abs(dx)+Math.abs(dy)===1&&walkable(p.x+dx,p.y+dy))W.forced=[dx,dy];}}
   const f=W.feathers.find(f=>f.x===p.x&&f.y===p.y&&!G.progress.treasures[f.id]&&(!CHP().hiddenFeathers||(G.progress.rev&&G.progress.rev[f.id])));
   if(f){G.progress.treasures[f.id]=true;save();sfx('sparkle');const n=['f1','f2','f3'].filter(k=>G.progress.treasures[k]).length;toast(`🪶 Golden Feather found! (${n}/3)`);}
   if(W.pushed){const b=W.pushed;W.pushed=null;checkPlates();}
@@ -994,16 +998,16 @@ function findPath(tx,ty,adjacent){
   const p=W.p,key=(x,y)=>y*WW+x,prev=new Map([[key(p.x,p.y),null]]),q=[[p.x,p.y]];
   const isGoal=(x,y)=>adjacent?Math.abs(x-tx)+Math.abs(y-ty)===1:(x===tx&&y===ty);
   while(q.length){const [x,y]=q.shift();if(isGoal(x,y)){const path=[];let k=key(x,y);while(prev.get(k)!=null){path.unshift([k%WW,Math.floor(k/WW)]);k=prev.get(k);}return path;}
-    const bt=W.base[y][x];for(const [dx,dy] of (bt==='curN'?[[0,-1]]:bt==='curS'?[[0,1]]:[[1,0],[-1,0],[0,1],[0,-1]])){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(!prev.has(k)&&walkable(nx,ny)){prev.set(k,key(x,y));q.push([nx,ny]);}}}
+    const bt=W.base[y][x];for(const [dx,dy] of (bt==='curN'?[[0,-1]]:bt==='curS'?[[0,1]]:[[1,0],[-1,0],[0,1],[0,-1]])){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(!prev.has(k)&&walkable(nx,ny)&&(IGNORE_ICE||W.base[ny][nx]!=='ice')){prev.set(k,key(x,y));q.push([nx,ny]);}}}
   return null;
 }
 function tapTile(tx,ty){
   if(tx<0||ty<0||tx>=WW||ty>=WH)return;
   const o=solidAt(tx,ty);const p=W.p;
   if(o){if(Math.abs(tx-p.x)+Math.abs(ty-p.y)===1&&!p.moving){if(o.k==='boulder'){tryStep(tx-p.x,ty-p.y);}else{p.dir=tx>p.x?'right':tx<p.x?'left':ty>p.y?'down':'up';interact(o);}return;}
-    const path=findPath(tx,ty,true);if(path){W.path=path;W.goal=o.k==='boulder'?null:{x:tx,y:ty};}else toast('You can\'t reach that yet.');return;}
+    const path=findPath(tx,ty,true);if(path){W.path=path;W.goal=o.k==='boulder'?null:{x:tx,y:ty};}else{IGNORE_ICE=true;const p3=findPath(tx,ty,true);IGNORE_ICE=false;toast(p3?ICE_MSG:'You can\'t reach that yet.',2600);}return;}
   if(baseBlocked(tx,ty)&&W.base[ty][tx]!=='lava')return;
-  let path=findPath(tx,ty,false);if(path){W.path=path;W.goal=null;W.tapMark={x:tx,y:ty,t:0};}else{IGNORE_LAVA=true;const p2=findPath(tx,ty,false);IGNORE_LAVA=false;toast(p2?'🌋 Wait until the lava cools down (dark crust), then go!':'You can\'t reach that yet.');}
+  let path=findPath(tx,ty,false);if(path){W.path=path;W.goal=null;W.tapMark={x:tx,y:ty,t:0};}else{IGNORE_LAVA=true;const p2=findPath(tx,ty,false);IGNORE_LAVA=false;IGNORE_ICE=true;const p3=findPath(tx,ty,false);IGNORE_ICE=false;if(p3&&!p2){toast(ICE_MSG,2600);return;}toast(p2?'🌋 Wait until the lava cools down (dark crust), then go!':'You can\'t reach that yet.');}
 }
 function actionBtn(){const p=W.p;const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[p.dir];const o=solidAt(p.x+v[0],p.y+v[1]);if(o&&o.k!=='boulder')interact(o);else if(o)tryStep(v[0],v[1]);else{const near=W.objs.find(q=>q.solid&&(!q.show||q.show())&&Math.abs(q.x-p.x)+Math.abs(q.y-p.y)===1);if(near)interact(near);else toast('Walk next to someone or something, then tap Talk.',1800);}}
 
@@ -1018,6 +1022,7 @@ function drawStatic(T,dpr){
     if(canopy){paintCanopy(c,b,x,y,X,Y,T);continue;}
     if(CHP().style==='volcano'){paintVolcano(c,b,x,y,X,Y,T);continue;}
     if(CHP().style==='reef'){paintReef(c,b,x,y,X,Y,T);continue;}
+    if(CHP().style==='mountain'){paintMountain(c,b,x,y,X,Y,T);continue;}
     if(b==='water'||b==='bridge'){c.fillStyle='#4c9fd8';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=T*.04;c.beginPath();const o=hash(x,y)*T*.4;c.arc(X+T*.3+o,Y+T*.4,T*.14,Math.PI*1.1,Math.PI*1.9);c.stroke();}
     else if(b==='hill'){c.fillStyle='#93a882';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#a9bc97';ell(c,X+T*(.3+hash(x,y)*.4),Y+T*.6,T*.35,T*.18);}
     else{c.fillStyle=(x+y)%2?'#8fca6d':'#93ce71';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='#76b459';c.lineWidth=T*.035;for(let i=0;i<3;i++){const gx=X+T*hash(x*3+i,y),gy=Y+T*hash(x,y*3+i);c.beginPath();c.moveTo(gx,gy);c.lineTo(gx-T*.04,gy-T*.1);c.moveTo(gx,gy);c.lineTo(gx+T*.04,gy-T*.1);c.stroke();}}
@@ -1025,7 +1030,7 @@ function drawStatic(T,dpr){
     if(b==='flower'){[['#f48fb1',.25,.3],['#fff176',.7,.55],['#ffffff',.4,.75]].forEach(([col,fx,fy])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,X+T*fx+Math.cos(a)*T*.05,Y+T*fy+Math.sin(a)*T*.05,T*.04,T*.04);}c.fillStyle='#ffb300';ell(c,X+T*fx,Y+T*fy,T*.03,T*.03);});}
     if(b==='bridge'){c.fillStyle='#a8774a';c.fillRect(X+T*.12,Y,T*.76,T+1);c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=1;i<5;i++){c.beginPath();c.moveTo(X+T*.12,Y+i*T/5);c.lineTo(X+T*.88,Y+i*T/5);c.stroke();}c.fillStyle='#6b4423';c.fillRect(X+T*.08,Y,T*.06,T+1);c.fillRect(X+T*.86,Y,T*.06,T+1);}
   }
-  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='foliage'){paintFoliage(c,x,y,T);continue;}if(W.base[y][x]==='rock'){paintRock(c,x,y,T);continue;}if(W.base[y][x]==='coral'){paintCoral(c,x,y,T);continue;}if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='foliage'){paintFoliage(c,x,y,T);continue;}if(W.base[y][x]==='rock'){paintRock(c,x,y,T);continue;}if(W.base[y][x]==='coral'){paintCoral(c,x,y,T);continue;}if(W.base[y][x]==='pine'){paintPine(c,x,y,T);continue;}if(W.base[y][x]==='mrock'){paintMRock(c,x,y,T);continue;}if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
     c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.55,Y+T*.85,T*.42,T*.16);
     c.fillStyle='#7b5233';rr(c,X+T*.42,Y+T*.5,T*.16,T*.38,T*.05);c.fill();
     c.fillStyle='#2f7a3a';ell(c,X+T*.5+j,Y+T*.42,T*.46,T*.4);c.fillStyle='#3f8f45';ell(c,X+T*.42+j,Y+T*.34,T*.32,T*.28);c.fillStyle='#5cae5c';ell(c,X+T*.36+j,Y+T*.26,T*.14,T*.11);}
@@ -1087,10 +1092,11 @@ function drawWorld(time){
   list.forEach(o=>{
     const X=o.x*T,Y=o.y*T,cx=X+T/2;
     switch(o.k){
-      case 'player':drawAvatar(c,px*T+T/2,py*T+T/2,T*1.05,G.avatar||{skin:SKINS[1],shirt:SHIRTS[1],hair:'short',hat:true},p.dir,p.moving?(p.mt+p.ph):0,p.moving);break;
-      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);if(CHP().style==='reef'){c.fillStyle='#ff8a80';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.2);c.fill();c.fillStyle='#ffab91';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='volcano'){c.fillStyle='#37474f';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.14);c.fill();c.fillStyle='#546e7a';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='canopy'){c.fillStyle='#b07d47';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.05;c.strokeRect(BX-T*.3,BY-T*.26,T*.6,T*.54);}else{c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);}c.fillStyle='#fff';c.font=`800 ${T*(String(o.n).length>2?.25:.36)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
+      case 'player':drawAvatar(c,px*T+T/2,py*T+T/2,T*1.05,G.avatar||{skin:SKINS[1],shirt:SHIRTS[1],hair:'short',hat:true},p.dir,p.moving&&!p.slide?(p.mt+p.ph):0,p.moving&&!p.slide);break;
+      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);if(CHP().style==='mountain'){c.fillStyle='#f5f9fc';ell(c,BX,BY+T*.02,T*.38,T*.35);c.fillStyle='#dbe7ef';ell(c,BX+T*.1,BY+T*.12,T*.22,T*.18);}else if(CHP().style==='reef'){c.fillStyle='#ff8a80';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.2);c.fill();c.fillStyle='#ffab91';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='volcano'){c.fillStyle='#37474f';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.14);c.fill();c.fillStyle='#546e7a';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='canopy'){c.fillStyle='#b07d47';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.05;c.strokeRect(BX-T*.3,BY-T*.26,T*.6,T*.54);}else{c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);}c.fillStyle='#fff';c.font=`800 ${T*(String(o.n).length>2?.25:.36)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
       case 'mist':{for(let i=0;i<4;i++){const a=time*.8+i*1.7;c.fillStyle=`rgba(236,240,244,${.75-i*.1})`;ell(c,cx+Math.sin(a)*T*.25,Y+T*.5+Math.cos(a*1.3)*T*.15,T*(.45+i*.08),T*(.32+i*.05));}break;}
-      case 'gate':if(CHP().style==='reef'){c.fillStyle='rgba(129,212,250,'+(.3+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#f8bbd0';c.beginPath();c.moveTo(cx-T*.8,Y+T*.75);c.quadraticCurveTo(cx,Y-T*.6,cx+T*.8,Y+T*.75);c.closePath();c.fill();c.strokeStyle='#ad1457';c.lineWidth=T*.04;for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(cx,Y+T*.75);c.lineTo(cx+k*T*.3,Y-T*.1+Math.abs(k)*T*.15);c.stroke();}const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.3,T,T);break;}
+      case 'gate':if(CHP().style==='mountain'){c.fillStyle='rgba(225,245,254,'+(.35+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#78909c';rr(c,cx-T*.85,Y-T*.25,T*.3,T*1.05,T*.08);c.fill();rr(c,cx+T*.55,Y-T*.25,T*.3,T*1.05,T*.08);c.fill();rr(c,cx-T*.95,Y-T*.42,T*1.9,T*.3,T*.1);c.fill();c.fillStyle='#fafcfd';rr(c,cx-T*.95,Y-T*.48,T*1.9,T*.14,T*.07);c.fill();const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.12,T,T);break;}
+      if(CHP().style==='reef'){c.fillStyle='rgba(129,212,250,'+(.3+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#f8bbd0';c.beginPath();c.moveTo(cx-T*.8,Y+T*.75);c.quadraticCurveTo(cx,Y-T*.6,cx+T*.8,Y+T*.75);c.closePath();c.fill();c.strokeStyle='#ad1457';c.lineWidth=T*.04;for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(cx,Y+T*.75);c.lineTo(cx+k*T*.3,Y-T*.1+Math.abs(k)*T*.15);c.stroke();}const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.3,T,T);break;}
       if(CHP().style==='volcano'){c.fillStyle='rgba(255,111,0,'+(.25+.15*Math.sin(time*3))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#3e2723';ell(c,cx,Y+T*.4,T*.78,T*.78);c.fillStyle='#bf360c';ell(c,cx,Y+T*.42,T*.52,T*.52);c.fillStyle='#ff8f00';ell(c,cx,Y+T*.48,T*.3,T*.22);const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.45,T,T);break;}
       if(CHP().style==='canopy'){c.fillStyle='#6d4c41';rr(c,X-T*.6,Y+T*.55,T*2.2,T*.18,T*.08);c.fill();c.fillStyle='#8d6e63';ell(c,cx,Y+T*.55,T*.62,T*.28);c.fillStyle='#5d4037';ell(c,cx,Y+T*.48,T*.46,T*.16);[[-.55,.4,'#ce93d8'],[.55,.45,'#f48fb1'],[.1,.75,'#ba68c8']].forEach(([fx,fy,col])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,cx+T*fx+Math.cos(a)*T*.09,Y+T*fy+Math.sin(a)*T*.09,T*.08,T*.08);}c.fillStyle='#fff59d';ell(c,cx+T*fx,Y+T*fy,T*.04,T*.04);});if(!G.progress.tarsi&&IMG.cendraF.complete)c.drawImage(IMG.cendraF,cx-T*.5,Y-T*.55,T,T);break;}
       case 'gate':{c.fillStyle='#8d8d86';ell(c,cx,Y+T*.4,T*.78,T*.78);c.fillStyle='#1f2d3d';ell(c,cx,Y+T*.4,T*.55,T*.55);c.fillStyle='#fff3b0';c.beginPath();c.arc(cx+T*.08,Y+T*.4,T*.34,0,Math.PI*2);c.fill();c.fillStyle='#1f2d3d';c.beginPath();c.arc(cx+T*.22,Y+T*.32,T*.3,0,Math.PI*2);c.fill();if(G.progress.tarsi){c.fillStyle='rgba(255,243,176,.25)';ell(c,cx,Y+T*.4,T*(.9+Math.sin(time*2)*.05),T*(.9+Math.sin(time*2)*.05));}break;}
@@ -1109,8 +1115,9 @@ function drawWorld(time){
     if((o.k==='riddle'||o.k==='twin'||o.k==='shrine')&&G.progress.treasures[o.k]){c.font=`${T*.3}px sans-serif`;c.textAlign='center';c.fillText('💎',X+T*.85,Y+T*.05);}
     if(o.k!=='player'&&o.k!=='boulder'&&o.k!=='mist'&&near(o)){const lbl=o.k==='node'?CHP().nodes[G.role][o.i].lb:{gate:CHP().gateName,guardian:CHP().guardian.split(' ')[0],kancil:'Old Kancil',riddle:'Riddle Stone',twin:'Twin Stone',shrine:'Chess Shrine',sign:'Old Sign'}[o.k];if(lbl){c.font=`700 ${Math.max(11,T*.24)}px sans-serif`;const w=c.measureText(lbl).width+T*.24;c.fillStyle='rgba(0,0,0,.55)';rr(c,cx-w/2,Y+T*1.0,w,T*.34,T*.1);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,cx,Y+T*1.17);}}
   });
-  // fireflies ambience
-  for(let i=0;i<7;i++){const fx=(hash(i,7)*WW*T+Math.sin(time*.5+i)*T*1.5),fy=(hash(7,i)*WH*T+Math.cos(time*.4+i*2)*T);const a=(Math.sin(time*2+i)+1)/2;c.fillStyle=`rgba(255,245,157,${.25+a*.5})`;ell(c,fx,fy,T*.05,T*.05);}
+  // fireflies ambience (snow on the mountains)
+  if(CHP().style==='mountain'){for(let i=0;i<24;i++){const fx=hash(i,3)*WW*T+Math.sin(time*.7+i)*T*.5,fy=(hash(3,i)*WH*T+time*T*(.5+hash(i,i)*.6))%(WH*T);c.fillStyle='rgba(255,255,255,.9)';ell(c,fx,fy,T*.045,T*.045);}}
+  else for(let i=0;i<7;i++){const fx=(hash(i,7)*WW*T+Math.sin(time*.5+i)*T*1.5),fy=(hash(7,i)*WH*T+Math.cos(time*.4+i*2)*T);const a=(Math.sin(time*2+i)+1)/2;c.fillStyle=`rgba(255,245,157,${.25+a*.5})`;ell(c,fx,fy,T*.05,T*.05);}
   c.restore();
 }
 function bang(c,x,y,T){c.fillStyle='#f2b632';ell(c,x,y,T*.17,T*.17);c.fillStyle='#3a2600';c.font=`900 ${T*.24}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('!',x,y+T*.01);}
@@ -1151,7 +1158,7 @@ function worldFrame(ts){
   if(SCREEN!=='world'||!W){if(W)W.raf=null;return;}
   const dt=W.lt==null?0:Math.min(.05,(ts-W.lt)/1000);W.lt=ts;
   const p=W.p;
-  if(p.moving){p.mt+=dt/STEP_T;if(p.mt>=1){p.ph=(p.ph+1)%2;arrive();}}
+  if(p.moving){p.mt+=dt/(p.slide?STEP_T*.7:STEP_T);if(p.mt>=1){p.ph=(p.ph+1)%2;arrive();}}
   if(!p.moving&&SCREEN==='world'&&W.forced){const f=W.forced;W.forced=null;if(W.path.length&&W.path[0][0]===p.x+f[0]&&W.path[0][1]===p.y+f[1])W.path.shift();if(!tryStep(f[0],f[1])){}}
   if(!p.moving&&SCREEN==='world'){
     if(W.path.length){const [nx,ny]=W.path.shift();if(!tryStep(nx-p.x,ny-p.y)){W.path=[];}}
@@ -1306,7 +1313,7 @@ function genRiddle2(){
   if(isNav()){for(;;){const d=pick(r,[4,6,8,10,12]);const a=ri(r,1,d-2),t=ri(r,a+1,d-1);const x=fsimp([t-a,d]);const tt=fsimp([t,d]),aa=fsimp([a,d]);if(x[1]===d&&tt[1]===d)continue;return{q:`The stone rumbles: <i>"I am a fraction. Add me to <b>${flab(aa)}</b> and you get <b>${flab(tt)}</b>. What am I? Answer in simplest form."</i>`,ans:x,h:[`Find a fraction that fills the gap from ${flab(aa)} to ${flab(tt)}.`,`Write both with the bottom number ${d}: ${a}/${d} and ${t}/${d}.`,`${t}/${d} − ${a}/${d} = ${t-a}/${d}. Can you simplify it?`],it:'missing addend'};}}
   const x=ri(r,2,9),a=ri(r,1,5);return{q:`The stone rumbles: <i>"Double me, then add <b>${a}</b>. You get <b>${2*x+a}</b>. What number am I?"</i>`,ans:x,h:[`First undo the "add ${a}": ${2*x+a} − ${a} = ?`,`${2*x} is double the number.`,`Half of ${2*x} is ${x}!`],it:'double and add'};
 }
-const CHESS_AVOID={shrineN:['nestN','rock3','rock4','rock5','rock6'],shrineS:['statueS','sand1','sand2','sea1','sea2'],sand2:['sand1'],sea2:['sea1']};
+const CHESS_AVOID={shrineN:['nestN','rock3','rock4','rock5','rock6','rock7','rock8'],shrineS:['statueS','sand1','sand2','sea1','sea2','peak1','peak2'],sand2:['sand1'],sea2:['sea1'],rock7:['rock5','rock6'],rock8:['rock5','rock6','rock7'],peak1:['sea1','sea2'],peak2:['peak1','sea1','sea2']};
 function isM2(k){return k==='nestN'||k==='shrineN'||k.startsWith('rock');}
 function chessPick(kind){const n=isM2(kind)?POOLS.M2.length:POOLS.M1.length;let i=Math.floor(RR('chess2-'+kind)()*n);const av=(CHESS_AVOID[kind]||[]).filter(k=>isM2(k)===isM2(kind)).map(chessPick);let g=0;while(av.includes(i)&&g++<n)i=(i+1)%n;return i;}
 function genChess2(kind){
@@ -1491,7 +1498,7 @@ function switchChapter(n){
   if(b){G.progress=b.progress;G.seed=b.seed;G.link=b.link;G.world=b.world;}else{G.progress=freshProgress();G.seed=1+Math.floor(Math.random()*999);G.link=null;G.world=null;}
   G.chap=n;save();
 }
-const CHAPTERS=[{id:1,label:'Chapter 1',title:'The Whispering River',sub:'Free Tarsi the Tarsier'},{id:2,label:'Chapter 2',title:'The Orchid Canopy',sub:'Free Cendra the Bird-of-Paradise'},{id:3,label:'Chapter 3 · Part 1',title:'Volcano Isle: Ash Beach',sub:'Free Komo the Komodo'},{id:4,label:'Chapter 3 · Part 2',title:'Volcano Isle: Crater Ridge',sub:'Free Bara the Javan Rhino'},{id:5,label:'Chapter 4 · Part 1',title:'Coral Sea: The Reef',sub:'Free Duyu the Dugong'},{id:6,label:'Chapter 4 · Part 2',title:'Coral Sea: The Deep Blue',sub:'Free Bintang the Whale Shark'},{id:0,label:'Chapter 5',title:'The Misty Mountains',sub:'Coming soon'}];
+const CHAPTERS=[{id:1,label:'Chapter 1',title:'The Whispering River',sub:'Free Tarsi the Tarsier'},{id:2,label:'Chapter 2',title:'The Orchid Canopy',sub:'Free Cendra the Bird-of-Paradise'},{id:3,label:'Chapter 3 · Part 1',title:'Volcano Isle: Ash Beach',sub:'Free Komo the Komodo'},{id:4,label:'Chapter 3 · Part 2',title:'Volcano Isle: Crater Ridge',sub:'Free Bara the Javan Rhino'},{id:5,label:'Chapter 4 · Part 1',title:'Coral Sea: The Reef',sub:'Free Duyu the Dugong'},{id:6,label:'Chapter 4 · Part 2',title:'Coral Sea: The Deep Blue',sub:'Free Bintang the Whale Shark'},{id:7,label:'Chapter 5 · Part 1',title:'Misty Mountains: Cloud Forest',sub:'Free Tutul the Javan Leopard'},{id:8,label:'Chapter 5 · Part 2',title:'Misty Mountains: Frozen Peak',sub:'Free Jaya the Javan Hawk-Eagle'},{id:0,label:'Chapter 6',title:'Where did Raja Kelabu go?',sub:'Coming soon'}];
 function chOpen(id){return id===1||chFreed(id-1)||(G.unlocked||1)>=id;}
 function showChapters(){
   SCREEN='chapters';
@@ -1952,8 +1959,8 @@ function pKnightReef(){
 /* ---- team missions ---- */
 function sea5(seed){const r=rng(cyrb53(seed+'|sea5'));for(;;){const p=ri(r,1,9),N=ri(r,2,9)*10,v=p*N/10,m=ri(r,10,40);if(v>=10&&v+m<=99)return{p,N,v,m,tot:v+m};}}
 function sea6(seed){const r=rng(cyrb53(seed+'|sea6'));for(;;){const a=ri(r,11,24),b=ri(r,2,4),v=a*b,m=ri(r,10,30);if(v+m<=99)return{a,b,v,m,tot:v+m};}}
-function twinSudokuStep(next){
-  startPuzzle('coop');const C=G.progress.coop;const r=rng(cyrb53(C.seed+'|twinsdk'));const P=makeSudoku(4,2,2,7,r);
+function twinSudokuStep(next,keep){
+  startPuzzle('coop');const C=G.progress.coop;const r=rng(cyrb53(C.seed+'|twinsdk'));const P=makeSudoku(4,2,2,keep||7,r);
   const gi=P.givens.map((v,i)=>v?i:-1).filter(i=>i>=0);const order=shuffle(gi.slice(),r);const mine=new Set(order.filter((_,k)=>isNav()?k%2===0:k%2===1));
   const P2={...P,givens:P.givens.map((v,i)=>mine.has(i)?v:0)};
   shell('Twin Sudoku','Team mission 2 of 3',`<div class="q card">${isNav()?'🧭':'⚡'} You and your partner have the <b>same sudoku</b>, but each of you can only see <b>half of the clue numbers</b>. Read your clues out loud — like <b>"top row, second square: 3!"</b> — and fill in the whole grid together.</div><div id="sdk"></div>`,{cls:'night',bg:BG.gate,hints:()=>['Read ALL your bold clue numbers to your partner first.','Write your partner\'s clues into your grid.','Then solve it together: 1–4 once in every row, column and box.']});
@@ -2052,7 +2059,255 @@ CH[6]={n:6,label:'Chapter 4 · Part 2',name:'Coral Sea: The Deep Blue',guardian:
     {who:'shark',art:()=>ART.shark(false),text:'WHOOSH! Thank you, little Rangers! I am Bintang.'},
     {who:'shark',text:'My gift is the <b>Great Current</b>. I can carry all of you anywhere in the sea, as fast as a blink!'},
     {who:'shark',art:ART.hornbill,text:'Raja Kelabu flew north, to the <b>Misty Mountains</b>. He said: <i>"Maybe the mountains will remember me."</i>'},
-    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 4 complete!</b> Six Guardians are free. Chapter 5: <b>The Misty Mountains</b> is coming soon…'}]};
+    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 4 complete!</b> Six Guardians are free. Chapter 5, <b>The Misty Mountains</b>, is now open in the chapter list!'}]};
+
+/* ================= CHAPTER 5: THE MISTY MOUNTAINS (Part 1 = Tutul, Part 2 = Jaya) ================= */
+const WMAP7=["hhhhhhhhhhhhh", "hhhhh#G#hhhhh", "h#####C#####h", "##....=iiiix#", "#.....=ixixi#", "#.S...=xii3i#", "#..,..=iiiii#", "##....=ixxii#", "~~~~~~B~~~~~~", "~~~~~~b~~~~~~", "##....=....##", "#.P.P.=.....#", "#.....=..2..#", "#.O.O.=.....#", "#..O..=..W..#", "#.Y.,.=..,..#", "##....=....##", "######A######", "##....=....##", "#.....=..R..#", "#..1..=.....#", "#.....=.....#", "#..K..=..,..#", "##.,..=.....#", "###...@...###", "hhhhhhhhhhhhh"];
+const WMAP8=["~~~~~~~~~~~~~", "~~~~~#G#~~~~~", "~~~~~~C~~~~~~", "~#.........#~", "~........3..~", "~.S.........~", "~..,.....,..~", "~#....=....#~", "~~~~~~B~~~~~~", "~~~~~~b~~~~~~", "~#....=xiixx~", "~.P.P.=xiiii~", "~.....=iiiii~", "~.O.O.=xi2ix~", "~..O.O=iiiii~", "~.Y...=ixiii~", "~#..W.=iiiii~", "~~~~~~A~~~~~~", "~~~~~~b~~~~~~", "~~~~~~b~~~~~~", "~#....=....#~", "~.....=.R...~", "~..1..=.....~", "~.....=...,.~", "~..K..=.....~", "~#.,..@....#~", "~~~~~~~~~~~~~"];
+Object.assign(ART,{
+gibbon:()=>`<svg viewBox="0 0 120 120"><path d="M30 64q-22 10-18 40M90 64q22 10 18 40" stroke="#9e9e9e" stroke-width="10" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="78" rx="26" ry="28" fill="#b0b0b0"/><circle cx="60" cy="44" r="26" fill="#bdbdbd"/><circle cx="60" cy="47" r="17" fill="#424242"/><ellipse cx="60" cy="50" rx="13" ry="12" fill="#6d6d6d"/><circle cx="54" cy="45" r="3.5" fill="#fff"/><circle cx="66" cy="45" r="3.5" fill="#fff"/><circle cx="54" cy="45" r="1.8" fill="#111"/><circle cx="66" cy="45" r="1.8" fill="#111"/><path d="M55 56q5 3 10 0" stroke="#212121" stroke-width="2" fill="none"/></svg>`,
+loris:()=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="80" rx="30" ry="26" fill="#c8a27a"/><circle cx="60" cy="50" r="30" fill="#d7b48f"/><path d="M60 22v58" stroke="#8d6e63" stroke-width="5"/><circle cx="46" cy="50" r="13" fill="#6d4c41"/><circle cx="74" cy="50" r="13" fill="#6d4c41"/><circle cx="46" cy="50" r="9" fill="#fff8e1"/><circle cx="74" cy="50" r="9" fill="#fff8e1"/><circle cx="46" cy="51" r="6" fill="#3e2723"/><circle cx="74" cy="51" r="6" fill="#3e2723"/><circle cx="44" cy="48" r="2" fill="#fff"/><circle cx="72" cy="48" r="2" fill="#fff"/><ellipse cx="60" cy="66" rx="5" ry="3.5" fill="#4e342e"/><circle cx="34" cy="28" r="6" fill="#bc9a76"/><circle cx="86" cy="28" r="6" fill="#bc9a76"/></svg>`,
+kijang:()=>`<svg viewBox="0 0 120 120"><path d="M44 30l-6-18M44 30l4-10M74 30l6-18M74 30l-4-10" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/><path d="M40 74v34M52 78v30M70 78v30M82 74v34" stroke="#a1552b" stroke-width="7" stroke-linecap="round"/><ellipse cx="62" cy="74" rx="32" ry="18" fill="#c46a35"/><path d="M48 66q-6-16 4-30" stroke="#c46a35" stroke-width="16" stroke-linecap="round" fill="none"/><ellipse cx="58" cy="38" rx="17" ry="13" fill="#c9733d"/><ellipse cx="44" cy="44" rx="9" ry="7" fill="#e0a37a"/><circle cx="58" cy="35" r="3" fill="#111"/><ellipse cx="38" cy="45" rx="3" ry="2.4" fill="#3e2723"/><path d="M66 28l12-8-4 12z" fill="#a1552b"/><path d="M94 70l8-6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
+edelweiss:()=>`<svg viewBox="0 0 120 120"><path d="M60 72v40" stroke="#689f38" stroke-width="5"/><path d="M60 98q-16-8-22 2M60 92q16-8 22 2" stroke="#7cb342" stroke-width="5" fill="none"/>${Array.from({length:9},(_,i)=>{const a=i/9*Math.PI*2;return `<ellipse cx="${60+Math.cos(a)*22}" cy="${50+Math.sin(a)*22}" rx="13" ry="7" transform="rotate(${a*180/Math.PI} ${60+Math.cos(a)*22} ${50+Math.sin(a)*22})" fill="#fafafa" stroke="#cfd8dc" stroke-width="2"/>`;}).join('')}<circle cx="60" cy="50" r="12" fill="#fdd835"/><circle cx="56" cy="47" r="2" fill="#111"/><circle cx="64" cy="47" r="2" fill="#111"/><path d="M56 54q4 3 8 0" stroke="#5d4037" stroke-width="2" fill="none"/></svg>`,
+squirrel:()=>`<svg viewBox="0 0 120 120"><path d="M80 96q34-8 24-44q-8-26-26-12q14 10 6 30q-6 14-14 18z" fill="#a1662f"/><path d="M84 88q20-8 14-32" stroke="#c98c4f" stroke-width="5" fill="none"/><ellipse cx="56" cy="82" rx="22" ry="24" fill="#b8763a"/><ellipse cx="56" cy="88" rx="12" ry="14" fill="#f1d3a8"/><circle cx="50" cy="48" r="20" fill="#b8763a"/><path d="M38 34l-4-14 12 8zM60 32l6-13 4 14z" fill="#8d5524"/><circle cx="44" cy="46" r="4" fill="#111"/><circle cx="58" cy="46" r="4" fill="#111"/><ellipse cx="51" cy="56" rx="3.5" ry="2.5" fill="#4e342e"/><ellipse cx="44" cy="74" rx="6" ry="9" fill="#8d5524"/><circle cx="44" cy="68" r="6" fill="#795548"/></svg>`,
+pangolin:()=>`<svg viewBox="0 0 120 120"><path d="M92 74q22 8 20 30q-14-6-24-20z" fill="#8d6e63"/><ellipse cx="62" cy="72" rx="36" ry="26" fill="#a1887f"/>${[0,1,2,3].map(rw=>Array.from({length:5},(_,i)=>`<path d="M${34+i*13+(rw%2)*6} ${54+rw*9}q6 10 12 0" fill="#bcaaa4" stroke="#6d4c41" stroke-width="2"/>`).join('')).join('')}<ellipse cx="26" cy="80" rx="14" ry="10" fill="#d7ccc8"/><circle cx="24" cy="76" r="2.6" fill="#111"/><ellipse cx="13" cy="84" rx="4" ry="3" fill="#6d4c41"/><path d="M48 96v10M76 96v10" stroke="#6d4c41" stroke-width="6" stroke-linecap="round"/></svg>`,
+argus:()=>`<svg viewBox="0 0 120 120"><path d="M64 70Q120 40 112 108Q80 110 60 84z" fill="#8d6e63"/>${[[88,70],[100,84],[92,96],[78,86],[104,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#d7ccc8" stroke="#3e2723" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="#1565c0"/>`).join('')}<ellipse cx="50" cy="76" rx="22" ry="18" fill="#a1887f"/><path d="M42 62q-4-22 6-34" stroke="#90a4ae" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="50" cy="28" r="10" fill="#90caf9"/><path d="M58 28l10 3-10 3z" fill="#ffb74d"/><circle cx="52" cy="25" r="2.4" fill="#111"/><path d="M46 18l-2-8M50 18l2-9" stroke="#5d4037" stroke-width="2"/><path d="M44 92l-4 16M56 92l2 16" stroke="#e65100" stroke-width="3"/></svg>`,
+fowl:()=>`<svg viewBox="0 0 120 120"><path d="M70 60Q100 20 112 40Q104 70 80 80z" fill="#2e7d32"/><path d="M76 66Q108 44 108 74" stroke="#1b5e20" stroke-width="7" fill="none"/><ellipse cx="58" cy="74" rx="26" ry="20" fill="#bf360c"/><path d="M44 74q-6-26 2-40" stroke="#ff8f00" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="46" cy="34" r="12" fill="#ff8f00"/><path d="M40 24q2-12 6-4q3-10 6 0q4-8 5 5z" fill="#e53935"/><path d="M36 36l-10 4 10 3z" fill="#fbc02d"/><ellipse cx="40" cy="46" rx="4" ry="6" fill="#e53935"/><circle cx="46" cy="32" r="2.6" fill="#111"/><path d="M52 92v16M64 92v16" stroke="#f9a825" stroke-width="3"/></svg>`,
+snowflake:()=>`<svg viewBox="0 0 120 120"><g stroke="#4fc3f7" stroke-width="7" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M60 14v92" transform="rotate(${a} 60 60)"/><path d="M60 26l-10-10M60 26l10-10M60 94l-10 10M60 94l10 10" transform="rotate(${a} 60 60)"/>`).join('')}</g><circle cx="60" cy="60" r="16" fill="#e1f5fe" stroke="#4fc3f7" stroke-width="4"/><circle cx="55" cy="57" r="2.4" fill="#111"/><circle cx="65" cy="57" r="2.4" fill="#111"/><path d="M55 64q5 4 10 0" stroke="#0277bd" stroke-width="2" fill="none"/></svg>`,
+icerook:()=>`<svg viewBox="0 0 120 120"><rect x="14" y="20" width="92" height="84" rx="16" fill="#b3e5fc" stroke="#4fc3f7" stroke-width="4"/><path d="M26 36l14-10M70 32l16-8" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" font-size="62" text-anchor="middle" fill="#37474f">♜</text></svg>`,
+leopard:(fz)=>{const c=fz?{b:'#9aa0a6',s:'#6b7177',d:'#7b8187'}:{b:'#f2b544',s:'#4e342e',d:'#d9952b'};return `<svg viewBox="0 0 120 120"><path d="M96 70q22-6 18 26" stroke="${c.b}" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="66" cy="74" rx="34" ry="20" fill="${c.b}"/><path d="M42 84v22M54 86v20M80 86v20M92 82v22" stroke="${c.d}" stroke-width="9" stroke-linecap="round"/><circle cx="34" cy="52" r="22" fill="${c.b}"/><circle cx="18" cy="34" r="8" fill="${c.b}"/><circle cx="48" cy="32" r="8" fill="${c.b}"/><ellipse cx="30" cy="62" rx="10" ry="7" fill="${fz?'#c4c8cc':'#fff3e0'}"/><circle cx="26" cy="50" r="3.2" fill="#111"/><circle cx="40" cy="50" r="3.2" fill="#111"/><path d="M30 58l3 3 3-3z" fill="#4e342e"/>${[[58,64],[70,70],[82,64],[64,80],[78,80],[90,74],[50,72],[20,44],[44,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="none" stroke="${c.s}" stroke-width="2.4"/>`).join('')}${fz?'<path d="M60 64l8 10-4 8M84 66l-6 10" stroke="#5f656b" stroke-width="2" fill="none"/>':''}</svg>`;},
+eagle:(fz)=>{const c=fz?{b:'#9aa0a6',d:'#767c82',w:'#c4c8cc',k:'#8f969c'}:{b:'#795548',d:'#4e342e',w:'#fff8e1',k:'#ffb300'};return `<svg viewBox="0 0 120 120"><path d="M58 60Q12 30 6 64q24-2 40 16z" fill="${c.d}"/><path d="M62 60Q108 30 114 64q-24-2-40 16z" fill="${c.d}"/><ellipse cx="60" cy="74" rx="20" ry="26" fill="${c.b}"/><path d="M52 66q8 6 16 0M50 76q10 6 20 0M52 86q8 5 16 0" stroke="${c.w}" stroke-width="3" fill="none"/><circle cx="60" cy="40" r="16" fill="${c.b}"/><path d="M58 26l-6-16 12 10 6-12 0 18z" fill="${c.d}"/><circle cx="54" cy="38" r="3" fill="#111"/><circle cx="66" cy="38" r="3" fill="#111"/><path d="M60 42l-6 6h12z" fill="${c.k}"/><path d="M52 100l-4 10M68 100l4 10" stroke="${c.k}" stroke-width="4"/>${fz?'<path d="M50 70l8 10-4 8M70 72l-6 10" stroke="#5f656b" stroke-width="2" fill="none"/>':''}</svg>`;}
+});
+Object.assign(WHO,{gibbon:'Owa the Gibbon',loris:'Kukang the Slow Loris',kijang:'Kijang the Barking Deer',edelweiss:'Edelweiss Flower',squirrel:'Tupai the Squirrel',pangolin:'Trenggiling the Pangolin',argus:'Kuau the Argus Pheasant',fowl:'Ayam Hutan the Junglefowl',snowflake:'Little Snowflake',icerook:'The Ice Rook',leopard:'Tutul the Javan Leopard',eagle:'Jaya the Javan Hawk-Eagle'});
+const NODES7={nav:[{id:'n1',lb:'Berry Basket',run:()=>pBerries()},{id:'n2',lb:'Loris Sudoku',run:()=>pLorisSudoku()},{id:'n3',lb:'Misty Chess Rock',run:()=>pRockMt(7)}],swift:[{id:'s1',lb:'Mountain Steps',run:()=>pSteps()},{id:'s2',lb:'Snow Sudoku',run:()=>pSnowPic()},{id:'s3',lb:'Squirrel Chess',run:()=>pSquirrelChess()}]};
+const NODES8={nav:[{id:'n1',lb:'Pangolin Scales',run:()=>pScales()},{id:'n2',lb:'Argus KenKen',run:()=>pKenken5()},{id:'n3',lb:'Peak Chess Rock',run:()=>pRockMt(8)}],swift:[{id:'s1',lb:'Sunrise Clock',run:()=>pClock()},{id:'s2',lb:'Snowflake Sudoku',run:()=>pSnowNum()},{id:'s3',lb:'Ice Rook',run:()=>pIceRook()}]};
+const FEATHER_SPOTS7={f3:[[2,3],[1,6],[2,7],[4,4],[4,6],[3,3]],f2:[[11,15],[11,11],[10,10],[11,13],[8,16],[9,10]],f1:[[10,21],[1,19],[11,22],[2,18],[10,18],[11,20],[9,23]]};
+const FEATHER_SPOTS8={f3:[[1,4],[10,3],[11,4],[1,6],[11,6],[2,7],[10,7]],f2:[[2,10],[5,10],[1,12],[5,12],[2,16],[5,16]],f1:[[10,21],[1,21],[11,22],[2,23],[10,20],[11,24],[9,23]]};
+/* ---- small helpers ---- */
+const hh=x=>((x-1)%12+12)%12+1;
+function clockSVG(h,m){const ha=((h%12)+m/60)*30,ma=m*6;let s='<svg viewBox="0 0 200 200" class="clock"><circle cx="100" cy="100" r="92" fill="#fffdf5" stroke="#5d4037" stroke-width="8"/>';
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5===0;s+=`<line x1="${100+Math.sin(a)*(big?74:80)}" y1="${100-Math.cos(a)*(big?74:80)}" x2="${100+Math.sin(a)*84}" y2="${100-Math.cos(a)*84}" stroke="#5d4037" stroke-width="${big?4:1.5}"/>`;}
+  for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;s+=`<text x="${100+Math.sin(a)*60}" y="${100-Math.cos(a)*60+8}" font-size="22" font-weight="800" text-anchor="middle" fill="#3e2723">${n}</text>`;}
+  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ha*Math.PI/180)*40}" y2="${100-Math.cos(ha*Math.PI/180)*40}" stroke="#c62828" stroke-width="10" stroke-linecap="round"/>`;
+  s+=`<line x1="100" y1="100" x2="${100+Math.sin(ma*Math.PI/180)*68}" y2="${100-Math.cos(ma*Math.PI/180)*68}" stroke="#1565c0" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#3e2723"/></svg>`;
+  return `<div class="clockwrap">${s}<p class="small center" style="margin:2px 0"><b style="color:#c62828">Short red hand</b> = hour · <b style="color:#1565c0">long blue hand</b> = minutes</p></div>`;}
+function tname(h,m){h=hh(h);return m===0?`${h} o'clock`:m===30?`half past ${h}`:m===15?`quarter past ${h}`:`quarter to ${hh(h+1)}`;}
+function berryVis(N,q){const per=N/q;return `<div class="beegrid">${Array.from({length:q},()=>`<span class="grp">${'🫐'.repeat(per)}</span>`).join('')}</div>`;}
+/* ---- generators: Part 1 ---- */
+function genBerries(){
+  const r=RR('berries');const out=[];
+  const pq=(maxq)=>{for(;;){const q=ri(r,2,maxq),p=ri(r,1,q-1);if(gcd(p,q)===1)return[p,q];}};
+  for(let i=0;i<6;i++){
+    if(i<2){const q=ri(r,2,5),k=ri(r,2,5),N=q*k;out.push({q:`Owa has <b>${N} berries</b>. She gives ${fracH(1,q)} of them to Tutul. How many berries is that?`,vis:berryVis(N,q),ans:k,skill:'frac',it:`1/${q} of ${N}`,h:[`${fracH(1,q)} means: share into <b>${q} equal groups</b>.`,`${N} ÷ ${q} = ?`,`Each group has ${k}.`]});}
+    else if(i<4){const [p,q]=pq(6),k=ri(r,2,i===2?5:9),N=q*k;out.push({q:`A basket holds <b>${N} berries</b>. ${fracH(p,q)} of them are ripe. How many ripe berries?`,vis:i===2?berryVis(N,q):'',ans:p*k,skill:'frac',it:`${p}/${q} of ${N}`,h:[`First find ${fracH(1,q)} of ${N}: ${N} ÷ ${q} = ${k}.`,`${fracH(p,q)} is ${p} of those groups.`,`${p} × ${k} = ?`]});}
+    else if(i===4){const [p,q]=pq(5),k=ri(r,3,9),N=q*k;out.push({q:`Owa had <b>${N} berries</b> and ate ${fracH(p,q)} of them. How many berries are <b>left</b>?`,ans:N-p*k,skill:'frac',it:`left after ${p}/${q} of ${N}`,h:[`${fracH(1,q)} of ${N} is ${k}, so she ate ${p} × ${k} = ${p*k}.`,`Left = ${N} − ${p*k}.`,`Or: ${fracH(q-p,q)} is left. ${q-p} × ${k} = ?`]});}
+    else{const q=ri(r,3,8),k=ri(r,3,9);out.push({q:`${fracH(1,q)} of a basket is <b>${k} berries</b>. How many berries are in the <b>whole</b> basket?`,ans:q*k,skill:'frac',it:`whole from 1/${q}`,h:[`The whole basket is ${q} parts.`,`Each part has ${k} berries.`,`${q} × ${k} = ?`]});}
+  }
+  return out;
+}
+function genSteps(){
+  const r=RR('steps');const out=[];
+  for(let i=0;i<8;i++){let a,b,q,ans,it,h,vis='';
+    if(i===0){for(;;){a=ri(r,12,58);b=ri(r,3,9);if(a%10+b>=10)break;}ans=a+b;q=`${a} + ${b} = ?`;vis=`<div class="tovis">${tensOnes(a)}<b>+</b>${tensOnes(b)}</div>`;it='add, make a ten';h=[`Add the ones: ${a%10} + ${b} = ${a%10+b}.`,`That makes a new ten!`,`${a-a%10} + ${a%10+b} = ?`];}
+    else if(i===1){for(;;){a=ri(r,21,89);b=ri(r,2,9);if(a%10<b)break;}ans=a-b;q=`${a} − ${b} = ?`;vis=`<div class="tovis">${tensOnes(a)}</div>`;it='take away, break a ten';h=[`You can't take ${b} from ${a%10} ones.`,`Break one ten: ${a} = ${a-a%10-10} + ${10+a%10}.`,`${10+a%10} − ${b} = ${10+a%10-b}, then add ${a-a%10-10}.`];}
+    else if(i===2){a=ri(r,11,59);const k=ri(r,2,4);b=10*k;ans=a+b;q=`Kijang is on step <b>${a}</b>. He jumps up <b>${b}</b> steps. Which step is he on now?`;it='add tens';h=[`${b} is ${k} tens.`,`Only the tens change: ${Math.floor(a/10)} tens becomes ${Math.floor(a/10)+k} tens.`,`The ones stay ${a%10}.`];}
+    else if(i===3){for(;;){a=ri(r,11,59);b=ri(r,11,39);if(a%10+b%10<10&&a+b<=99)break;}ans=a+b;q=`${a} + ${b} = ?`;it='2-digit add';h=['Add the tens, then add the ones.',`${a-a%10} + ${b-b%10} = ${a-a%10+b-b%10}, and ${a%10} + ${b%10} = ${a%10+b%10}.`,'Put them together.'];}
+    else if(i===4){for(;;){a=ri(r,15,69);b=ri(r,4,9);if(a%10+b>=10)break;}ans=a+b;q=`The path has <b>${a}</b> snowy steps, then <b>${b}</b> icy steps. How many steps altogether?`;it='add word problem';h=[`${a} + ${b} = ?`,`${a%10} + ${b} = ${a%10+b}. That makes a new ten.`,`${a-a%10} + ${a%10+b} = ?`];}
+    else if(i===5){for(;;){a=ri(r,40,95);b=ri(r,11,39);if(a%10>=b%10)break;}ans=a-b;q=`${a} − ${b} = ?`;it='2-digit take away';h=['Take away the tens first.',`${a} − ${b-b%10} = ${a-b+b%10}.`,`Then take away ${b%10} more.`];}
+    else if(i===6){const c=ri(r,30,90);b=ri(r,2,9);a=c-b;ans=b;q=`${a} + <b>?</b> = ${c}`;it='missing number';h=[`Count up from ${a} to ${c}.`,`${a} + 1 = ${a+1}, ${a} + 2 = ${a+2}…`,`${c} − ${a} = ?`];}
+    else{for(;;){a=ri(r,15,59);b=ri(r,15,39);if(a%10+b%10>=10&&a+b<=99)break;}ans=a+b;q=`Kijang climbs <b>${a}</b> steps in the morning and <b>${b}</b> steps after lunch. How many steps altogether?`;it='2-digit add, make a ten';h=[`Tens: ${a-a%10} + ${b-b%10} = ${a-a%10+b-b%10}.`,`Ones: ${a%10} + ${b%10} = ${a%10+b%10}.`,`${a-a%10+b-b%10} + ${a%10+b%10} = ?`];}
+    out.push({q,vis,ans,skill:'add',it,h});}
+  return out;
+}
+/* ---- generators: Part 2 ---- */
+function genScales(){
+  const r=RR('scales');const out=[];
+  const cmp=withBars=>{for(;;){const b=ri(r,2,6),m=ri(r,2,3),d=b*m;if(d>12)continue;const a=ri(r,1,b-1),c=ri(r,1,d-1);if(a*d===c*b)continue;const A={h:fracH(a,b)},C={h:fracH(c,d)};const big=a*d>c*b?A:C;return{q:`Two pangolins compare their scales. Who has the <b>bigger</b> fraction?`,vis:withBars?`<div class="card">${barRow([a,b],'#8d6e63')}${barRow([c,d],'#5d4037')}</div>`:'',opts:shuffle([A,C],r),ans:big,skill:'frac',it:`${a}/${b} vs ${c}/${d}`,h:[`Make the bottom numbers the same.`,`${fracH(a,b)} = ${fracH(a*m,d)}.`,`Now compare ${fracH(a*m,d)} and ${fracH(c,d)}.`]};}};
+  const eqv=()=>{for(;;){const q=ri(r,2,6),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const k=ri(r,2,4);const ans=[p*k,q*k];const M=mcOpts(r,ans,[[p+k,q+k],[p*k,q],[p,q*k],[p*k+1,q*k],[q*k,p*k]].filter(x=>x[0]<x[1]&&x[0]*q!==x[1]*p),x=>fracH(x[0],x[1]));return{q:`Which fraction is the <b>same size</b> as ${fracH(p,q)}?`,...M,skill:'frac',it:`equivalent to ${p}/${q}`,h:['Multiply the top AND the bottom by the same number.',`${p} × ${k} = ${p*k}, ${q} × ${k} = ${q*k}.`,`So ${fracH(p,q)} = ${fracH(p*k,q*k)}.`]};}};
+  out.push(cmp(true));out.push(eqv());out.push(cmp(false));
+  {let p,q;for(;;){q=ri(r,2,6);p=ri(r,1,q-1);if(gcd(p,q)===1)break;}const k=ri(r,2,6);out.push({q:`Fill in the missing number: ${fracH(p,q)} = ${fracH('?',q*k)}`,ans:p*k,skill:'frac',it:`${p}/${q} = ?/${q*k}`,h:[`How did ${q} become ${q*k}? It was multiplied by ${k}.`,`Do the same to the top number.`,`${p} × ${k} = ?`]});}
+  out.push(cmp(false));
+  {let p,q;for(;;){q=ri(r,2,7);p=ri(r,1,q-1);if(gcd(p,q)===1)break;}const k=ri(r,2,5);out.push({q:`Simplify ${fracH(p*k,q*k)}. Write it in its <b>simplest form</b>.`,frac:true,ans:[p,q],skill:'frac',it:`simplify ${p*k}/${q*k}`,h:['Find a number that divides the top AND the bottom.',`Both ${p*k} and ${q*k} can be divided by ${k}.`,`${p*k} ÷ ${k} = ${p}, ${q*k} ÷ ${k} = ${q}.`]});}
+  return out;
+}
+function genClock(){
+  const r=RR('clock');const out=[];
+  const mk=(h,m,ans,cands,q,it,hints,digital)=>{const fmt=digital?(x=>x):(x=>x);const M=mcOpts(r,ans,cands,fmt);out.push({q,vis:clockSVG(h,m),...M,skill:'time',it,h:hints});};
+  let h=ri(r,1,12);mk(h,0,tname(h,0),[tname(h+1,0),tname(h-1,0),tname(h,30),'12 o\'clock'],'Ayam Hutan wakes up the mountain! What time does the clock show?','o\'clock',['Look at the long blue hand first. Is it pointing at 12?','When the long hand points at 12, it is "something o\'clock".',`The short red hand points at ${h}.`]);
+  h=ri(r,1,11);mk(h,30,tname(h,30),[tname(h+1,30),tname(h,0),tname(h,15),tname(h-1,30)],'What time is it now?','half past',['The long blue hand points at 6. That means <b>half past</b>.','At half past, the short hand is between two numbers.',`It has gone past ${h}, but not yet reached ${hh(h+1)}. So it is half past ${h}.`]);
+  h=ri(r,1,11);mk(h,15,tname(h,15),[tname(h,45),tname(h+1,15),tname(h,30),tname(h-1,15)],'Ayam Hutan looks at the clock again. What time is it?','quarter past',['The long blue hand points at 3. That is a <b>quarter</b> of the way round.','A quarter of the way round = <b>quarter past</b>.',`The short hand has just gone past ${h}.`]);
+  h=ri(r,1,11);mk(h,45,tname(h,45),[tname(h,15),tname(h+1,45),tname(h,30),tname(h-1,45)],'Breakfast time soon! What does the clock say?','quarter to',['The long blue hand points at 9. Only a quarter is left until the next hour.','That is <b>quarter to</b> the next hour.',`The short hand is almost at ${hh(h+1)}. So it is quarter to ${hh(h+1)}.`]);
+  h=ri(r,1,9);mk(h,30,`${h}:30`,[`${h+1}:30`,`${h}:00`,`6:${String(h*5).padStart(2,'0')}`,`${h}:15`],'Which <b>digital clock</b> shows the same time?','digital half past',['Half past means 30 minutes after the hour.',`The short hand is between ${h} and ${h+1}.`,`So it is ${h}:30.`],true);
+  h=ri(r,1,11);mk(h,0,tname(h+1,0),[tname(h-1,0),tname(h+2,0),tname(h,30),tname(h,0)],'The clock shows this time. What time will it be <b>1 hour later</b>?','1 hour later',['First read the clock.',`It is ${tname(h,0)} now.`,`One hour later, the short hand moves to the next number: ${hh(h+1)}.`]);
+  return out;
+}
+/* ---- ice rook (rook slides on ice until it hits a rock or the edge) ---- */
+const SQ=i=>'abcde'[i%5]+(Math.floor(i/5)+1),IX=s=>(s.charCodeAt(0)-97)+(+s[1]-1)*5;
+const RDIR={up:[0,1],down:[0,-1],left:[-1,0],right:[1,0]};
+function rookSlide(rocks,i,d){let x=i%5,y=Math.floor(i/5);for(;;){const nx=x+d[0],ny=y+d[1];if(nx<0||ny<0||nx>4||ny>4||rocks.has(nx+ny*5))break;x=nx;y=ny;}return x+y*5;}
+function rookDist(rocks,s){const D=new Map([[s,0]]),q=[s];while(q.length){const i=q.shift();for(const d of Object.values(RDIR)){const j=rookSlide(rocks,i,d);if(!D.has(j)){D.set(j,D.get(i)+1);q.push(j);}}}return D;}
+function genRook(r,lo,hi){
+  for(let t=0;t<500;t++){const rocks=new Set(shuffle(Array.from({length:25},(_,i)=>i),r).slice(0,ri(r,4,6)));const fr=Array.from({length:25},(_,i)=>i).filter(i=>!rocks.has(i));const s=pick(r,fr);const D=rookDist(rocks,s);
+    const c=[...D.entries()].filter(([i,d])=>d>=lo&&d<=hi).map(([i])=>i);if(!c.length)continue;const g=pick(r,c);return{rocks,start:s,goal:g,min:D.get(g)};}
+  return null;
+}
+function rookBoard(el,P,o){
+  const AR={up:'⬆️',left:'⬅️',down:'⬇️',right:'➡️'};
+  el.innerHTML=`<div class="total">Moves: <b id="mv">0</b> / ${o.limit}</div><div id="g"></div><div class="arrows">${['up','left','down','right'].map(d=>`<button data-a="${d}">${AR[d]}</button>`).join('')}</div><button class="btn ghost" id="rs">↺ Start again</button>`;
+  let cur=P.start,mv=0;const seen=new Set();
+  const draw=()=>grid5($('#g',el),{cls:s=>{const i=IX(s);const rk=P.rocks.has(i)&&(o.showRocks||seen.has(i));return['ice',rk?'rockc':'',i===cur?'cur':'',i===P.goal&&o.showGoal?'flag':''].join(' ');},cell:s=>{const i=IX(s);if(i===cur)return '<span class="kn">♜</span>';if(P.rocks.has(i)&&(o.showRocks||seen.has(i)))return '🪨';if(i===P.goal&&(o.showGoal||cur===i))return '🚩';return '';},tap:()=>toast('Use the arrow buttons to slide the rook!',1600)});
+  const reset=()=>{cur=P.start;mv=0;$('#mv',el).textContent=0;draw();};
+  $$('[data-a]',el).forEach(b=>b.onclick=()=>{const d=RDIR[b.dataset.a];const j=rookSlide(P.rocks,cur,d);if(j===cur){toast('Blocked! The rook can\'t slide that way.',1500);return;}
+    const x=j%5+d[0],y=Math.floor(j/5)+d[1];if(x>=0&&y>=0&&x<5&&y<5&&P.rocks.has(x+y*5))seen.add(x+y*5);
+    sfx('tap');cur=j;mv++;$('#mv',el).textContent=mv;draw();
+    if(cur===P.goal){o.win();return;}if(mv>=o.limit){o.miss();flash(false,o.missMsg||'Out of moves! Try a different way.');reset();}});
+  $('#rs',el).onclick=reset;draw();
+}
+/* ---- puzzles: Part 1 ---- */
+function pBerries(){const R=genBerries();story([{who:'gibbon',text:'Whoo-whoo! I\'m Owa the Gibbon. The Mist made the mountain so cold that the berries are hiding.'},{who:'gibbon',text:'I found some baskets, but I need to share them fairly. Can you work out the fractions?'}],()=>roundsRun('n1','Berry Basket',R,{dots:true,unit:'Basket',bg:BG.pond,done:()=>nodeDone('n1','Berry Basket',['oldnest'],[{who:'gibbon',text:'Whoo! Everyone gets a fair share now.'},{who:'gibbon',art:ART.hornbill,text:'The grey hornbill landed on the highest peak. That is where his <b>old nest</b> is… where all thirteen Guardians used to meet.'}])}),BG.river);}
+function pLorisSudoku(){const r=RR('lorissdk');const P=[makeSudoku(6,3,2,14,r)];story([{who:'loris',text:'H e l l o… I am Kukang… the slow loris. I do everything… very… slowly.'},{who:'loris',text:'That is why I am good at sudoku. Numbers <b>1 to 6</b>, once in every row, column and 2×3 box. Take your time.'}],()=>sudokuRun('n2','Loris Sudoku',P,()=>'Use <b>1–6</b> once in every row, column and 2×3 box.',{bg:BG.pond,hints:()=>['Slow and careful wins. Find a row, column or box that is almost full.','For one empty square, list what is already in its row, column and box.','Red means a repeat — change it!'],done:()=>nodeDone('n2','Loris Sudoku',['festival'],[{who:'loris',text:'Lovely… and… calm. Thank you.'},{who:'loris',art:ART.hornbill,text:'Every year the Guardians had a <b>Mountain Festival</b>. Raja Kelabu was the one who called everyone with his loud <b>"KAAK! KAAK!"</b>'}])}),BG.river);}
+function pRockMt(n){
+  const C=genChess2('rock'+n);const A=CH[n].halfA(sd());const L=n===7?{k:'forgot',t:'Words carved in the frost: <i>"One year, nobody came to the festival. They forgot."</i>'}:{k:'mist',t:'Words carved in the ice: <i>"The Grey Mist comes from his sadness. He does not know he is making it."</i>'};
+  story([{who:'narr',art:ART.board,text:'A flat rock on the mountain has a chessboard carved into it, covered in frost.'},{who:'narr',art:ART.board,text:'<i>"Checkmate in TWO, and my message is yours."</i>'}],()=>{startPuzzle('n3');
+    mate2(C.P,CH[n].nodes.nav[2].lb,'Mate in 2',()=>nodeDone('n3',CH[n].nodes.nav[2].lb,[L.k,'codeA'],[{who:'narr',art:ART.hornbill,text:L.t},{who:'narr',text:`And: <b>"The FIRST half of the ${CH[n].gateName} code is ${A.txt}."</b>`}]),C.h,'mate2');},BG.river);
+}
+function pSteps(){const R=genSteps();story([{who:'kijang',text:'Bark! Bark! I\'m Kijang, the barking deer. I count every step up the mountain!'},{who:'kijang',text:'The Mist mixed up my numbers. Help me add and take away.'}],()=>roundsRun('s1','Mountain Steps',R,{dots:true,unit:'Step',bg:BG.pond,done:()=>nodeDone('s1','Mountain Steps',['colours'],[{who:'kijang',text:'Bark! You count faster than I can run!'},{who:'kijang',art:ART.hornbill,text:'Long ago the hornbill\'s feathers were <b>bright red and gold</b>, not grey. He was the most colourful Guardian of all.'}])}),BG.river);}
+function pSnowPic(){const r=RR('snowpic');const SY=['🦌','🌲','❄️','🍓'];const P=[makeSudoku(4,2,2,6,r),makeSudoku(4,2,2,5,r)];P.forEach(p=>p.sym=SY);story([{who:'edelweiss',text:'Hello! I\'m an edelweiss flower. I only grow high on the mountains.'},{who:'kancil',text:'Each row, each column and each 2×2 box needs all four: 🦌 🌲 ❄️ 🍓 — no repeats!'}],()=>sudokuRun('s2','Snow Sudoku',P,()=>'Put 🦌 🌲 ❄️ 🍓 in every row, column and 2×2 box. <b>No repeats!</b>',{bg:BG.pond,hints:()=>['Find a row that is missing only one picture.','Check the column and the box too.','Red means a repeat — change it!'],done:()=>nodeDone('s2','Snow Sudoku',['echo'],[{who:'edelweiss',text:'Wonderful! The snow is sparkling again.'},{who:'edelweiss',art:ART.hornbill,text:'The hornbill shouts his name to the mountains: <i>"RAJA! RAJA!"</i> But only the echo answers.'}])}),BG.river);}
+function pSquirrelChess(){
+  const C1=genChess2('peak1'),C2=genChess2('peak2');const B=CH[7].halfB(sd());
+  story([{who:'squirrel',text:'Chitter chitter! I\'m Tupai. I hide nuts AND chess puzzles!'},{who:'squirrel',text:'Find two checkmates in one move, and I\'ll tell you a secret.'}],()=>{startPuzzle('s3');
+    mate1(C1.P,'Squirrel Chess','Puzzle 1 of 2 · Mate in 1',()=>mate1(C2.P,'Squirrel Chess','Puzzle 2 of 2 · Mate in 1',()=>nodeDone('s3','Squirrel Chess',['tutul','codeB'],[{who:'squirrel',art:()=>ART.leopard(false),text:'Tutul the leopard was the hornbill\'s <b>best friend</b> at the festival. They played chess together every year.'},{who:'squirrel',text:`And here\'s the secret: <b>"The SECOND half of the Cloud Gate code is ${B.txt}."</b>`}]),C2.h,'mate1'),C1.h,'mate1');},BG.river);
+}
+/* ---- puzzles: Part 2 ---- */
+function pScales(){const R=genScales();story([{who:'pangolin',text:'Hello. I\'m Trenggiling the pangolin. When I\'m scared I roll into a ball.'},{who:'pangolin',text:'The Mist scared me so much that my scale counts got muddled. Can you compare my fractions?'}],()=>roundsRun('n1','Pangolin Scales',R,{dots:true,unit:'Scale',bg:BG.pond,done:()=>nodeDone('n1','Pangolin Scales',['leader'],[{who:'pangolin',text:'I can unroll now. Thank you!'},{who:'pangolin',art:ART.hornbill,text:'Raja Kelabu was the Guardian who <b>reminded everyone to meet</b>. That is why they called him "Raja" — the king of friends.'}])}),BG.river);}
+function pKenken5(){const r=RR('kenken5');const P=[makeKenken(5,r)];story([{who:'argus',text:'Greetings, Ranger. I am Kuau, the argus pheasant. Count the eyes on my tail… there are many!'},{who:'argus',text:'My puzzle is a big one: numbers <b>1 to 5</b>, once in every row and column. Each thick block must make its number with its sign.'}],()=>sudokuRun('n2','Argus KenKen',P,()=>'Use <b>1–5</b> once in every row and column. Each block must make its number with its sign.',{bg:BG.pond,hints:()=>['Start with one-square blocks — that number is the answer.','Big × numbers help: 20× in two squares must be 4 and 5.','Each row adds up to 15 (1+2+3+4+5). Use that!'],done:()=>nodeDone('n2','Argus KenKen',['wish'],[{who:'argus',text:'Splendid! Every eye on my tail is smiling.'},{who:'argus',art:ART.hornbill,text:'I heard the hornbill\'s wish: <i>"I want just one friend to remember my name."</i>'}])}),BG.river);}
+function pClock(){const R=genClock();story([{who:'fowl',text:'KUKURUYUUK! I\'m Ayam Hutan, the junglefowl. I wake up the whole mountain at sunrise!'},{who:'fowl',text:'But the Mist froze my clock tower. Can you read the clocks for me?'}],()=>roundsRun('s1','Sunrise Clock',R,{dots:true,unit:'Clock',bg:BG.pond,done:()=>nodeDone('s1','Sunrise Clock',['late'],[{who:'fowl',text:'KUKURUYUUK! Right on time!'},{who:'fowl',art:ART.hornbill,text:'The hornbill came to the festival <b>early every year</b>, and waited… and waited. Nobody else came on time.'}])}),BG.river);}
+function pSnowNum(){const r=RR('snownum');const P=[makeSudoku(4,2,2,5,r),makeSudoku(4,2,2,5,r)];story([{who:'snowflake',text:'Hi! I\'m a little snowflake. No two snowflakes are the same — and no two numbers in my rows are the same either!'},{who:'snowflake',text:'Put 1, 2, 3, 4 in every row, every column and every 2×2 box.'}],()=>sudokuRun('s2','Snowflake Sudoku',P,()=>'Use <b>1–4</b> once in every row, column and 2×2 box.',{bg:BG.pond,hints:()=>['Find a row, column or box with three numbers already.','Then look across AND down from an empty square.','Red means a repeat — change it!'],done:()=>nodeDone('s2','Snowflake Sudoku',['cold'],[{who:'snowflake',text:'Brrr-illiant!'},{who:'snowflake',art:ART.hornbill,text:'The hornbill said: <i>"When nobody remembers you, you feel cold inside, like snow."</i>'}])}),BG.river);}
+function pIceRook(){
+  const r=RR('icerook');const R=[genRook(r,2,3),genRook(r,3,4),genRook(r,4,5)];const B=CH[8].halfB(sd());
+  story([{who:'kancil',text:'A chess rook is stuck on a frozen lake, {name}!'},{who:'kancil',text:'On ice, the rook <b>can\'t stop</b>. It slides until it bumps into a rock 🪨 or the edge. Slide it so it <b>stops</b> on the flag 🚩!'}],()=>{
+    startPuzzle('s3');let k=0;
+    const round=()=>{const P=R[k];const lim=P.min+1;shell('Ice Rook',`Round ${k+1} of ${R.length}`,`<div class="q card">Slide the rook ♜ and make it <b>stop</b> on the flag 🚩 in <b>${lim} moves</b> or fewer.</div><div id="rk"></div>`,{bg:BG.pond,hints:()=>['The rook only stops at a rock or the edge. Which squares can it stop on?','Try working backwards: from which side can the rook slide INTO the flag and stop?',`It can be done in ${P.min} moves.`]});
+      rookBoard($('#rk'),P,{limit:lim,showRocks:true,showGoal:true,win:()=>{logA('chess','ice rook',true);flash(true,'The rook stopped on the flag!',()=>{k++;k<R.length?round():fin();});},miss:()=>pzMiss('chess','ice rook')});};
+    const fin=()=>nodeDone('s3','Ice Rook',['storm','codeB'],[{who:'kancil',art:ART.hornbill,text:'Under the ice you see a grey feather and a note: <i>"Every day the Mist gets thicker. Soon it will be a storm."</i>'},{who:'kancil',text:`And a second note: <b>"The SECOND half of the Eagle Gate code is ${B.txt}."</b>`}]);
+    round();},BG.river);
+}
+/* ---- team missions ---- */
+function hill7(seed){const r=rng(cyrb53(seed+'|hill7'));for(;;){const q=ri(r,2,6),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const k=ri(r,3,9),v=p*k,N=q*k,m=ri(r,10,40);if(v<5||v+m>99)continue;return{N,p,q,k,v,m,tot:v+m};}}
+function fly8(seed){const r=rng(cyrb53(seed+'|fly8'));for(;;){const q=pick(r,[2,3,4,5,6,10,12]),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const v=60*p/q,m=ri(r,10,40);if(v<10||v+m>99)continue;return{p,q,v,m,tot:v+m};}}
+function halfA7(seed){const r=RR('gate7A',seed);for(;;){const q=ri(r,2,6),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const k=ri(r,3,16),v=p*k;if(v<10||v>99||q*k>99)continue;return{txt:`the missing top number in ${p}/${q} = ?/${q*k}`,v,p,q,k};}}
+function halfB7(seed){const r=RR('gate7B',seed);for(;;){const a=ri(r,12,69),b=ri(r,12,39);if(a+b<=99&&a%10+b%10>=10)return{txt:`${a} + ${b}`,v:a+b,a,b};}}
+function halfA8(seed){const r=RR('gate8A',seed);for(;;){const q=pick(r,[3,4,5,6,10,12]),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const v=60*p/q;if(v<10)continue;return{txt:`the number of minutes in ${p}/${q} of an hour`,v,p,q};}}
+function halfB8(seed){const r=RR('gate8B',seed);const n=ri(r,11,49);return{txt:`double ${n} (${n} + ${n})`,v:2*n,n};}
+function crates7(){
+  const r=RR('crates7');const pairs=[[0,1],[0,2],[1,2]];
+  if(isNav()){const FAM=[[[1,2],[1,4],[3,4],[1,8],[3,8],[5,8]],[[1,2],[1,3],[2,3],[1,6],[5,6]],[[1,2],[1,5],[2,5],[3,10],[1,10]]];
+    for(;;){const v=shuffle(pick(r,FAM).slice(),r).slice(0,3);const pr=pick(r,pairs);const t=fadd(v[pr[0]],v[pr[1]]);if(t[0]>=t[1])continue;if(pairs.filter(p=>feq(fadd(v[p[0]],v[p[1]]),t)).length!==1)continue;return{vals:v,t,expr:flab(t)};}}
+  for(;;){const v=shuffle(Array.from({length:38},(_,i)=>i+11),r).slice(0,3).map(n=>[n,1]);const pr=pick(r,pairs);const t=v[pr[0]][0]+v[pr[1]][0];if(t>99)continue;if(pairs.filter(p=>v[p[0]][0]+v[p[1]][0]===t).length!==1)continue;return{vals:v,t:[t,1],expr:String(t)};}
+}
+function crates8(){
+  const r=RR('crates8');const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  if(isNav()){for(;;){const D=pick(r,[6,8,10,12]);const all=[];for(let n=1;n<D;n++)all.push(fsimp([n,D]));const v=shuffle(all,r).slice(0,4);const pr=pick(r,pairs);const t=fadd(v[pr[0]],v[pr[1]]);if(t[0]>=t[1]||t[1]*2>24)continue;if(pairs.filter(p=>feq(fadd(v[p[0]],v[p[1]]),t)).length!==1)continue;return{vals:v,t,expr:`${t[0]*2}/${t[1]*2}`};}}
+  for(;;){const v=shuffle(Array.from({length:30},(_,i)=>i+11),r).slice(0,4).map(n=>[n,1]);const pr=pick(r,pairs);const t=v[pr[0]][0]+v[pr[1]][0];if(t%2)continue;if(pairs.filter(p=>v[p[0]][0]+v[p[1]][0]===t).length!==1)continue;return{vals:v,t:[t,1],expr:`double ${t/2}`};}
+}
+function blindSlideStep(next){
+  startPuzzle('coop');const C=G.progress.coop;const r=rng(cyrb53(C.seed+'|blindslide'));let P=null;for(let t=0;t<20&&!P;t++)P=genRook(r,4,5);const lim=P.min+2;const nav=isNav();
+  shell('Blind Slide','Team mission 2 of 3',`<div class="q card">${nav?`🧭 A snowstorm hides the <b>flag</b> from you, but you can see every <b>rock</b> 🪨. The Swift can see the flag. Ask: <b>"Which square is the flag on?"</b> Then plan the slides together.`:`⚡ A snowstorm hides the <b>rocks</b> from you, but you can see the <b>flag</b> 🚩. Tell the Navigator which square it is on (like <b>"d4"</b>). The Navigator sees the rocks and will tell you which way to slide.`}<br>Both of you slide your own rook. Make it <b>stop</b> on the flag in <b>${lim} moves</b> or fewer.</div><div id="rk"></div>`,{cls:'night',bg:BG.gate,hints:()=>nav?['Ask the Swift for the flag square first.','The rook only stops at a rock or the edge.','Tell the Swift each slide: "up", "left"…']:['Say the flag square out loud: letter first, then number.','Ask the Navigator for each slide.','If your rook stops early, it hit a hidden rock — tell the Navigator!']});
+  rookBoard($('#rk'),P,{limit:lim,showRocks:nav,showGoal:!nav,missMsg:'Out of moves! Plan it again together.',win:()=>{logA('team','blind slide',true);flash(true,'Your rook reached the flag! Wait for your partner too.',next);},miss:()=>pzMiss('team','blind slide')});
+}
+function pGate7(){gateGeneric5(7);}
+function pGate8(){gateGeneric5(8);}
+function gateGeneric5(n){
+  const C=G.progress.coop,CF=CH[n];
+  if(G.progress.done.coop){story([{who:CF.gArt,text:CF.guardTalk}],showMap,BG.gate);return;}
+  teamLink(()=>{C.seed=coopSeed();if(!(C.step>=1))C.step=1;save();gateStep5(n);},showMap,CF.gateName+' · Team Link');
+}
+function gateStep5(n){
+  const C=G.progress.coop,CF=CH[n];const go=s=>{C.step=s;save();gateStep5(n);};
+  if(C.step===1){exchangeStep(CF.ex(C.seed),()=>flash(true,CF.exDone,()=>go(2)));return;}
+  if(C.step===2){if(n===7)twinSudokuStep(()=>go(3),6);else blindSlideStep(()=>go(3));return;}
+  lockGeneric(n);
+}
+function showIntro7(){
+  story([
+    {who:'narr',art:()=>ART.tree(false),text:'Six Guardians are free! Bintang said Raja Kelabu flew north, to the <b>Misty Mountains</b>.'},
+    {who:'narr',art:()=>ART.leopard(true),text:'High in the cloud forest lives <b>Tutul the Javan Leopard</b>, the quiet Guardian of the mountains. The Mist has turned him to stone at the <b>Cloud Gate</b>.'},
+    {who:'kancil',text:'It is cold up here! Watch out for <b>ice</b> 🧊. When you step on ice you <b>slide</b> until you bump into something. Use the arrow buttons on the ice.'},
+    isNav()?{who:'kancil',text:'Navigator {name}: find out what happened at the <b>Mountain Festival</b>.'}:{who:'kancil',text:'Swift {name}: find out what Raja Kelabu was like <b>long ago</b>.'},
+    {who:'kancil',text:'This chapter has two parts. First, free Tutul at the Cloud Gate!'}
+  ],()=>{G.progress.intro=true;save();showWorld();},BG.river);
+}
+function showIntro8(){
+  story([
+    {who:'leopard',text:'Thank you, Rangers. Now climb to the <b>Frozen Peak</b>. <b>Jaya the Javan Hawk-Eagle</b> is frozen at the very top.'},
+    {who:'narr',art:()=>ART.eagle(true),text:'Jaya has the sharpest eyes in all of Nusantara. He is stone at the <b>Eagle Gate</b>.'},
+    {who:'leopard',text:'The lake in the middle is frozen. Plan your slides before you step on it!'},
+    isNav()?{who:'kancil',text:'Navigator {name}: find out where the Grey Mist <b>comes from</b>.'}:{who:'kancil',text:'Swift {name}: find out what the Grey Mist is <b>turning into</b>.'},
+    {who:'kancil',text:'Part 2 — free Jaya at the Eagle Gate!'}
+  ],()=>{G.progress.intro=true;save();showWorld();},BG.river);
+}
+/* ---- mountain painter ---- */
+function paintMountain(c,b,x,y,X,Y,T){
+  if(b==='cloud'){const g=c.createLinearGradient(X,Y,X,Y+T);g.addColorStop(0,'#cfd8e3');g.addColorStop(1,'#b7c4d3');c.fillStyle=g;c.fillRect(X,Y,T+1,T+1);c.fillStyle='rgba(255,255,255,.7)';ell(c,X+T*(.25+hash(x,y)*.5),Y+T*(.35+hash(y,x)*.3),T*.38,T*.2);ell(c,X+T*(.6+hash(y,x)*.3),Y+T*.7,T*.26,T*.14);return;}
+  if(b==='cliff'){c.fillStyle='#5b6b7a';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#6f8090';c.beginPath();c.moveTo(X,Y+T);c.lineTo(X+T*(.3+hash(x,y)*.3),Y+T*.15);c.lineTo(X+T,Y+T);c.fill();c.fillStyle='#eef3f7';c.beginPath();c.moveTo(X+T*(.18+hash(x,y)*.3),Y+T*.45);c.lineTo(X+T*(.3+hash(x,y)*.3),Y+T*.15);c.lineTo(X+T*(.45+hash(x,y)*.3),Y+T*.45);c.fill();return;}
+  c.fillStyle=(x+y)%2?'#eef3f6':'#f3f7f9';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#d9e3ea';for(let i=0;i<3;i++)ell(c,X+T*hash(x*3+i,y),Y+T*hash(x,y*3+i),T*.05,T*.03);
+  if(b==='mpath'){c.fillStyle='#c9c1b3';c.fillRect(X+T*.12,Y,T*.76,T+1);c.fillStyle='#b3aa99';ell(c,X+T*(.3+hash(x,y)*.4),Y+T*.3,T*.1,T*.07);ell(c,X+T*(.4+hash(y,x)*.3),Y+T*.75,T*.12,T*.07);}
+  if(b==='ice'){c.fillStyle='#bfe6f7';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=T*.05;c.beginPath();const o=hash(x,y)*T*.3;c.moveTo(X+T*.15+o,Y+T*.55);c.lineTo(X+T*.4+o,Y+T*.3);c.moveTo(X+T*.3+o,Y+T*.7);c.lineTo(X+T*.5+o,Y+T*.5);c.stroke();c.strokeStyle='rgba(79,195,247,.35)';c.lineWidth=1;c.strokeRect(X+.5,Y+.5,T-1,T-1);}
+  if(b==='edel'){[[.3,.3],[.7,.6]].forEach(([fx,fy])=>{c.fillStyle='#ffffff';for(let k=0;k<6;k++){const a=k/6*Math.PI*2;ell(c,X+T*fx+Math.cos(a)*T*.06,Y+T*fy+Math.sin(a)*T*.06,T*.05,T*.035);}c.fillStyle='#fdd835';ell(c,X+T*fx,Y+T*fy,T*.03,T*.03);});}
+  if(b==='mbridge'){c.fillStyle='#b7c4d3';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#8d6e63';for(let i=0;i<4;i++)c.fillRect(X+T*.14,Y+i*T/4+T*.03,T*.72,T*.17);c.fillStyle='#5d4037';c.fillRect(X+T*.1,Y,T*.05,T+1);c.fillRect(X+T*.85,Y,T*.05,T+1);}
+  const below=y+1<WH?W.base[y+1][x]:'';if(b!=='mbridge'&&below==='cloud'){c.fillStyle='rgba(60,80,100,.25)';c.fillRect(X,Y+T*.84,T+1,T*.16);}
+}
+function paintPine(c,x,y,T){const X=x*T,Y=y*T;c.fillStyle='rgba(0,0,0,.15)';ell(c,X+T*.55,Y+T*.9,T*.36,T*.1);c.fillStyle='#6d4c41';c.fillRect(X+T*.45,Y+T*.7,T*.1,T*.22);[[.72,.42],[.5,.34],[.28,.26]].forEach(([yy,w],i)=>{c.fillStyle=i%2?'#2e6b4f':'#285e45';c.beginPath();c.moveTo(X+T*.5,Y+T*(yy-.32));c.lineTo(X+T*(.5+w),Y+T*yy);c.lineTo(X+T*(.5-w),Y+T*yy);c.closePath();c.fill();c.fillStyle='#f5f9fb';c.beginPath();c.moveTo(X+T*.5,Y+T*(yy-.32));c.lineTo(X+T*(.5+w*.45),Y+T*(yy-.17));c.lineTo(X+T*(.5-w*.45),Y+T*(yy-.17));c.closePath();c.fill();});}
+function paintMRock(c,x,y,T){const X=x*T,Y=y*T;c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.52,Y+T*.86,T*.4,T*.12);c.fillStyle='#78909c';ell(c,X+T*.5,Y+T*.58,T*.4,T*.32);c.fillStyle='#90a4ae';ell(c,X+T*.42,Y+T*.5,T*.22,T*.16);c.fillStyle='#fafcfd';ell(c,X+T*.5,Y+T*.34,T*.3,T*.12);}
+
+CH[7]={n:7,label:'Chapter 5 · Part 1',name:'Misty Mountains: Cloud Forest',guardian:'Tutul the Javan Leopard',gArt:'leopard',map:WMAP7,style:'mountain',nodes:NODES7,art:{nav:['gibbon','loris','board'],swift:['kijang','edelweiss','squirrel']},nn:{nav:['Owa the Gibbon','Kukang the Slow Loris','the Misty Chess Rock'],swift:['Kijang the Barking Deer','the Edelweiss Flower','Tupai the Squirrel']},
+  crates:crates7,crateWord:'Snowballs',gateName:'Cloud Gate',gate:()=>pGate7(),intro:()=>showIntro7(),spots:FEATHER_SPOTS7,hiddenFeathers:true,eyes:true,riddle:genRiddle3,chess:genChess2,halfA:halfA7,halfB:halfB7,
+  sign:()=>`<b>The Frosty Sign says:</b><br>"Push two snowballs onto the two stone circles. Together they must make exactly <b>${crates7().expr}</b>. Then the Mist on the bridge will clear."`,
+  liftMsg:'Clear the Mist on the bridge first: push two snowballs onto the stone circles.',crateDone:'✨ The stone circles glow, and the Mist on the bridge melts away!',
+  mist:id=>id==='A'?`Thick Mist! Help ${CH[7].nn[G.role][0]} first.`:id==='B'?'Mist covers the bridge. Push two snowballs onto the stone circles first!':'Thick Mist hides the Cloud Gate. Finish your three places first.',
+  guardTalk:'Purrr… thank you, Rangers. Want to see how I walk without making a sound? 🐾',
+  ex:seed=>{const S=hill7(seed);return{title:'Cloud Gate · Berries',navQ:`Tutul found <b>${S.N} mountain berries</b>. ${fracH(S.p,S.q)} of them are ripe. How many ripe berries?`,navAns:S.v,navH:[`1/${S.q} of ${S.N} is ${S.k}.`,`${S.p} × ${S.k} = ?`],navWait:'The Swift will add more berries. <b>Type the total the Swift tells you:</b>',swiftAsk:'Tutul is hungry! <b>Ask the Navigator: "How many ripe berries?"</b> Type their answer:',swiftQ:`Owa brings <b>${S.m}</b> more ripe berries. How many altogether? (${S.v} + ${S.m})`,swiftVis:`<div class="tovis">${tensOnes(S.v)}<b>+</b>${tensOnes(S.m)}</div>`,swiftAns:S.tot,swiftH:['Add the ones first, then the tens.',`${S.v} + ${S.m} = ?`],swiftSkill:'add'};},exDone:'Tutul has a big berry feast!',
+  clues:()=>isNav()?[['oldnest','🪹 His old nest is on the highest peak, where all 13 Guardians used to meet.'],['festival','🎉 He called everyone to the Mountain Festival with a loud "KAAK! KAAK!"'],['forgot','📜 One year, nobody came to the festival. They forgot.'],['codeA',`🔢 Cloud Gate code, FIRST two digits: ${halfA7(sd()).txt}.`]]:[['colours','🌈 Long ago his feathers were bright red and gold.'],['echo','🗻 He shouts his name, but only the echo answers.'],['tutul','🐆 Tutul the leopard was his best friend at the festival.'],['codeB',`🔢 Cloud Gate code, LAST two digits: ${halfB7(sd()).txt}.`]],
+  hints:['Only Night Eyes can see it… near the start','Glowing near the snowballs','Hidden near the top, away from the ice'],
+  hintA:A=>[`What was ${A.q} multiplied by to make ${A.q*A.k}?`,`${A.q} × ${A.k} = ${A.q*A.k}, so ${A.p} × ${A.k} = ${A.v}. Your half goes first!`],hintB:B=>['Add the ones first. Do they make a new ten?',`${B.a} + ${B.b} = ${B.v}. The Navigator's half goes first!`],
+  objective:()=>{const C=CH[7],nd=C.nodes[G.role],d=G.progress.done,nm=C.nn[G.role];
+    if(!d[nd[0].id])return `Find ${nm[0]} near the start and help.`;
+    if(!d[nd[1].id])return `The Mist has cleared! Go north and find ${nm[1]}.`;
+    if(!G.progress.boulder)return 'Mist covers the bridge! Read the sign, then push two snowballs onto the stone circles.';
+    if(!d[nd[2].id])return `Cross the bridge and slide across the ICE 🧊 to reach ${nm[2]}. Use the arrow buttons!`;
+    if(!d.coop)return 'Your clues are ready! Meet your partner at the Cloud Gate at the very top.';
+    return 'Tutul is free! Part 2 is open in the chapter list. Or hunt for golden feathers with 👁 Night Eyes.';},
+  ending:()=>[
+    {who:'narr',art:ART.gate,text:'The Cloud Gate opens, and the clouds roll away from the mountain!'},
+    {who:'narr',art:()=>ART.leopard(true),cls:'thaw',text:'The frost around Tutul begins to crack…'},
+    {who:'leopard',art:()=>ART.leopard(false),text:'Purrr… I can move again. Thank you, Rangers.'},
+    {who:'leopard',text:'My gift is <b>Silent Paws</b>. I can walk past anything without making a sound.'},
+    {who:'leopard',art:ART.hornbill,text:'Raja Kelabu was my best friend… and I forgot the festival too. When you find him, please tell him: <i>"Tutul is sorry."</i>'},
+    {who:'kancil',text:'<b>Part 1 complete!</b> Part 2, the Frozen Peak, is now open in the chapter list.'}]};
+CH[8]={n:8,label:'Chapter 5 · Part 2',name:'Misty Mountains: Frozen Peak',guardian:'Jaya the Javan Hawk-Eagle',gArt:'eagle',map:WMAP8,style:'mountain',nodes:NODES8,art:{nav:['pangolin','argus','board'],swift:['fowl','snowflake','icerook']},nn:{nav:['Trenggiling the Pangolin','Kuau the Argus Pheasant','the Peak Chess Rock'],swift:['Ayam Hutan the Junglefowl','the Little Snowflake','the Ice Rook']},
+  crates:crates8,crateWord:'Snowballs',gateName:'Eagle Gate',gate:()=>pGate8(),intro:()=>showIntro8(),spots:FEATHER_SPOTS8,hiddenFeathers:true,eyes:true,riddle:genRiddle3,chess:genChess2,halfA:halfA8,halfB:halfB8,
+  sign:()=>`<b>The Frosty Sign says:</b><br>"Push two snowballs onto the two stone circles. Together they must make exactly <b>${crates8().expr}</b>. Then the Mist on the bridge will clear."${isNav()?'<br><i>Tip: the snowballs may show a simpler fraction!</i>':''}`,
+  liftMsg:'Clear the Mist on the bridge first: push two snowballs onto the stone circles.',crateDone:'✨ The stone circles glow, and the Mist on the bridge melts away!',
+  mist:id=>id==='A'?`Thick Mist! Help ${CH[8].nn[G.role][0]} first.`:id==='B'?'Mist covers the bridge. Push two snowballs onto the stone circles first!':'Thick Mist hides the Eagle Gate. Finish your three places first.',
+  guardTalk:'KLIIIEEW! From up here I can see the whole of Nusantara! 🦅',
+  ex:seed=>{const S=fly8(seed);return{title:'Eagle Gate · Flight',navQ:`Jaya glides over the peaks for ${fracH(S.p,S.q)} of an hour. How many <b>minutes</b> is that?`,navAns:S.v,navH:['An hour has 60 minutes.',`1/${S.q} of 60 is ${60/S.q}.`,`${S.p} × ${60/S.q} = ?`],navWait:'The Swift will add the rest of the flight. <b>Type the total the Swift tells you:</b>',swiftAsk:'Jaya is flying! <b>Ask the Navigator: "How many minutes did he glide?"</b> Type their answer:',swiftQ:`Then Jaya glides <b>${S.m}</b> more minutes. How many minutes altogether? (${S.v} + ${S.m})`,swiftVis:`<div class="tovis">${tensOnes(S.v)}<b>+</b>${tensOnes(S.m)}</div>`,swiftAns:S.tot,swiftH:['Add the ones first, then the tens.',`${S.v} + ${S.m} = ?`],swiftSkill:'add'};},exDone:'What a flight!',
+  clues:()=>isNav()?[['leader','👑 They called him "Raja" because he reminded everyone to meet.'],['wish','🎈 His wish: "Just one friend who remembers my name."'],['mist','🌫️ The Grey Mist comes from his sadness. He does not know he is making it.'],['codeA',`🔢 Eagle Gate code, FIRST two digits: ${halfA8(sd()).txt}.`]]:[['late','⏰ He came to every festival early, and waited for the others.'],['cold','❄️ "When nobody remembers you, you feel cold inside."'],['storm','⛈️ Every day the Mist gets thicker. Soon it will be a storm.'],['codeB',`🔢 Eagle Gate code, LAST two digits: ${halfB8(sd()).txt}.`]],
+  hints:['Only Night Eyes can see it… near the start','Glowing beside the snowballs','Hidden high near the Eagle Gate'],
+  hintA:A=>['An hour has 60 minutes.',`1/${A.q} of 60 is ${60/A.q}. ${A.p} × ${60/A.q} = ${A.v}. Your half goes first!`],hintB:B=>[`Double means add it to itself: ${B.n} + ${B.n}.`,`${B.n} + ${B.n} = ${B.v}. The Navigator's half goes first!`],
+  objective:()=>{const C=CH[8],nd=C.nodes[G.role],d=G.progress.done,nm=C.nn[G.role];
+    if(!d[nd[0].id])return `Find ${nm[0]} near the start and help.`;
+    if(!d[nd[1].id])return `Cross the bridge, then slide across the frozen lake 🧊 to reach ${nm[1]}.`;
+    if(!G.progress.boulder)return 'Mist covers the top bridge! Read the sign, then push two snowballs onto the stone circles.';
+    if(!d[nd[2].id])return `Cross the top bridge and find ${nm[2]}.`;
+    if(!d.coop)return 'Your clues are ready! Meet your partner at the Eagle Gate at the very top.';
+    return 'Jaya is free! Chapter 5 is complete. Hunt for golden feathers with 👁 Night Eyes, or start a New Game.';},
+  ending:()=>[
+    {who:'narr',art:ART.gate,text:'The Eagle Gate opens, and sunlight shines on the Frozen Peak!'},
+    {who:'narr',art:()=>ART.eagle(true),cls:'thaw',text:'The ice around Jaya cracks, piece by piece…'},
+    {who:'eagle',art:()=>ART.eagle(false),text:'KLIIIEEW! I am free! Thank you, Rangers. I am Jaya.'},
+    {who:'eagle',text:'My gift is <b>Far Sight</b>. I can see through any mist, even the thickest storm.'},
+    {who:'eagle',art:ART.hornbill,text:'I saw Raja Kelabu fly away into the dark clouds. The Mist is growing into a storm… the <b>Badai Kabut</b>. We must find him before it is too big.'},
+    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 5 complete!</b> Eight Guardians are free. Chapter 6 is coming soon…'}]};
 
 /* ========== JOURNAL ========== */
 function showJournal(back){
@@ -2063,8 +2318,8 @@ function showJournal(back){
   app.innerHTML=`<div class="screen mapscreen"><div class="bar"><button class="iconbtn" id="bk">‹</button><div class="who">Ranger Journal<span>${esc(G.name)} · ${isNav()?'NAVIGATOR':'SWIFT'}</span></div></div>
     <h3>💎 Secret treasures · ${CHP().label} (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
     <h3 style="margin-top:14px">🔍 My clues</h3>${clues.filter(c=>Cl[c[0]]).map(c=>`<div class="clue">${c[1]}</div>`).join('')||'<p class="small">No clues yet. Explore the map!</p>'}
-    <h3 style="margin-top:14px">🐾 Guardians freed (${[1,2,3,4,5,6].filter(chFreed).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>{const g=[['tarsi',1],['cendra',2],['komo',3],['bara',4],['dugong',5],['shark',6]][i];return g&&chFreed(g[1])?`<div style="background:#fdf6e3">${ART[g[0]](false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>';}).join('')}</div>
-    <p class="small">${[chFreed(1)?'Tarsi — Night Eyes.':'',chFreed(2)?'Cendra — Sky Dance.':'',chFreed(3)?'Komo — Iron Scales.':'',chFreed(4)?'Bara — Mighty Stomp.':'',chFreed(5)?'Duyu — Healing Song.':'',chFreed(6)?'Bintang — Great Current.':''].filter(Boolean).join(' ')}</p></div>`;
+    <h3 style="margin-top:14px">🐾 Guardians freed (${[1,2,3,4,5,6,7,8].filter(chFreed).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>{const g=[['tarsi',1],['cendra',2],['komo',3],['bara',4],['dugong',5],['shark',6],['leopard',7],['eagle',8]][i];return g&&chFreed(g[1])?`<div style="background:#fdf6e3">${ART[g[0]](false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>';}).join('')}</div>
+    <p class="small">${[chFreed(1)?'Tarsi — Night Eyes.':'',chFreed(2)?'Cendra — Sky Dance.':'',chFreed(3)?'Komo — Iron Scales.':'',chFreed(4)?'Bara — Mighty Stomp.':'',chFreed(5)?'Duyu — Healing Song.':'',chFreed(6)?'Bintang — Great Current.':'',chFreed(7)?'Tutul — Silent Paws.':'',chFreed(8)?'Jaya — Far Sight.':''].filter(Boolean).join(' ')}</p></div>`;
   $('#bk').onclick=back;
 }
 
@@ -2072,7 +2327,7 @@ function showJournal(back){
 function showParent(){
   SCREEN='parent';
   const by={};(G.log||[]).forEach(e=>{by[e.s]=by[e.s]||{n:0,ok:0};by[e.s].n++;by[e.s].ok+=e.o;});
-  const LBL={mult:'Multiplication',frac:'Fractions',chess:'Chess puzzles',knight:'Knight hops (sums/products)',logic:'Logic & codes',team:'Team mission'};
+  const LBL={mult:'Multiplication',frac:'Fractions & decimals',add:'Adding & taking away',place:'Place value',pattern:'Number patterns',time:'Telling time',chess:'Chess puzzles',knight:'Knight hops (sums/products)',logic:'Logic & sudoku',team:'Team mission'};
   const missed={};(G.log||[]).filter(e=>!e.o&&e.s==='mult').forEach(e=>missed[e.i]=(missed[e.i]||0)+1);
   const mis=Object.entries(missed).sort((a,b)=>b[1]-a[1]).slice(0,8);
   const fm={};(G.log||[]).filter(e=>!e.o&&e.s==='frac').forEach(e=>fm[e.i]=(fm[e.i]||0)+1);
@@ -2094,7 +2349,7 @@ function showParent(){
       <label>Role on this phone</label><select id="rl"><option value="nav" ${isNav()?'selected':''}>Navigator (older)</option><option value="swift" ${!isNav()?'selected':''}>Swift (younger)</option></select>
       <div class="small">Changing the role restarts Chapter 1 for this phone.</div><button class="btn green" id="sp">Save profile</button></div>
     <div class="card"><b>Reset</b><button class="btn ghost" id="rc">New Game with new puzzles (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
-    <p class="small center">Guardians of Nusantara · prototype v0.7</p></div>`;
+    <p class="small center">Guardians of Nusantara · prototype v0.8</p></div>`;
   $('#bk').onclick=showTitle;
   $('#p15').onclick=()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showParent();};
   $('#rd').onclick=()=>{G.daily.ok=false;save();toast('Duty check undone');showParent();};
