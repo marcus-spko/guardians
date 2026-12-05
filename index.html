@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1f3550">
+<title>Guardians of Nusantara</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:#16261d;color:#2b2416;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden}
+.screen{min-height:100vh;min-height:100dvh;padding:14px 14px 24px;position:relative}
+button{font-family:inherit;cursor:pointer;border:none}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:16px;font-size:18px;font-weight:700;margin:10px 0;background:#fff;color:#2b2416;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.primary{background:#f2b632;color:#3a2600}
+.btn.green{background:#4caf6a;color:#fff}
+.btn.ghost{background:rgba(255,255,255,.75);font-size:15px;padding:10px}
+.btn.danger{background:#e2574c;color:#fff}
+.btn.small{font-size:15px;padding:9px 12px;width:auto;display:inline-block;margin:4px}
+.card{color:#2b2416;background:#fdf6e3;border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 rgba(0,0,0,.12);margin:10px 0;line-height:1.45}
+.center{text-align:center}.small{font-size:13px;opacity:.8}
+h1,h2,h3{margin:6px 0}
+input[type=text],input[type=password],select{width:100%;font-size:17px;padding:11px 12px;border-radius:12px;border:2px solid #d8ccb0;background:#fff;margin:4px 0 10px;font-family:inherit;-webkit-user-select:text;user-select:text}
+label{font-weight:700;font-size:14px}
+.iconbtn{background:rgba(255,255,255,.85);width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:700;color:#2b2416;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+/* title */
+.title{background:linear-gradient(180deg,#1f3550 0%,#2f5d62 55%,#2c5a3c 100%);color:#fff;text-align:center}
+.title h1{font-size:30px;letter-spacing:.5px;margin-top:8px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.title .sub{color:#f2d27a;font-weight:700;letter-spacing:2px;font-size:15px}
+.hero{width:78%;max-width:300px;margin:6px auto 0;display:block}
+.topright{position:absolute;right:14px;top:14px}
+.warn{background:#ffe4c4;color:#6a3a00;border-radius:12px;padding:8px 10px;font-size:13px;margin:8px 0}
+/* story */
+.story{display:flex;flex-direction:column;color:#fff}
+.scene{flex:1;display:flex;align-items:center;justify-content:center;min-height:230px}
+.scene svg{width:62%;max-width:250px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));animation:pop .35s ease}
+.dlg{display:flex;gap:10px;align-items:flex-end}
+.portrait{width:66px;height:66px;flex:0 0 66px;background:#fdf6e3;border-radius:50%;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.portrait svg{width:100%;height:100%}
+.bubble{background:#fdf6e3;color:#2b2416;border-radius:18px 18px 18px 4px;padding:12px 14px;flex:1;font-size:17px;line-height:1.45;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:pop .25s ease}
+.bubble .who{font-size:12px;font-weight:700;color:#8a5a2e;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.storynav{display:flex;gap:10px;margin-top:10px}.storynav .btn{margin:0}.storynav .skip{flex:0 0 90px;background:rgba(255,255,255,.6);font-size:15px}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+/* map */
+.mapscreen{background:#2c5a3c;color:#fff}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar .who{flex:1;font-weight:700;font-size:15px;line-height:1.2}
+.bar .who span{display:block;font-size:12px;color:#f2d27a;font-weight:700}
+.clock{background:rgba(0,0,0,.25);color:#fff;border-radius:12px;padding:6px 9px;font-size:13px;font-weight:700;white-space:nowrap}
+.chap{text-align:center;font-weight:700;color:#f2d27a;letter-spacing:1px;font-size:13px}
+.chapname{text-align:center;font-size:22px;font-weight:700;margin:0 0 6px}
+.mapwrap{position:relative;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.mapwrap svg{display:block;width:100%;height:auto}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;text-align:center;width:84px}
+.node .ic{width:50px;height:50px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:25px;background:#fdf6e3;box-shadow:0 4px 0 rgba(0,0,0,.3);border:3px solid #f2b632}
+.node.opt .ic{width:40px;height:40px;font-size:19px;border-color:#9ad0ff}
+.node.lock .ic{background:#9aa39a;border-color:#7c847c;filter:grayscale(1)}
+.node.now .ic{animation:pulse 1.4s infinite}
+.node.done .ic{border-color:#4caf6a}
+.node .lb{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:8px;line-height:1.2}
+.node .st{font-size:11px;color:#ffd54f;letter-spacing:1px;text-shadow:0 1px 1px #000}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.feather{position:absolute;width:30px;height:30px;padding:0;background:none;opacity:.8;z-index:5}
+.feather svg{width:100%;height:100%}
+.feather:active{transform:scale(1.3)}
+/* puzzles */
+.pz{background:linear-gradient(180deg,#d9f0d3 0%,#9fd39a 100%)}
+.pz-top{display:flex;align-items:center;gap:8px}
+.pz-title{flex:1;line-height:1.15}.pz-title b{display:block;font-size:19px}.pz-title span{font-size:13px;opacity:.75;font-weight:700}
+.pz .clock{background:rgba(0,0,0,.35)}
+.pz-foot{margin-top:6px}
+.q{font-size:18px}
+.fruits{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0}
+.fruit{font-size:28px;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.6)}
+.fruit.on{background:#f2b632;transform:scale(.92)}
+.npd-display{color:#2b2416;background:#fff;border-radius:14px;font-size:30px;font-weight:700;text-align:center;padding:8px;min-height:54px;margin:6px 0;border:3px solid #e8dcc0;letter-spacing:2px}
+.npd-display .ph{opacity:.25}
+.npd{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.npd button{font-size:24px;font-weight:700;padding:11px 0;border-radius:14px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);color:#2b2416}
+.npd button:active{transform:translateY(2px);box-shadow:none}
+.npd .k-alt{background:#f3ead6}
+.flash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:50;background:#fff;border-radius:22px;padding:18px 22px;text-align:center;min-width:240px;max-width:86vw;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pop .2s ease}
+.flash div{font-size:44px}.flash p{margin:6px 0 0;font-size:18px;font-weight:700}
+.flash.ok{border:4px solid #4caf6a}.flash.no{border:4px solid #f2b632}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2416;color:#fff;padding:11px 16px;border-radius:14px;z-index:60;font-size:15px;font-weight:700;max-width:90vw;text-align:center;animation:pop .2s ease}
+.toast.top{bottom:auto;top:118px}
+.tipov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;display:flex;align-items:flex-end;padding:16px}
+.tipov .dlg{width:100%;max-width:450px;margin:0 auto}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-weight:700;vertical-align:middle}
+.frac .nu{border-bottom:3px solid currentColor;padding:0 4px 2px}.frac .de{padding:2px 4px 0}
+.fcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.fcards.three{grid-template-columns:repeat(3,1fr)}
+.fcard{background:#fdf6e3;border-radius:16px;padding:10px 6px;font-size:26px;box-shadow:0 4px 0 rgba(0,0,0,.15);color:#2b2416;border:3px solid transparent}
+.fcard.on{border-color:#f2b632;background:#fff3cf}.fcard.used{opacity:.3}
+.fbar{height:12px;background:#e6dcc4;border-radius:6px;margin-top:8px;overflow:hidden}.fbar div{height:100%;background:#4caf6a}
+.slots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.slot{width:62px;height:62px;border-radius:14px;border:3px dashed rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.4)}
+.row{display:flex;gap:8px}.row .btn{margin:6px 0}
+/* chess */
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:380px;margin:8px auto;border-radius:8px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.25);border:4px solid #6b4a2b}
+.sq{aspect-ratio:1/1;position:relative;padding:0;display:flex;align-items:center;justify-content:center}
+.sq.l{background:#f0d9b5}.sq.d{background:#b58863}
+.sq.sel{background:#f6e27a!important}.sq.last{box-shadow:inset 0 0 0 3px rgba(242,182,50,.9)}
+.sq.tgt::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(40,120,60,.55)}
+.pc{font-size:min(9vw,38px);line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif}
+.pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 1px #000}.pc.b{color:#1d1a17}
+.sq i{position:absolute;font-style:normal;font-size:9px;font-weight:700;opacity:.7}.sq .rk{left:2px;top:1px}.sq .fl{right:2px;bottom:0}
+/* 5x5 */
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:360px;margin:8px auto}
+.c5{aspect-ratio:1/1;border-radius:50%;position:relative;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#1d3b2a;padding:0}
+.c5.pad{background:#7cc47f;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.c5.goal{background:#c9a26b;border-radius:16px}
+.c5.trail{background:#b8e2a0}
+.c5.can{outline:3px dashed #f2b632;outline-offset:-3px}
+.c5.cur{background:#fff3cf}
+.c5.water{background:#4a90c2;border-radius:16px;opacity:.75}
+.c5.safe{background:#7fe0a3;box-shadow:0 0 12px #b7ffcf,inset 0 -5px 0 rgba(0,0,0,.15)}
+.c5.fog{background:#b7c3c9;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+.c5 .lab{position:absolute;bottom:1px;right:5px;font-size:12px;font-style:normal;font-weight:700;color:#12301f;opacity:.85}
+.kn{font-size:30px;color:#2b2416}
+.cc{font-size:16px;font-weight:700;color:#12301f;opacity:.6}
+.total{text-align:center;font-size:18px;margin:4px 0}
+/* ants */
+.antgrid{display:grid;gap:2px;justify-content:center;margin:8px auto;background:rgba(255,255,255,.4);border-radius:12px;padding:8px;width:max-content;max-width:100%}
+.antgrid span{font-size:17px;line-height:1}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0;font-weight:700;font-size:18px}
+.stepper button{width:46px;height:46px;border-radius:50%;font-size:26px;font-weight:700;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.eq{text-align:center;font-size:20px;font-weight:700;margin:4px 0}
+/* fireflies */
+.lanterns{display:flex;justify-content:center;gap:4px;margin:6px 0;flex-wrap:wrap}
+.lantern{width:26px;height:26px;border-radius:50%;background:#3b4a52;transition:all .3s}
+.lantern.lit{background:#fff176;box-shadow:0 0 14px #fff59d}
+.bigq{font-size:46px;font-weight:700;text-align:center;color:#fff;margin:14px 0;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button{font-size:30px;font-weight:700;padding:16px 0;border-radius:18px;background:#fdf6e3;box-shadow:0 4px 0 rgba(0,0,0,.25);color:#2b2416}
+.night{background:linear-gradient(180deg,#141d36 0%,#24384a 60%,#203d2f 100%);color:#fff}
+.night .q{color:#2b2416}
+.syms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.syms button{font-size:32px;padding:10px 0;border-radius:16px;background:#fdf6e3;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+/* journal */
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jitem{color:#2b2416;background:#fdf6e3;border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;min-height:92px}
+.jitem .e{font-size:32px;display:block;margin-bottom:3px}
+.jitem.no{background:rgba(253,246,227,.35);color:#fff}
+.jitem.no .e{filter:grayscale(1) brightness(.4)}
+.clue{background:#fff8e6;border-left:5px solid #f2b632;border-radius:10px;padding:9px 11px;margin:6px 0;font-size:15px;color:#2b2416}
+.guard{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.guard div{aspect-ratio:1/1;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:24px;color:rgba(255,255,255,.5);font-weight:700}
+.guard div svg{width:90%;height:90%}
+.stars{font-size:46px;color:#ffd54f;letter-spacing:6px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+table.rep{width:100%;border-collapse:collapse;font-size:14px}table.rep td,table.rep th{padding:6px 4px;border-bottom:1px solid #e6dcc4;text-align:left}
+.dut{display:flex;align-items:center;gap:10px;background:#fdf6e3;border-radius:14px;padding:12px;margin:8px 0;font-size:17px;font-weight:700;width:100%;text-align:left;color:#2b2416;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.dut .bx{width:32px;height:32px;border-radius:9px;border:3px solid #c9b98f;flex:0 0 32px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.dut.on .bx{background:#4caf6a;border-color:#4caf6a}
+.codebig{font-size:54px;font-weight:700;letter-spacing:10px;text-align:center;color:#2b2416}
+.rolecards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rolecard{background:#fff;border-radius:16px;padding:10px;border:3px solid #e8dcc0;text-align:center;font-size:13px;color:#2b2416}
+.rolecard b{display:block;font-size:17px;margin:4px 0}
+.rolecard.on{border-color:#f2b632;background:#fff3cf}
+.rolecard .e{font-size:30px}
+.duted{display:flex;gap:6px;align-items:center;margin:6px 0}
+.duted input[type=text]{margin:0;font-size:15px;padding:8px}
+.duted .sch{font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:3px}
+
+/* world */
+.worldscr{background:#2c5a3c;color:#fff;padding-bottom:10px;touch-action:none;-webkit-touch-callout:none}
+.goal{background:rgba(0,0,0,.28);border-radius:12px;padding:7px 10px;font-size:14px;font-weight:700;line-height:1.3;margin-bottom:8px;min-height:34px;color:#fff3c4}
+.cvwrap{border-radius:18px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25);background:#2f6b3a;touch-action:none}
+.cvwrap canvas{display:block;touch-action:none}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:0 4px}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:3px}
+.dpad button{background:rgba(255,255,255,.88);border-radius:14px;font-size:20px;color:#2b2416;box-shadow:0 4px 0 rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none}
+.dpad button.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25);background:#f2b632}
+.dpad .du{grid-column:2;grid-row:1}.dpad .dl{grid-column:1;grid-row:2}.dpad .dr{grid-column:3;grid-row:2}.dpad .dd{grid-column:2;grid-row:3}.dpad .dc{grid-column:2;grid-row:2;border-radius:50%;background:rgba(255,255,255,.18);margin:12px}
+.acts{display:flex;flex-direction:column;align-items:center;gap:10px}
+.abtn{width:92px;height:92px;border-radius:50%;background:#f2b632;color:#3a2600;font-size:20px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.abtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.rbtn{background:rgba(255,255,255,.85);border-radius:12px;padding:7px 10px;font-weight:700;font-size:13px;color:#2b2416;visibility:hidden}
+.pick{background:#fff;border:3px solid #e8dcc0;border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;color:#2b2416}
+.pick.on{border-color:#f2b632;background:#fff3cf}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d8ccb0}
+.sw.on{box-shadow:0 0 0 4px #f2b632}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.thaw{animation:thaw 2.2s ease forwards}
+@keyframes thaw{from{filter:grayscale(1) brightness(.85)}to{filter:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ========== DATA (puzzles verified offline with python-chess / BFS) ========== */
+const CHESS = {"nav_m1": {"fen": "6rk/pp4pp/2pb4/q5N1/8/1P6/P4PPP/3Q1RK1", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "g5f3", "g1h1", "f1e1", "d1d6", "d1h5", "d1d5", "d1g4", "d1d4", "d1f3", "d1d3", "d1e2", "d1d2", "d1c2", "d1e1", "d1c1", "d1b1", "d1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["g5f7"]}, "swift_m1": {"fen": "r4rk1/pp3p1p/2p3p1/6N1/8/7Q/PPP2PPP/6K1", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5f3", "h3c8", "h3h7", "h3d7", "h3h6", "h3e6", "h3h5", "h3f5", "h3h4", "h3g4", "h3g3", "h3f3", "h3e3", "h3d3", "h3c3", "h3b3", "h3a3", "g1h1", "g1f1", "g2g3", "f2f3", "c2c3", "b2b3", "a2a3", "g2g4", "f2f4", "c2c4", "b2b4", "a2a4"], "mates": ["h3h7"]}, "shrine_m2": {"fen": "3r3k/pp4pp/2p1Q3/q5N1/2B5/1P6/P4PPP/5RK1", "legal": ["e6g8", "e6e8", "e6c8", "e6f7", "e6e7", "e6d7", "e6h6", "e6g6", "e6f6", "e6d6", "e6c6", "e6f5", "e6e5", "e6d5", "e6g4", "e6e4", "e6h3", "e6e3", "e6e2", "e6e1", "g5h7", "g5f7", "g5e4", "g5h3", "g5f3", "c4a6", "c4d5", "c4b5", "c4d3", "c4e2", "g1h1", "f1e1", "f1d1", "f1c1", "f1b1", "f1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "keys": {"e6g8": {"d8g8": {"legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "g5f3", "c4g8", "c4f7", "c4e6", "c4a6", "c4d5", "c4b5", "c4d3", "c4e2", "g1h1", "f1e1", "f1d1", "f1c1", "f1b1", "f1a1", "b3b4", "h2h3", "g2g3", "f2f3", "a2a3", "h2h4", "g2g4", "f2f4", "a2a4"], "mates": ["g5f7"]}}}}};
+const STONES = [{"safe": ["a3", "b3", "b5", "c4", "d3", "d4", "e2", "e4"], "path": ["a1", "b3", "d4", "b5", "a3", "c4", "e5"]}, {"safe": ["a3", "c1", "c2", "d1", "d3", "d4", "e2", "e3"], "path": ["a1", "c2", "d4", "e2", "c1", "d3", "e5"]}, {"safe": ["b1", "b2", "c2", "d1", "d2", "d3", "d5", "e3"], "path": ["a1", "c2", "e3", "d1", "b2", "d3", "e5"]}, {"safe": ["a4", "b2", "b3", "c2", "c4", "c5", "d5", "e4"], "path": ["a1", "b3", "c5", "a4", "b2", "c4", "e5"]}];
+const LILY1 = {"a2":9,"a3":1,"a4":8,"a5":9,"b1":7,"b2":7,"b3":7,"b4":7,"b5":2,"c1":8,"c2":7,"c3":1,"c4":4,"c5":2,"d1":4,"d2":8,"d3":3,"d4":2,"d5":6,"e1":1,"e2":2,"e3":1,"e4":3};
+const LILY2 = {"a2":6,"a3":6,"a4":6,"a5":4,"b1":3,"b2":6,"b3":3,"b4":3,"b5":5,"c1":3,"c2":3,"c3":6,"c4":5,"c5":4,"d1":2,"d2":2,"d3":4,"d4":5,"d5":4,"e1":3,"e2":6,"e3":4,"e4":5};
+const GATE_CODE = '3672';
+const WORDS = ['FIREFLY','MANGO','LANTERN','PEARL','RIVER','ORCHID'];
+const DEFAULT_DUTIES = [
+  {t:'Finished my homework / school work', school:true},
+  {t:'Helped with a chore at home', school:false},
+  {t:'Had my bath or shower', school:false},
+  {t:'Tidied up my things', school:false}
+];
+
+/* ========== HELPERS ========== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let STORAGE_OK=true; const MEM={};
+function sget(k,d){try{const v=localStorage.getItem('gon1_'+k);if(v==null)return (k in MEM)?MEM[k]:d;return JSON.parse(v);}catch(e){STORAGE_OK=false;return (k in MEM)?MEM[k]:d;}}
+function sset(k,v){MEM[k]=v;try{localStorage.setItem('gon1_'+k,JSON.stringify(v));}catch(e){STORAGE_OK=false;}}
+(function(){try{localStorage.setItem('gon1__t','1');localStorage.removeItem('gon1__t');}catch(e){STORAGE_OK=false;}})();
+let G=sget('state',null);
+function save(){if(G)sset('state',G);}
+function cyrb53(str,seed){seed=seed||0;let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function isSchoolDay(){const w=new Date().getDay();return w>=1&&w<=5;}
+function norm(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function dayCode(secret,purpose,date){return String(cyrb53(norm(secret)+'|'+(date||today())+'|'+purpose)%10000).padStart(4,'0');}
+function shuffle(a,R){R=R||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fracH(n,d){return `<span class="frac"><span class="nu">${n}</span><span class="de">${d}</span></span>`;}
+function fill(t){return String(t).replace(/\{name\}/g,esc(G&&G.name||'Ranger'));}
+function isNav(){return G.role==='nav';}
+
+/* ========== SOUND ========== */
+let AC=null;
+function sfx(t){if(!G||G.sound===false)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const seq={tap:[[660,.04]],good:[[523,.09],[659,.09],[784,.15]],bad:[[247,.14],[208,.2]],sparkle:[[988,.06],[1319,.06],[1760,.12]],win:[[523,.11],[659,.11],[784,.11],[1047,.3]]}[t]||[];let at=AC.currentTime+.01;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=t==='bad'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.16,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d+.03);at+=d*.9;});}catch(e){}}
+
+/* ========== ART (original, drawn in code) ========== */
+const ART={
+kancil:()=>`<svg viewBox="0 0 120 120"><ellipse cx="33" cy="32" rx="11" ry="25" transform="rotate(-25 33 32)" fill="#7a4a22"/><ellipse cx="33" cy="33" rx="5" ry="16" transform="rotate(-25 33 33)" fill="#e9a98c"/><ellipse cx="87" cy="32" rx="11" ry="25" transform="rotate(25 87 32)" fill="#7a4a22"/><ellipse cx="87" cy="33" rx="5" ry="16" transform="rotate(25 87 33)" fill="#e9a98c"/><path d="M60 32C88 32 95 58 87 78C81 96 71 110 60 110C49 110 39 96 33 78C25 58 32 32 60 32Z" fill="#a86b35"/><path d="M60 72C72 72 77 87 72 99C68 107 52 107 48 99C43 87 48 72 60 72Z" fill="#f1dcc0"/><path d="M38 47q9-6 17-1M65 46q8-5 17 1" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="47" cy="62" r="6" fill="#2a160a"/><circle cx="73" cy="62" r="6" fill="#2a160a"/><circle cx="49" cy="60" r="2" fill="#fff"/><circle cx="75" cy="60" r="2" fill="#fff"/><circle cx="47" cy="62" r="11" fill="none" stroke="#3b2a1a" stroke-width="2.5"/><circle cx="73" cy="62" r="11" fill="none" stroke="#3b2a1a" stroke-width="2.5"/><path d="M58 62h4" stroke="#3b2a1a" stroke-width="2.5"/><ellipse cx="60" cy="97" rx="6" ry="4.5" fill="#2a160a"/><path d="M54 104q6 5 12 0" stroke="#2a160a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+tarsi:(fz)=>{const c=fz?{f:'#9aa0a6',d:'#767c82',i:'#c4c8cc',e:'#d7dade',p:'#80858b',n:'#6c7177'}:{f:'#c08a55',d:'#8a5a2e',i:'#eab4a0',e:'#f4b400',p:'#1b1b1b',n:'#5a3a1e'};return `<svg viewBox="0 0 120 120"><ellipse cx="20" cy="40" rx="17" ry="21" fill="${c.d}"/><ellipse cx="20" cy="42" rx="9" ry="12" fill="${c.i}"/><ellipse cx="100" cy="40" rx="17" ry="21" fill="${c.d}"/><ellipse cx="100" cy="42" rx="9" ry="12" fill="${c.i}"/><ellipse cx="60" cy="104" rx="30" ry="16" fill="${c.d}"/><circle cx="60" cy="62" r="40" fill="${c.f}"/><circle cx="42" cy="58" r="17" fill="#fff8e1"/><circle cx="42" cy="58" r="14" fill="${c.e}"/><circle cx="42" cy="58" r="8" fill="${c.p}"/><circle cx="38" cy="54" r="3" fill="#fff"/><circle cx="78" cy="58" r="17" fill="#fff8e1"/><circle cx="78" cy="58" r="14" fill="${c.e}"/><circle cx="78" cy="58" r="8" fill="${c.p}"/><circle cx="74" cy="54" r="3" fill="#fff"/><path d="M56 78l4 5 4-5z" fill="${c.n}"/><path d="M52 88q8 6 16 0" stroke="${c.n}" fill="none" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="40" cy="108" rx="9" ry="6" fill="${c.f}"/><ellipse cx="80" cy="108" rx="9" ry="6" fill="${c.f}"/>${fz?'<path d="M30 30l12 14-6 8 10 10M88 28l-8 16 8 6M60 96l-6 10" stroke="#5f656b" stroke-width="2" fill="none"/>':''}</svg>`;},
+mira:()=>`<svg viewBox="0 0 120 120"><circle cx="20" cy="60" r="15" fill="#6d4423"/><circle cx="20" cy="60" r="8" fill="#e7b98f"/><circle cx="100" cy="60" r="15" fill="#6d4423"/><circle cx="100" cy="60" r="8" fill="#e7b98f"/><circle cx="60" cy="60" r="42" fill="#6d4423"/><path d="M60 30C82 30 89 50 84 62C93 72 88 98 60 100C32 98 27 72 36 62C31 50 38 30 60 30Z" fill="#e7b98f"/><circle cx="48" cy="56" r="6" fill="#2a160a"/><circle cx="72" cy="56" r="6" fill="#2a160a"/><circle cx="50" cy="54" r="2" fill="#fff"/><circle cx="74" cy="54" r="2" fill="#fff"/><circle cx="56" cy="72" r="2" fill="#5a3418"/><circle cx="64" cy="72" r="2" fill="#5a3418"/><path d="M48 82q12 10 24 0" stroke="#5a3418" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(78 22)"><circle r="6" cx="0" cy="-6" fill="#f48fb1"/><circle r="6" cx="6" cy="0" fill="#f48fb1"/><circle r="6" cx="0" cy="6" fill="#f48fb1"/><circle r="6" cx="-6" cy="0" fill="#f48fb1"/><circle r="4" fill="#ffd54f"/></g></svg>`,
+firefly:()=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="76" r="38" fill="#fff59d" opacity=".35"/><ellipse cx="36" cy="52" rx="20" ry="12" fill="#bfe6ff" opacity=".8" transform="rotate(-25 36 52)"/><ellipse cx="84" cy="52" rx="20" ry="12" fill="#bfe6ff" opacity=".8" transform="rotate(25 84 52)"/><ellipse cx="60" cy="80" rx="17" ry="22" fill="#ffee58"/><path d="M45 72h30M44 82h32" stroke="#e0c400" stroke-width="3"/><circle cx="60" cy="48" r="16" fill="#37474f"/><circle cx="54" cy="46" r="5" fill="#fff"/><circle cx="66" cy="46" r="5" fill="#fff"/><circle cx="55" cy="47" r="2.5" fill="#111"/><circle cx="67" cy="47" r="2.5" fill="#111"/><path d="M54 34q-6-14-14-16M66 34q6-14 14-16" stroke="#37474f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 55q6 4 12 0" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+ant:()=>`<svg viewBox="0 0 120 120"><path d="M30 78l-12 18M44 80l-4 20M62 76l6 20M36 70l-18-8M58 68l10-14M78 60l14-14" stroke="#4a2414" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="74" rx="20" ry="16" fill="#5d2e1a"/><ellipse cx="58" cy="70" rx="13" ry="11" fill="#6d3420"/><circle cx="84" cy="56" r="18" fill="#7a3b24"/><circle cx="90" cy="50" r="5" fill="#fff"/><circle cx="91" cy="51" r="2.5" fill="#111"/><path d="M86 40q-2-16 8-24M94 42q8-14 20-16" stroke="#4a2414" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M96 64q-6 5-12 2" stroke="#3a180c" stroke-width="2.5" fill="none"/><path d="M76 40q8-12 22-6" stroke="#3b7d3b" stroke-width="3" fill="none"/><path d="M98 34q14-2 12 14q-12 2-12-14z" fill="#66bb6a"/></svg>`,
+narr:()=>`<svg viewBox="0 0 120 120"><path d="M60 14C96 30 104 74 64 106C24 80 22 34 60 14Z" fill="#66bb6a"/><path d="M60 22V104M60 46l-16-10M60 62l18-12M60 78l-16-8" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+tree:(fade)=>`<svg viewBox="0 0 200 200"><path d="M88 190c4-30 4-60-6-90h36c-10 30-10 60-6 90z" fill="#7b5233"/><path d="M90 120c-20-6-34-18-40-30M110 118c20-6 34-18 42-32" stroke="#7b5233" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="${fade?'#8fa38a':'#43a047'}"><circle cx="100" cy="60" r="46"/><circle cx="56" cy="84" r="32"/><circle cx="146" cy="82" r="32"/></g><g fill="${fade?'#a7b6a3':'#66bb6a'}"><circle cx="86" cy="48" r="22"/><circle cx="126" cy="66" r="20"/><circle cx="58" cy="78" r="14"/></g>${fade?'<g fill="#e3e6e9" opacity=".75"><ellipse cx="60" cy="150" rx="60" ry="14"/><ellipse cx="150" cy="160" rx="50" ry="12"/><ellipse cx="110" cy="40" rx="40" ry="10"/></g>':'<g fill="#ffd54f"><circle cx="70" cy="60" r="5"/><circle cx="120" cy="40" r="5"/><circle cx="150" cy="86" r="5"/><circle cx="100" cy="90" r="5"/></g>'}</svg>`,
+mist:()=>`<svg viewBox="0 0 200 160"><g fill="#cfd5db" opacity=".9"><ellipse cx="60" cy="60" rx="55" ry="22"/><ellipse cx="130" cy="80" rx="65" ry="25"/><ellipse cx="80" cy="110" rx="70" ry="22"/></g><g fill="none" stroke="#aab3bb" stroke-width="4" stroke-linecap="round"><path d="M20 60q20-14 40 0t40 0"/><path d="M80 82q20-14 40 0t40 0"/><path d="M30 112q20-14 40 0t40 0"/></g></svg>`,
+gate:()=>`<svg viewBox="0 0 200 200"><rect x="20" y="170" width="160" height="20" rx="6" fill="#8d8d86"/><circle cx="100" cy="100" r="78" fill="#9e9e96"/><circle cx="100" cy="100" r="56" fill="#1f2d3d"/><path d="M118 62a40 40 0 1 0 0 76a32 32 0 1 1 0-76z" fill="#fff3b0"/><g fill="#7d7d76"><rect x="94" y="16" width="12" height="18" rx="3"/><rect x="94" y="166" width="12" height="10" rx="3"/><rect x="16" y="94" width="18" height="12" rx="3"/><rect x="166" y="94" width="18" height="12" rx="3"/></g></svg>`,
+map:()=>`<svg viewBox="0 0 200 160"><path d="M14 20l54-8 64 10 54-8v130l-54 8-64-10-54 8z" fill="#f3e2b3" stroke="#b98d4b" stroke-width="3"/><path d="M40 120q20-40 50-30t60-50" stroke="#b5552b" stroke-width="4" stroke-dasharray="8 8" fill="none"/><path d="M142 32l14 14m0-14l-14 14" stroke="#c62828" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="120" r="6" fill="#2e7d32"/></svg>`,
+feather:()=>`<svg viewBox="0 0 120 160"><path d="M60 10C96 40 92 110 62 150C30 110 26 40 60 10Z" fill="#8f979e"/><path d="M60 18V156" stroke="#5d646a" stroke-width="4"/><path d="M60 50l-20-12M60 70l22-14M60 92l-24-14M60 112l20-14" stroke="#6f777d" stroke-width="3"/></svg>`,
+tablet:()=>`<svg viewBox="0 0 160 160"><rect x="26" y="14" width="108" height="136" rx="16" fill="#a1a198"/><rect x="36" y="24" width="88" height="116" rx="10" fill="#b9b9b0"/><text x="80" y="78" text-anchor="middle" font-size="34" font-weight="700" fill="#5a5a52">2/5</text><text x="80" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#5a5a52">of 90</text></svg>`,
+foot:()=>`<svg viewBox="0 0 160 160"><g fill="#6d4c33"><path d="M80 140l-6-50 6-6 6 6z"/><path d="M76 88L34 40l8-6 42 48z"/><path d="M84 88l42-48-8-6-42 48z"/><path d="M78 90V22h4v68z"/><circle cx="80" cy="140" r="12"/></g></svg>`,
+shadow:()=>`<svg viewBox="0 0 200 140"><path d="M10 80q50-50 90-10q40-40 90 10q-40-10-70 10l-20 30-20-30q-30-20-70-10z" fill="#37474f" opacity=".85"/><path d="M100 60q16-30 44-34q-10 16-34 40z" fill="#455a64"/><path d="M128 30q16-6 20 4q-10 0-20-4z" fill="#ffca28"/></svg>`,
+board:()=>`<svg viewBox="0 0 160 160"><rect x="10" y="40" width="140" height="90" rx="12" fill="#9e9e96"/><g>${Array.from({length:16},(_,i)=>`<rect x="${30+(i%4)*25}" y="${48+Math.floor(i/4)*18}" width="25" height="18" fill="${(i+Math.floor(i/4))%2?'#6d6d66':'#cfcfc6'}"/>`).join('')}</g><rect x="20" y="130" width="16" height="22" fill="#7d7d76"/><rect x="124" y="130" width="16" height="22" fill="#7d7d76"/></svg>`,
+pond:()=>`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="80" rx="95" ry="50" fill="#4a90c2"/><g fill="#66bb6a"><circle cx="50" cy="70" r="16"/><circle cx="96" cy="96" r="18"/><circle cx="146" cy="68" r="16"/><circle cx="110" cy="52" r="12"/></g><g fill="#2a2a2a"><text x="44" y="77" font-size="18" fill="#fff">7</text><text x="90" y="103" font-size="18" fill="#fff">9</text><text x="140" y="75" font-size="18" fill="#fff">4</text></g></svg>`
+};
+const WHO={sign:'Old Sign',kancil:'Old Kancil',tarsi:'Tarsi the Tarsier',mira:'Mira the Monkey',firefly:'Firefly Lantern-Keeper',ant:'Chief Ant',narr:'Story'};
+function portrait(who){return who==='tarsi'?ART.tarsi(false):(ART[who]?ART[who]():ART.narr());}
+const FEATHER_SVG=`<svg viewBox="0 0 120 160"><path d="M60 10C96 40 92 110 62 150C30 110 26 40 60 10Z" fill="#ffca28" stroke="#c79100" stroke-width="4"/><path d="M60 18V156" stroke="#c79100" stroke-width="5"/></svg>`;
+const BG={river:'linear-gradient(180deg,#1f3550 0%,#2f5d62 55%,#2c5a3c 100%)',forest:'linear-gradient(180deg,#d9f0d3 0%,#9fd39a 100%)',night:'linear-gradient(180deg,#141d36 0%,#24384a 60%,#203d2f 100%)',stone:'linear-gradient(180deg,#ece7da 0%,#c9c1ad 100%)',pond:'linear-gradient(180deg,#d4f1f4 0%,#8fd0b9 100%)',gate:'linear-gradient(180deg,#25304a 0%,#3a4a5e 100%)'};
+
+/* ========== UI BITS ========== */
+let SCREEN='',IN_PUZZLE=false,PZ=null;
+function toast(m,ms){const old=$('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast'+(SCREEN==='world'?' top':'');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2400);}
+function flash(ok,msg,cb){sfx(ok?'good':'bad');const d=document.createElement('div');d.className='flash '+(ok?'ok':'no');d.innerHTML=`<div>${ok?'✨':'💭'}</div><p>${msg}</p>`;document.body.appendChild(d);const t=setTimeout(close,ok?1200:1700);function close(){clearTimeout(t);if(d.parentNode){d.remove();cb&&cb();}}d.onclick=close;}
+function tipBubble(text,who){const d=document.createElement('div');d.className='tipov';d.innerHTML=`<div class="dlg"><div class="portrait">${portrait(who||'kancil')}</div><div class="bubble"><div class="who">${WHO[who||'kancil']}</div><div class="txt">${text}</div><div class="small" style="margin-top:6px">Tap to close</div></div></div>`;d.onclick=()=>d.remove();document.body.appendChild(d);}
+function featherHTML(id,pos){if(!G||G.progress.treasures[id])return '';return `<button class="feather" data-feather="${id}" style="${pos}" aria-label="feather">${FEATHER_SVG}</button>`;}
+function bindFeathers(){$$('[data-feather]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.feather;if(G.progress.treasures[id])return;G.progress.treasures[id]=true;save();sfx('sparkle');b.remove();const n=['f1','f2','f3'].filter(k=>G.progress.treasures[k]).length;toast(`🪶 Golden Feather found! (${n}/3)`);});}
+function numpad(el,o){let v='';const max=o.max||4;const render=()=>{el.innerHTML=`<div class="npd-display">${v?esc(v):'<span class="ph">'+(o.ph||'?')+'</span>'}</div><div class="npd">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}${o.slash?'<button data-k="/">/</button>':'<button data-k="C" class="k-alt">C</button>'}<button data-k="0">0</button><button data-k="B" class="k-alt">⌫</button></div><button class="btn primary npd-ok">${o.label||'Check ✓'}</button>`;$$('[data-k]',el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='B')v=v.slice(0,-1);else if(k==='C')v='';else if(k==='/'){if(v&&!v.includes('/'))v+='/';}else if(v.replace('/','').length<max)v+=k;sfx('tap');render();});$('.npd-ok',el).onclick=()=>{if(!v)return;const cur=v;o.onSubmit(cur,()=>{v='';render();});};};render();}
+function updateClock(){const c=$('#clock');if(!c||!G||G.device!=='kid')return;const left=Math.max(0,limitSecs()-G.daily.secs);c.textContent='⏱ '+Math.ceil(left/60)+' min';}
+function confirm2(btn,fn){if(btn.dataset.arm){fn();return;}btn.dataset.arm='1';const t=btn.textContent;btn.textContent='Tap again to confirm';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.textContent=t;}},4000);}
+function logA(skill,item,ok){G.log=G.log||[];G.log.push({d:today(),s:skill,i:item,o:ok?1:0});if(G.log.length>3000)G.log=G.log.slice(-3000);save();}
+
+/* ========== DAILY / TIME ========== */
+function ensureDaily(){const t=today();if(!G.daily||G.daily.date!==t){if(G.daily&&G.daily.date){G.hist=G.hist||{};G.hist[G.daily.date]=G.daily.secs;}G.daily={date:t,ok:false,secs:0,extra:0,warned:false,up:false};save();return true;}return false;}
+function todayDuties(){return G.settings.duties.filter(d=>d.t&&(!d.school||isSchoolDay()));}
+function limitSecs(){return (G.settings.minutes+G.daily.extra)*60;}
+let tickN=0;
+setInterval(()=>{
+  if(!G||G.device!=='kid')return;
+  if(ensureDaily()&&!['setup','parent'].includes(SCREEN)){showTitle();return;}
+  if(document.visibilityState!=='visible'||!G.daily.ok)return;
+  if(['setup','duties','rest','parent','title','code'].includes(SCREEN))return;
+  G.daily.secs++;tickN++;if(tickN%10===0)save();
+  const left=limitSecs()-G.daily.secs;
+  if(left===300&&!G.daily.warned){G.daily.warned=true;toast('⏳ 5 minutes left today, Ranger!',3500);}
+  if(left<=0){
+    if(!IN_PUZZLE||left<=-180){save();IN_PUZZLE=false;showRest();return;}
+    if(!G.daily.up){G.daily.up=true;toast("⏳ Time's up! Finish this puzzle, then rest.",4000);}
+  }
+  updateClock();
+},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save();});
+
+/* ========== SETUP ========== */
+function boot(){
+  if(!G){showSetup();return;}
+  if(G.device==='parent'){showParentPhone();return;}
+  ensureDaily();showTitle();
+}
+function showSetup(){
+  SCREEN='setup';
+  let mode=null,role=null;
+  const render=()=>{
+    app.innerHTML=`<div class="screen title" style="text-align:left">
+      <h1 class="center">🌳 Guardians of Nusantara</h1><div class="sub center">GROWN-UP SETUP</div>
+      ${STORAGE_OK?'':'<div class="warn">⚠️ This browser is not letting the game save. Progress may be lost. Try opening the file in Chrome.</div>'}
+      <div class="card"><b>Whose phone is this?</b>
+        <div class="rolecards" style="margin-top:8px">
+          <button class="rolecard ${mode==='kid'?'on':''}" data-m="kid"><div class="e">🧒</div><b>A child's phone</b>This phone plays the game.</button>
+          <button class="rolecard ${mode==='parent'?'on':''}" data-m="parent"><div class="e">🧑</div><b>Parent's phone</b>Shows the daily grown-up codes.</button>
+        </div></div>
+      ${mode?`<div class="card">
+        <label>Family secret word</label>
+        <input type="password" id="sec" placeholder="Only grown-ups know this" autocomplete="off">
+        <label>Type it again</label>
+        <input type="password" id="sec2" autocomplete="off">
+        <div class="small">Use the SAME secret word on every phone. Kids must not know it. It makes the daily codes.</div>
+      </div>`:''}
+      ${mode==='kid'?`<div class="card"><b>Which Ranger plays on this phone?</b>
+        <div class="rolecards" style="margin-top:8px">
+          <button class="rolecard ${role==='nav'?'on':''}" data-r="nav"><div class="e">🧭</div><b>Navigator</b>Older Ranger: fractions, maps, chess strategy.</button>
+          <button class="rolecard ${role==='swift'?'on':''}" data-r="swift"><div class="e">⚡</div><b>Swift</b>Younger Ranger: quick counting, multiplication, knight hops.</button>
+        </div>
+        <label style="display:block;margin-top:10px">Ranger name</label><input type="text" id="nm" maxlength="14" placeholder="Name shown in the story">
+        <label>Play time per day</label><select id="mins"><option value="30">30 minutes</option><option value="40" selected>40 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select>
+        <div class="small">Ranger Duties (homework, chores, bath, tidy up) can be edited later in Grown-up mode.</div>
+      </div>`:''}
+      ${mode?'<button class="btn primary" id="go">Save and start</button>':''}
+    </div>`;
+    $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
+    $$('[data-r]').forEach(b=>b.onclick=()=>{const s=$('#sec').value,s2=$('#sec2').value,n=$('#nm').value,m=$('#mins').value;role=b.dataset.r;render();$('#sec').value=s;$('#sec2').value=s2;$('#nm').value=n;$('#mins').value=m;});
+    const go=$('#go');if(go)go.onclick=()=>{
+      const s=$('#sec').value.trim();
+      if(norm(s).length<4){toast('Secret word needs at least 4 letters.');return;}
+      if(norm(s)!==norm($('#sec2').value)){toast('The two secret words do not match.');return;}
+      if(mode==='parent'){G={v:1,device:'parent',secret:s};save();showParentPhone();return;}
+      const nm=$('#nm').value.trim();
+      if(!role){toast('Choose Navigator or Swift.');return;}
+      if(!nm){toast('Type the Ranger name.');return;}
+      G={v:1,device:'kid',secret:s,role,name:nm,sound:true,settings:{minutes:+$('#mins').value,duties:DEFAULT_DUTIES.map(d=>({...d}))},progress:{intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false},log:[],hist:{},daily:null,lockUntil:0};
+      ensureDaily();save();showTitle();
+    };
+  };
+  render();
+}
+function showParentPhone(){
+  SCREEN='parentphone';
+  const render=()=>{
+    const d=new Date();const ds=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    app.innerHTML=`<div class="screen title"><h1>🧑 Grown-up Codes</h1><div class="sub">${esc(ds)}</div>
+      <div class="card"><b>Ranger Duties code</b><div class="small">Type this on your child's phone AFTER you have checked their duties.</div><div class="codebig">${dayCode(G.secret,'duty')}</div></div>
+      <div class="card"><b>Grown-up settings code</b><div class="small">Opens Grown-up mode (settings, report, extra time). Keep this one private.</div><div class="codebig" style="font-size:40px">${dayCode(G.secret,'parent')}</div></div>
+      <p class="small">Codes change at midnight. Don't type codes where the kids can watch.</p>
+      <button class="btn ghost" id="rs">Change secret word / reset this phone</button></div>`;
+    $('#rs').onclick=e=>confirm2(e.currentTarget,()=>{G=null;sset('state',null);showSetup();});
+  };
+  render();clearInterval(window.__pp);window.__pp=setInterval(()=>{if(SCREEN==='parentphone')render();},30000);
+}
+function codeEntry(title,purpose,onOk,onCancel,note){
+  const prev=SCREEN;SCREEN='code';
+  const locked=()=>Date.now()<(G.lockUntil||0);
+  app.innerHTML=`<div class="screen title" style="text-align:left"><div class="pz-top"><button class="iconbtn" id="cx">‹</button><div class="pz-title" style="color:#fff"><b>${title}</b><span>${note||'A grown-up types the code from their phone.'}</span></div></div><div class="card" id="np"></div></div>`;
+  $('#cx').onclick=()=>{SCREEN=prev;onCancel();};
+  let wrong=0;
+  numpad($('#np'),{max:4,label:'Unlock 🔓',ph:'• • • •',onSubmit:(v,clr)=>{
+    if(locked()){toast('Too many tries. Wait a minute.');clr();return;}
+    if(v===dayCode(G.secret,purpose)){sfx('good');onOk();}
+    else{wrong++;sfx('bad');$('#np').classList.add('shake');setTimeout(()=>$('#np')&&$('#np').classList.remove('shake'),400);clr();if(wrong>=3){G.lockUntil=Date.now()+60000;save();toast('Too many tries. Wait a minute.');wrong=0;}}
+  }});
+}
+
+/* ========== TITLE / DUTIES / REST ========== */
+function showTitle(){
+  SCREEN='title';IN_PUZZLE=false;
+  app.innerHTML=`<div class="screen title">
+    <button class="iconbtn topright" id="snd">${G.sound===false?'🔇':'🔊'}</button>
+    <div style="position:relative">${ART.tree(!G.progress.tarsi)}</div>
+    <h1>Guardians of Nusantara</h1><div class="sub">THE GREY MIST</div>
+    <p style="margin:6px 0 14px">Ranger <b>${esc(G.name)}</b> · ${isNav()?'🧭 Navigator':'⚡ Swift'}</p>
+    ${STORAGE_OK?'':'<div class="warn">⚠️ Saving is not working in this browser. Progress may be lost.</div>'}
+    <button class="btn primary" id="play">▶ Play</button>
+    <button class="btn" id="jr">📖 Ranger Journal</button>
+    ${G.avatar?'<button class="btn" id="avb">👕 My Ranger</button>':''}
+    <button class="btn ghost" id="gu">🔒 Grown-ups</button>
+  </div>`;
+  $('.title svg').classList.add('hero');
+  $('#play').onclick=()=>{sfx('tap');play();};
+  $('#jr').onclick=()=>showJournal(showTitle);
+  if($('#avb'))$('#avb').onclick=()=>showAvatar(showTitle);
+  $('#gu').onclick=()=>codeEntry('Grown-up mode','parent',showParent,showTitle);
+  $('#snd').onclick=()=>{G.sound=G.sound===false;save();showTitle();};
+  bindFeathers();
+}
+function play(){
+  ensureDaily();
+  if(!G.daily.ok){if(todayDuties().length===0){G.daily.ok=true;save();}else{showDuties();return;}}
+  if(G.daily.secs>=limitSecs()){showRest();return;}
+  if(!G.progress.intro){showIntro();return;}
+  if(!G.avatar){showAvatar(showWorld);return;}
+  showWorld();
+}
+function showDuties(){
+  SCREEN='duties';
+  const list=todayDuties();const on=new Set();
+  const render=()=>{
+    app.innerHTML=`<div class="screen title" style="text-align:left"><div class="pz-top"><button class="iconbtn" id="bk">‹</button><div class="pz-title" style="color:#fff"><b>Ranger Duties</b><span>A good Ranger takes care of home first.</span></div></div>
+      <div class="dlg" style="margin:14px 0"><div class="portrait">${ART.kancil()}</div><div class="bubble"><div class="who">Old Kancil</div>Before we head into the forest, ${esc(G.name)}… have you done your Ranger Duties today?</div></div>
+      ${list.map((d,i)=>`<button class="dut ${on.has(i)?'on':''}" data-i="${i}"><span class="bx">${on.has(i)?'✓':''}</span>${esc(d.t)}</button>`).join('')}
+      <button class="btn primary" id="ask" ${on.size===list.length?'':'style="opacity:.5"'}>Ask a grown-up to check ✓</button>
+      <p class="small">Not done yet? Go do it, then come back. The forest will wait!</p></div>`;
+    $('#bk').onclick=showTitle;
+    $$('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);sfx('tap');render();});
+    $('#ask').onclick=()=>{if(on.size!==list.length){toast('Tick every duty first.');return;}codeEntry('Grown-up check','duty',()=>{G.daily.ok=true;save();toast('✅ Duties checked. Have fun, Ranger!');play();},showDuties,'Grown-up: check the duties, then type today\'s Duties code.');};
+  };
+  render();
+}
+function showRest(){
+  SCREEN='rest';IN_PUZZLE=false;save();
+  app.innerHTML=`<div class="screen story" style="background:${BG.night}"><div class="scene">${ART.tree(!G.progress.tarsi)}</div>
+    <div class="dlg"><div class="portrait">${ART.kancil()}</div><div class="bubble"><div class="who">Old Kancil</div>Great work today, ${esc(G.name)}! Even Rangers need to rest. Your progress is saved. The forest will be waiting tomorrow.</div></div>
+    <button class="btn primary" id="hm">Back to title</button><button class="btn ghost" id="ex">🔒 Grown-up: add 15 minutes</button></div>`;
+  $('#hm').onclick=showTitle;
+  $('#ex').onclick=()=>codeEntry('Add 15 minutes','parent',()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showMap();},showRest);
+}
+
+/* ========== STORY ========== */
+function story(lines,done,bg){
+  SCREEN='story';let i=0;
+  const render=()=>{
+    const L=lines[i];const who=L.who||'narr';
+    const art=L.art?(typeof L.art==='function'?L.art():L.art):portrait(who);
+    app.innerHTML=`<div class="screen story" style="background:${bg||BG.river}"><div class="scene" ${L.cls?`class="scene ${L.cls}"`:''}>${art}</div>
+      <div class="dlg"><div class="portrait">${portrait(who)}</div><div class="bubble"><div class="who">${WHO[who]}</div><div class="txt">${fill(L.text)}</div></div></div>
+      <div class="storynav"><button class="btn skip">Skip</button><button class="btn primary next">${i<lines.length-1?'Next ▸':'Continue ▸'}</button></div></div>`;
+    if(L.cls)$('.scene').className='scene '+L.cls;
+    $('.next').onclick=()=>{sfx('tap');i++;i<lines.length?render():done();};
+    $('.skip').onclick=()=>done();
+  };
+  render();
+}
+function showIntro(){
+  const role=isNav()?
+    [{who:'kancil',text:'{name}, you are the <b>Navigator</b>. You read maps, share things fairly, and plan every move like a chess master.'}]:
+    [{who:'kancil',text:'{name}, you are the <b>Swift</b>. Your mind counts faster than a kingfisher dives, and you hop like a chess knight.'}];
+  story([
+    {who:'narr',art:()=>ART.tree(false),text:'Deep in the forests of Nusantara stands the Great Tree. Its roots keep every forest, river and mountain alive.'},
+    {who:'narr',art:()=>ART.tree(false),text:'Twelve Guardian Animals watch over it. Each Guardian has a special gift.'},
+    {who:'narr',art:ART.mist,text:'But last night, a Grey Mist crept in. One by one, the Guardians turned to stone… and the Great Tree began to fade.'},
+    {who:'kancil',text:'Rangers! I am Old Kancil. I am too slow to chase the Mist now… but you two are not.'},
+    {who:'kancil',text:'You are the <b>Young Rangers</b>. Free all twelve Guardians, and the Great Tree will bloom again. That is your mission.'},
+    ...role,
+    {who:'kancil',text:'You and your partner will find <b>different clues</b>. Only when you put them together can you open the Moon Gate.'},
+    {who:'tarsi',art:()=>ART.tarsi(true),text:'Our first Guardian is <b>Tarsi the Tarsier</b>, frozen somewhere along the Whispering River. Go, Rangers!'}
+  ],()=>{G.progress.intro=true;save();if(!G.avatar)showAvatar(showWorld);else showWorld();});
+}
+
+/* ========== MAP ========== */
+const NODES={
+  nav:[{id:'n1',ic:'🐒',lb:'Monkey Market',x:22,y:84,run:()=>pFruit()},{id:'n2',ic:'🗺️',lb:'Torn Map',x:72,y:68,run:()=>pMap()},{id:'n3',ic:'♟️',lb:'Stone Chess Table',x:27,y:48,run:()=>pChess1()}],
+  swift:[{id:'s1',ic:'✨',lb:'Firefly Trail',x:22,y:84,run:()=>pFirefly()},{id:'s2',ic:'🪷',lb:'Lily Pad Pond',x:72,y:68,run:()=>pLily()},{id:'s3',ic:'🐜',lb:'Ant Highway',x:27,y:48,run:()=>pAnts()}]
+};
+const OPT=[{id:'riddle',ic:'🗿',lb:'Riddle Stone',x:83,y:89,need:null,run:()=>pRiddle()},{id:'twin',ic:'🪨',lb:'Twin Stone',x:13,y:65,need:0,run:()=>pTwin()},{id:'shrine',ic:'🏛️',lb:'Chess Shrine',x:80,y:43,need:1,run:()=>pShrine()}];
+function soloDone(){return NODES[G.role].every(n=>G.progress.done[n.id]);}
+function showMap(){showWorld();}
+
+/* ========== PUZZLE SHELL ========== */
+function startPuzzle(id){PZ={id,hints:0,mist:0,t0:Date.now()};IN_PUZZLE=true;}
+function pzMiss(skill,item){if(PZ)PZ.mist++;logA(skill,item,false);}
+function finishPuzzle(force){IN_PUZZLE=false;let s=3;if(PZ.hints>=1)s--;if(PZ.hints>=4||PZ.mist>=4)s--;s=Math.max(1,s);if(force!=null)s=force;const p=G.progress.done[PZ.id];G.progress.done[PZ.id]={stars:Math.max(s,p?p.stars:0)};save();return s;}
+function shell(title,sub,body,o){
+  o=o||{};SCREEN='puzzle';
+  app.innerHTML=`<div class="screen pz ${o.cls||''}" style="${o.bg?'background:'+o.bg:''}"><div class="pz-top"><button class="iconbtn back">‹</button><div class="pz-title"><b>${title}</b><span>${sub||''}</span></div><div class="clock" id="clock"></div></div><div class="pz-body">${body}</div>${o.hints?'<div class="pz-foot"><button class="btn ghost tip">💡 Kancil\'s Tip</button></div>':''}</div>`;
+  $('.back').onclick=()=>{IN_PUZZLE=false;(o.onBack||showMap)();};
+  if(o.hints){let used=0;$('.tip').onclick=()=>{const hs=o.hints();if(used>=hs.length){tipBubble("That's all my tips for this one. Take your time — you can do it!");return;}const h=hs[used];used++;if(PZ)PZ.hints++;if(typeof h==='object'){h.fx&&h.fx();tipBubble(h.t);}else tipBubble(h);};}
+  updateClock();bindFeathers();
+}
+function reward(stars,title,next){
+  SCREEN='reward';sfx('win');
+  app.innerHTML=`<div class="screen story" style="background:${BG.river}"><div class="scene" style="flex-direction:column"><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h2 style="color:#fff">${title} complete!</h2><p style="color:#f2d27a;font-weight:700">${stars===3?'Perfect, Ranger!':stars===2?'Great work!':'You did it! Replay later for more stars.'}</p></div><button class="btn primary" id="nx">Continue ▸</button></div>`;
+  $('#nx').onclick=next;
+}
+
+/* ========== NAVIGATOR PUZZLES ========== */
+function pFruit(){
+  startPuzzle('n1');
+  const R=[
+    {f:'🥭',n:12,q:`Mira gets ${fracH(1,3)} of the 12 mangoes. How many mangoes does Mira get?`,a:4,it:'1/3 of 12',h:['1/3 means: split into 3 equal groups.','Tap the mangoes to make 3 equal groups. How many are in each group?','12 split into 3 equal groups is 4 in each group.']},
+    {f:'🍊',n:20,q:`The big monkey family gets ${fracH(3,4)} of the 20 oranges. How many oranges is that?`,a:15,it:'3/4 of 20',h:['First find 1/4: split 20 into 4 equal groups.','1/4 of 20 is 5. You need 3 of those groups.','3 groups of 5 is 15.']},
+    {f:'🍌',n:18,q:`Mira gets ${fracH(2,9)} of the 18 bananas. Bima gets ${fracH(1,3)}. How many bananas are left for the baby monkeys?`,a:8,it:'18 − 2/9 − 1/3',h:['Start with Mira: 1/9 of 18 is 2. So 2/9 is two of those.','Mira gets 4. Now find 1/3 of 18 for Bima.','Mira 4, Bima 6. Then 18 − 4 − 6 = ?']}
+  ];
+  let r=0;
+  const round=()=>{const Q=R[r];
+    shell('Monkey Market',`Round ${r+1} of 3`,`<div class="q card">${Q.q}</div><div class="fruits">${Array.from({length:Q.n},(_,i)=>`<button class="fruit" data-i="${i}">${Q.f}</button>`).join('')}</div><p class="small center" style="margin:2px">Tap fruits to mark them while you think.</p><div id="np"></div>`,{hints:()=>Q.h,bg:BG.forest});
+    $$('.fruit').forEach(b=>b.onclick=()=>{b.classList.toggle('on');sfx('tap');});
+    numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(+v===Q.a){logA('frac',Q.it,true);flash(true,'Fair and square!',()=>{r++;r<R.length?round():done();});}else{pzMiss('frac',Q.it);flash(false,'Hmm, not quite. Try again!');clr();}}});
+  };
+  const done=()=>{const s=finishPuzzle();G.progress.clues.mistNorth=true;save();reward(s,'Monkey Market',()=>story([
+    {who:'mira',text:'Thank you, Ranger! Now everyone has a fair share.'},
+    {who:'mira',art:ART.mist,text:'Before the Mist came, we saw it roll down from the <b>North Hills</b>… toward the old <b>Moon Gate</b>.'},
+    {who:'kancil',text:'The North Hills? Write that in your journal, {name}. Every clue matters.'}],showMap,BG.river));};
+  story([{who:'mira',text:'Ranger! Help! The Mist scared everyone and now we can\'t share our fruit fairly!'},{who:'mira',text:'Can you help us split it up? I\'m very good at eating, but not very good at fractions.'}],round,BG.river);
+}
+function pMap(){
+  startPuzzle('n2');
+  const R=[
+    {k:'order',cards:[[1,2],[1,4],[3,4],[1,8]],bars:true,q:'Put the map pieces in order, <b>smallest to largest</b>.',h:['Look at the green bars. Which piece has the shortest bar?','When the top number is 1, a bigger bottom number means a smaller piece.','Order: 1/8, 1/4, 1/2, 3/4.']},
+    {k:'order',cards:[[2,3],[1,2],[5,6],[1,3]],bars:false,q:'Same again, <b>smallest to largest</b>. This time the bars are hidden!',h:[{t:'I\'ll show you the bars this time. Compare them!',fx:()=>$$('.fbar').forEach(b=>b.style.display='')},'1/3 is less than 1/2. 2/3 is more than 1/2.','5/6 is almost one whole: it\'s the biggest.']},
+    {k:'sel',cards:[[2,4],[3,5],[4,8],[5,10],[3,8],[6,10]],bars:false,ans:['2/4','4/8','5/10'],q:'Tap <b>every</b> piece that is the same size as '+fracH(1,2)+', then press Check.',h:['A fraction is one half when the top number is exactly half of the bottom number.','Half of 4 is 2. Half of 8 is 4. Half of 10 is 5.',{t:'Here are the bars. Which ones reach exactly the middle?',fx:()=>$$('.fbar').forEach(b=>b.style.display='')}]}
+  ];
+  let r=0;
+  const round=()=>{const Q=R[r];let seq=[];const sel=new Set();
+    const cardH=(c,i)=>`<button class="fcard" data-i="${i}">${fracH(c[0],c[1])}<div class="fbar" style="${Q.bars?'':'display:none'}"><div style="width:${c[0]/c[1]*100}%"></div></div></button>`;
+    shell('Torn Map',`Round ${r+1} of 3`,`<div class="q card">${Q.q}</div>${Q.k==='order'?`<div class="slots">${Q.cards.map((_,i)=>`<div class="slot" id="sl${i}"></div>`).join('')}</div>`:''}<div class="fcards ${Q.k==='sel'?'three':''}">${Q.cards.map(cardH).join('')}</div>${Q.k==='order'?'<button class="btn ghost" id="un">↺ Start again</button>':'<button class="btn primary" id="ck">Check ✓</button>'}`,{hints:()=>Q.h,bg:BG.forest});
+    const val=c=>c[0]/c[1];
+    if(Q.k==='order'){
+      const draw=()=>{Q.cards.forEach((c,i)=>{$('#sl'+i).innerHTML=seq[i]!=null?fracH(...Q.cards[seq[i]]):'';});$$('.fcard').forEach(b=>b.classList.toggle('used',seq.includes(+b.dataset.i)));};
+      $$('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(seq.includes(i))return;seq.push(i);sfx('tap');draw();
+        if(seq.length===Q.cards.length){const ok=seq.every((x,j)=>j===0||val(Q.cards[seq[j-1]])<val(Q.cards[x]));
+          if(ok){logA('frac','order '+Q.cards.map(c=>c.join('/')).join(','),true);flash(true,'The pieces fit!',()=>{r++;r<R.length?round():done();});}
+          else{pzMiss('frac','order '+Q.cards.map(c=>c.join('/')).join(','));flash(false,'Not in order yet. Try again!');seq=[];draw();}}});
+      $('#un').onclick=()=>{seq=[];draw();};
+    }else{
+      $$('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on');sfx('tap');});
+      $('#ck').onclick=()=>{const got=[...sel].map(i=>Q.cards[i].join('/')).sort().join();if(got===Q.ans.slice().sort().join()){logA('frac','equal to 1/2',true);flash(true,'All the halves found!',()=>{r++;r<R.length?round():done();});}else{pzMiss('frac','equal to 1/2');flash(false,sel.size<3?'There are more halves hiding!':'One of those is not a half. Check again!');}};
+    }
+  };
+  const done=()=>{const s=finishPuzzle();G.progress.clues.mapGate=true;save();reward(s,'Torn Map',()=>story([
+    {who:'narr',art:ART.map,text:'The pieces fit together! The map shows a path to the <b>Moon Gate</b>…'},
+    {who:'narr',art:()=>ART.tarsi(true),text:'…and in front of the gate, a small stone shape with huge round eyes. <b>Tarsi!</b>'}],showMap,BG.river));};
+  story([{who:'narr',art:ART.map,text:'Pieces of an old map are scattered along the riverbank. Each piece has a fraction on it.'},{who:'kancil',text:'Put the pieces in the right order, {name}, and the map will show us the way.'}],round,BG.river);
+}
+function chessUI(el,fen,legal,onMove){
+  const GLY={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+  const parse=f=>f.split('/').map(row=>{const r=[];for(const ch of row){if(/\d/.test(ch))for(let i=0;i<+ch;i++)r.push(null);else r.push(ch);}return r;});
+  const idx=s=>({c:s.charCodeAt(0)-97,r:8-(+s[1])});
+  let B=parse(fen),sel=null,L=legal,last=null,busy=false;
+  const render=()=>{let h='<div class="board">';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const s=String.fromCharCode(97+c)+(8-r);const p=B[r][c];const dk=(r+c)%2===1;const tg=sel&&L.includes(sel+s);const ls=last&&(last.slice(0,2)===s||last.slice(2,4)===s);h+=`<button class="sq ${dk?'d':'l'} ${sel===s?'sel':''} ${tg?'tgt':''} ${ls?'last':''}" data-s="${s}">${p?`<span class="pc ${p===p.toUpperCase()?'w':'b'}">${GLY[p.toLowerCase()]}︎</span>`:''}${c===0?`<i class="rk">${8-r}</i>`:''}${r===7?`<i class="fl">${String.fromCharCode(97+c)}</i>`:''}</button>`;}el.innerHTML=h+'</div>';$$('.sq',el).forEach(b=>b.onclick=()=>tap(b.dataset.s));};
+  const tap=s=>{if(busy)return;const {r,c}=idx(s);const p=B[r][c];if(sel&&L.includes(sel+s)){const u=sel+s;sel=null;onMove(u);return;}if(p&&p===p.toUpperCase()){sel=s;sfx('tap');}else if(sel){sel=null;toast("That piece can't move there.");}render();};
+  render();
+  return{move(u){const f=idx(u.slice(0,2)),t=idx(u.slice(2,4));B[t.r][t.c]=B[f.r][f.c];B[f.r][f.c]=null;last=u;sel=null;render();},setLegal(l){L=l;},reset(){B=parse(fen);L=legal;last=null;sel=null;busy=false;render();},busy(v){busy=v;}};
+}
+function mate1(P,title,sub,onWin,hints,id){
+  shell(title,sub,`<div class="q card">White to move. <b>Checkmate in one move!</b> Tap a white piece, then tap where it goes.</div><div id="cb"></div>`,{hints:()=>hints,bg:BG.stone});
+  const ui=chessUI($('#cb'),P.fen,P.legal,u=>{ui.move(u);ui.busy(true);
+    if(P.mates.includes(u)){logA('chess',id,true);setTimeout(()=>flash(true,'Checkmate!',onWin),350);}
+    else{pzMiss('chess',id);setTimeout(()=>{flash(false,'Not checkmate — the black king can escape. Try again!');ui.reset();},700);}});
+}
+function mate2(P,title,sub,onWin,hints,id){
+  shell(title,sub,`<div class="q card" id="msg">White to move. <b>Checkmate in TWO moves!</b> Black will answer your first move.</div><div id="cb"></div>`,{hints:()=>hints,bg:BG.stone});
+  let stage=0,mates=[];
+  const ui=chessUI($('#cb'),P.fen,P.legal,u=>{ui.move(u);ui.busy(true);
+    if(stage===0){
+      if(P.keys[u]){const rep=Object.keys(P.keys[u])[0];setTimeout(()=>{ui.move(rep);mates=P.keys[u][rep].mates;ui.setLegal(P.keys[u][rep].legal);stage=1;ui.busy(false);$('#msg').innerHTML='Black answered (yellow squares). <b>Now finish it: checkmate in one!</b>';},800);}
+      else{pzMiss('chess',id);setTimeout(()=>{flash(false,'Black can escape after that. Try a different first move!');ui.reset();},800);}
+    }else{
+      if(mates.includes(u)){logA('chess',id,true);setTimeout(()=>flash(true,'Checkmate in two! Brilliant!',onWin),350);}
+      else{pzMiss('chess',id);setTimeout(()=>{flash(false,'So close! Start again from the beginning.');stage=0;ui.reset();$('#msg').innerHTML='White to move. <b>Checkmate in TWO moves!</b>';},800);}
+    }});
+}
+function pChess1(){
+  startPuzzle('n3');
+  story([{who:'narr',art:ART.board,text:'On the path north stands a stone table with a chessboard carved into it. Words are scratched on the side:'},{who:'narr',art:ART.board,text:'<i>"Checkmate in one move, and the way will open."</i>'}],()=>{
+    mate1(CHESS.nav_m1,'Stone Chess Table','Mate in 1',()=>{const s=finishPuzzle();G.progress.clues.feather=true;G.progress.clues.codeA=true;save();reward(s,'Stone Chess Table',()=>story([
+      {who:'narr',art:ART.feather,text:'The stone table slides open. Inside is a <b>huge grey feather</b>… and a carved stone tablet.'},
+      {who:'kancil',text:'A grey feather this big? No bird in this forest is that large… except one. Keep it safe, {name}.'},
+      {who:'narr',art:ART.tablet,text:'The tablet says: <b>"The FIRST half of the Moon Gate code is 2/5 of 90."</b> It is saved in your journal.'},
+      {who:'kancil',text:'Your partner will find the other half. When you both have your clues, open the Moon Gate together!'}],showMap,BG.river));},
+      ['Look for a check that the black king cannot escape.','The black king is stuck in the corner, boxed in by his own pieces.','What happens if your knight jumps to f7?'],'mate1 smothered');
+  },BG.river);
+}
+
+/* ========== SWIFT PUZZLES ========== */
+function pFirefly(){
+  startPuzzle('s1');
+  const R=rng(Date.now()%100000);const facts=[];const seen=new Set();
+  while(facts.length<10){const a=3+Math.floor(R()*7),b=2+Math.floor(R()*8);const k=Math.min(a,b)+'x'+Math.max(a,b);if(seen.has(k))continue;seen.add(k);facts.push([a,b]);}
+  let i=0,t0=0;
+  const draw=()=>{const [a,b]=facts[i];const c=a*b;const ds=new Set();[a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,c+10,c-10,c+2].forEach(x=>{if(x>0&&x!==c)ds.add(x);});const ch=shuffle([c,...shuffle([...ds],R).slice(0,3)],R);
+    shell('Firefly Trail',`Lantern ${i+1} of 10`,`<div class="lanterns">${facts.map((_,j)=>`<div class="lantern ${j<i?'lit':''}"></div>`).join('')}</div><div class="bigq">${a} × ${b}</div><div class="choices">${ch.map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div><p class="small center" id="tm" style="color:#fff">Bonus star if you light all lanterns in 90 seconds!</p>`,{cls:'night',bg:BG.night,hints:()=>[`Count by ${b}s, ${a} times.`,`Break it up: ${a} × ${b} = ${a} × ${b-1} + ${a}.`,`${a} × ${b-1} = ${a*(b-1)}. Now add ${a}.`]});
+    $$('[data-v]').forEach(btn=>btn.onclick=()=>{if(+btn.dataset.v===c){logA('mult',Math.min(a,b)+'×'+Math.max(a,b),true);sfx('good');i++;if(i<facts.length)draw();else done();}else{pzMiss('mult',Math.min(a,b)+'×'+Math.max(a,b));sfx('bad');btn.style.opacity='.3';btn.disabled=true;}});
+  };
+  const done=()=>{const secs=(Date.now()-t0)/1000;let s=PZ.mist<=1?3:PZ.mist<=3?2:1;if(secs>90&&s===3)s=2;if(PZ.hints>=2)s=Math.min(s,2);s=finishPuzzle(s);G.progress.clues.tarsiTaken=true;save();reward(s,'Firefly Trail',()=>story([
+    {who:'firefly',text:`All ten lanterns are glowing! ${secs<=90?'And super fast!':''} The trail is bright again!`},
+    {who:'firefly',art:()=>ART.tarsi(true),text:'Last night we saw <b>Tarsi carried away in the Mist</b>, toward the Moon Gate.'},
+    {who:'kancil',text:'So Tarsi was taken to the Moon Gate. Well done, {name}. Follow the trail!'}],showMap,BG.night));};
+  story([{who:'firefly',text:'Bzzz! The Grey Mist blew out all our lanterns! It\'s too dark to see the trail.'},{who:'firefly',text:'Each right answer lights a lantern. Quick, Swift Ranger!'}],()=>{t0=Date.now();draw();},BG.night);
+}
+function grid5(el,o){let h='<div class="g5">';for(let r=5;r>=1;r--)for(let c=0;c<5;c++){const s='abcde'[c]+r;const ct=o.cell(s);h+=`<button class="c5 ${o.cls(s)}" data-s="${s}">${ct===''?`<span class="cc">${s}</span>`:ct+`<i class="lab">${s}</i>`}</button>`;}el.innerHTML=h+'</div>';$$('.c5',el).forEach(b=>b.onclick=()=>o.tap(b.dataset.s));}
+function kn(a,b){const dx=Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),dy=Math.abs(+a[1]-+b[1]);return(dx===1&&dy===2)||(dx===2&&dy===1);}
+function pLily(){
+  startPuzzle('s2');
+  const R=[
+    {op:'+',t:20,pads:LILY1,q:'Hop like a chess knight from the flower (a1) to Tarsi\'s tree (e5). The numbers you land on must <b>add up to exactly 20</b>.',h:['From a1, a knight can hop to b3 or c2.','Big numbers get you to 20 in fewer hops. Don\'t go over!','Try b3 (7), then a5 (9)… how much more do you need?']},
+    {op:'×',t:36,pads:LILY2,q:'The frogs changed the rules! <b>Multiply</b> the numbers you land on. Reach the tree with exactly <b>36</b>.',h:['36 = 3 × 3 × 4. Look for a 3, another 3, and a 4.','Every hop multiplies. If your number can\'t grow into 36, you splash!','Try c2 (3), then b4 (3), then d3 (4), then the tree.']}
+  ];
+  let r=0;
+  const round=()=>{const Q=R[r];let cur='a1',val=Q.op==='+'?0:1,trail=['a1'];
+    shell('Lily Pad Pond',`Round ${r+1} of 2`,`<div class="q card">${Q.q}</div><div class="total">${Q.op==='+'?'Total':'Product'}: <b id="tot">${val}</b> <span class="small">/ target ${Q.t}</span></div><div id="g"></div><button class="btn ghost" id="rs">↺ Back to the start</button>`,{hints:()=>Q.h,bg:BG.pond});
+    const draw=()=>grid5($('#g'),{cls:s=>[s===cur?'cur':'',s!==cur&&trail.includes(s)?'trail':'',kn(cur,s)?'can':'',s==='e5'?'goal':'pad'].join(' '),cell:s=>s===cur?'<span class="kn">♞︎</span>':(s==='e5'?'🌳':(s==='a1'?'🌸':Q.pads[s])),tap:s=>{if(s===cur)return;if(!kn(cur,s)){toast('Knights hop in an L: 2 squares one way, 1 square the other.');return;}hop(s);}});
+    const reset=()=>{cur='a1';val=Q.op==='+'?0:1;trail=['a1'];$('#tot').textContent=val;draw();};
+    const hop=s=>{sfx('tap');const n=(s==='a1'||s==='e5')?null:Q.pads[s];if(n!=null)val=Q.op==='+'?val+n:val*n;cur=s;trail.push(s);$('#tot').textContent=val;
+      if(s==='e5'){if(val===Q.t){logA('knight',Q.op+Q.t,true);draw();flash(true,'You reached the tree!',()=>{r++;r<R.length?round():done();});}else{pzMiss('knight',Q.op+Q.t);flash(false,`Your ${Q.op==='+'?'total':'product'} is ${val}, not ${Q.t}. Splash! Back to the start.`);reset();}return;}
+      if((Q.op==='+'&&val>Q.t)||(Q.op==='×'&&Q.t%val!==0)){pzMiss('knight',Q.op+Q.t);flash(false,Q.op==='+'?`${val} is more than ${Q.t}! Splash!`:`From ${val} you can never multiply your way to ${Q.t}. Splash!`);reset();return;}
+      draw();};
+    $('#rs').onclick=reset;draw();
+  };
+  const done=()=>{const s=finishPuzzle();G.progress.clues.footprints=true;save();reward(s,'Lily Pad Pond',()=>story([
+    {who:'narr',art:ART.foot,text:'On the far side of the pond you find <b>giant footprints</b>… like a bird\'s, but as big as your hand!'},
+    {who:'kancil',text:'A bird with feet that big? Hmm. Keep your eyes open, {name}.'}],showMap,BG.river));};
+  story([{who:'narr',art:ART.pond,text:'To cross the pond, you must hop from lily pad to lily pad — exactly like a chess knight.'},{who:'kancil',text:'But careful! The pads have numbers. Get the numbers right, or… splash!'}],round,BG.river);
+}
+function pAnts(){
+  startPuzzle('s3');
+  const R=[
+    {k:'rows',cols:6,t:48,q:'48 ants want to march in rows of <b>6</b>. How many rows do they need? Use − and + to build the rows.',it:'48÷6',h:['Count by 6s until you reach 48.','6, 12, 18, 24, 30, 36, 42, 48… how many 6s was that?','? × 6 = 48. You know 8 × 6!']},
+    {k:'num',rows:7,cols:9,q:'The Ant Queen sends <b>7 rows of 9 ants</b>. How many ants is that?',it:'7×9',h:['That\'s 7 × 9.','9 × 7 is the same as 10 × 7, minus one 7.','70 − 7 = ?']},
+    {k:'cols',rows:6,t:42,q:'42 ants stand in <b>6 equal rows</b>. How many ants are in each row? Build it!',it:'42÷6',h:['6 × ? = 42.','Count by 6s: 6, 12, 18, 24, 30, 36, 42…','6 × 7 = 42.']}
+  ];
+  let r=0;
+  const grid=(rows,cols)=>`<div class="antgrid" style="grid-template-columns:repeat(${cols},auto)">${'<span>🐜</span>'.repeat(rows*cols)}</div>`;
+  const round=()=>{const Q=R[r];let rows=Q.rows||1,cols=Q.cols||1;
+    const body=()=>Q.k==='num'?`<div class="q card">${Q.q}</div>${grid(Q.rows,Q.cols)}<div id="np"></div>`:`<div class="q card">${Q.q}</div><div class="stepper">${Q.k==='rows'?'Rows':'Ants per row'}: <button id="mn">−</button><span id="sv" style="min-width:30px;text-align:center">${Q.k==='rows'?rows:cols}</span><button id="pl">+</button></div><div class="eq" id="eq"></div><div id="ag"></div><button class="btn primary" id="ck">March! ✓</button>`;
+    shell('Ant Highway',`Round ${r+1} of 3`,body(),{hints:()=>Q.h,bg:BG.forest});
+    if(Q.k==='num'){numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(+v===63){logA('mult','7×9',true);flash(true,'Perfect rows!',()=>{r++;round();});}else{pzMiss('mult','7×9');flash(false,'Count again, Ranger!');clr();}}});return;}
+    const upd=()=>{$('#sv').textContent=Q.k==='rows'?rows:cols;$('#eq').textContent=`${rows} rows × ${cols} ants = ${rows*cols} ants (need ${Q.t})`;$('#ag').innerHTML=grid(rows,cols);};
+    $('#mn').onclick=()=>{if(Q.k==='rows'){if(rows>1)rows--;}else{if(cols>1)cols--;}sfx('tap');upd();};
+    $('#pl').onclick=()=>{if(Q.k==='rows'){if(rows<12)rows++;}else{if(cols<12)cols++;}sfx('tap');upd();};
+    $('#ck').onclick=()=>{if(rows*cols===Q.t){logA('mult',Q.it,true);flash(true,'Perfect rows!',()=>{r++;r<R.length?round():done();});}else{pzMiss('mult',Q.it);flash(false,rows*cols<Q.t?'Some ants are left without a place!':'Too many places — some are empty!');}};
+    upd();
+  };
+  const done=()=>{const s=finishPuzzle();G.progress.clues.shadow=true;G.progress.clues.codeB=true;save();reward(s,'Ant Highway',()=>story([
+    {who:'ant',text:'Hup-two! Perfect rows! You have earned our secret, Ranger.'},
+    {who:'ant',art:ART.shadow,text:'Last night a <b>huge shadow with a horn on its beak</b> flew over the Moon Gate. And it made a sound… a very <b>sad</b> sound.'},
+    {who:'ant',art:ART.gate,text:'We also found this carving: <b>"The SECOND half of the Moon Gate code is the number of ants in 8 rows of 9."</b>'},
+    {who:'kancil',text:'Your partner will find the first half. When you both have your clues, open the Moon Gate together!'}],showMap,BG.river));};
+  story([{who:'ant',text:'Halt! This is the Ant Highway! We march in perfect rows.'},{who:'ant',text:'The Mist mixed us all up. Help us line up, and we\'ll tell you a secret.'}],round,BG.river);
+}
+
+/* ========== SIDE QUESTS (treasures, never needed for the main path) ========== */
+function treasureWin(id,name,emoji){G.progress.treasures[id]=true;save();sfx('win');
+  app.innerHTML=`<div class="screen story" style="background:${BG.river}"><div class="scene" style="flex-direction:column"><div style="font-size:90px">${emoji}</div><h2 style="color:#fff">Secret treasure found!</h2><p style="color:#f2d27a;font-weight:700;font-size:20px">${name}</p><p class="small" style="color:#fff">Saved in your Ranger Journal.</p></div><button class="btn primary" id="nx">Back to the map ▸</button></div>`;$('#nx').onclick=showMap;}
+function pRiddle(){
+  startPuzzle('riddle');
+  const nav=isNav();
+  const Q=nav?{q:'The stone rumbles: <i>"What fraction of an hour is <b>20 minutes</b>? Answer in simplest form."</i>',h:['An hour has 60 minutes.','How many 20s fit into 60?','60 ÷ 20 = 3, so 20 minutes is 1 part out of 3.']}:{q:'The stone rumbles: <i>"I am between 40 and 50. I am in the <b>6 times table</b> AND the <b>8 times table</b>. What am I?"</i>',h:['List the 8 times table between 40 and 50.','8 × 5 = 40, 8 × 6 = 48. Which one is also in the 6 times table?','6 × 8 = 48!']};
+  shell('Riddle Stone','Secret side quest',`<div class="dlg" style="margin:10px 0"><div class="portrait" style="font-size:44px;display:flex;align-items:center;justify-content:center">🗿</div><div class="bubble"><div class="who">Riddle Stone</div>${Q.q}</div></div><div id="np"></div>${nav?'<p class="small center">Use the / key to write a fraction, like 3/4.</p>':''}`,{hints:()=>Q.h,bg:BG.stone});
+  numpad($('#np'),{max:4,slash:nav,onSubmit:(v,clr)=>{
+    if(nav){const p=v.split('/');if(p.length!==2||!+p[1]){flash(false,'Write it like a fraction: top / bottom.');clr();return;}const a=+p[0],b=+p[1];if(a*3===b){if(a===1){logA('frac','20 min of hour',true);IN_PUZZLE=false;flash(true,'The stone opens!',()=>treasureWin('riddle','Riddle Pearl','🔮'));}else{flash(false,'That\'s the right size! Now simplify it.');clr();}}else{pzMiss('frac','20 min of hour');flash(false,'The stone does not move. Think again!');clr();}}
+    else{if(+v===48){logA('mult','6&8 table',true);IN_PUZZLE=false;flash(true,'The stone opens!',()=>treasureWin('riddle','Riddle Pearl','🔮'));}else{pzMiss('mult','6&8 table');flash(false,'The stone does not move. Think again!');clr();}}
+  }});
+}
+function pShrine(){
+  startPuzzle('shrine');
+  const win=()=>{IN_PUZZLE=false;treasureWin('shrine','Crystal Pawn','💠');};
+  if(isNav())mate2(CHESS.shrine_m2,'Chess Shrine','Secret side quest · Mate in 2',win,['Sometimes you must give away your best piece!','What if your queen goes to g8 with check? Who can take her?','After the rook takes on g8, the king is trapped by his own pieces. Which knight jump finishes it?'],'mate2 philidor');
+  else mate1(CHESS.swift_m1,'Chess Shrine','Secret side quest · Mate in 1',win,['Look at h7. Who is guarding that square for White?','Your knight on g5 is already attacking h7.','Your queen can take on h7 — and the knight protects her!'],'mate1 queen h7');
+}
+function pTwin(){
+  startPuzzle('twin');
+  const SY=['🌙','⭐','🍃','💧','🔥','🌸'],ANS=['🌙','⭐','🍃','💧'];
+  const mine=isNav()?'🌙 ⭐ ▢ ▢':'▢ ▢ 🍃 💧';let seq=[];
+  const render=()=>{shell('Twin Stone','Secret side quest',`<div class="q card">An old stone is carved with four symbols, but half of the carving is worn away. Your half reads:<div style="font-size:34px;text-align:center;margin:8px 0;letter-spacing:6px">${mine}</div>The other half is carved on <b>your partner's</b> stone. Ask them, then enter all four symbols in order!</div><div class="slots">${[0,1,2,3].map(i=>`<div class="slot" style="font-size:30px">${seq[i]||''}</div>`).join('')}</div><div class="syms">${SY.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div><button class="btn ghost" id="cl">↺ Clear</button>`,{hints:()=>['Your partner has a Twin Stone too. Tell each other what you see!','Your half and your partner\'s half make 4 symbols together.'],bg:BG.stone});
+    $$('[data-s]').forEach(b=>b.onclick=()=>{if(seq.length>=4)return;seq.push(b.dataset.s);sfx('tap');if(seq.length===4){if(seq.join()===ANS.join()){logA('logic','twin stone',true);IN_PUZZLE=false;flash(true,'The two halves glow!',()=>treasureWin('twin','Silver Leaf','🍂'));return;}pzMiss('logic','twin stone');flash(false,'The stone stays dark. Check with your partner!');seq=[];}render();});
+    $('#cl').onclick=()=>{seq=[];render();};
+  };render();
+}
+
+/* ========== TEAM MISSION: MOON GATE ========== */
+function checkDigit(seed){const s=String(seed);return (+s[0]*3+ +s[1]*7+ +s[2]*9)%10;}
+function bridgeParams(seed){const R=rng(seed*7+1);const o=[[12,3,4],[12,2,3],[16,3,4],[20,3,5],[20,2,5],[24,5,6],[24,3,8],[18,2,3],[15,4,5],[21,5,7]][Math.floor(R()*10)];const v=3+Math.floor(R()*7);const planks=o[0]*o[1]/o[2];return{G:o[0],p:o[1],q:o[2],v,planks,vines:planks*v};}
+function pGate(){
+  const C=G.progress.coop;
+  if(G.progress.done.coop){story([{who:'tarsi',text:'Hello again, {name}! The Moon Gate is open. Thank you for freeing me!'}],showMap,BG.gate);return;}
+  if(C.seed==null||C.step===0){gateSync();return;}
+  [null,gateBridge,gateStones,gateLock][C.step]();
+}
+function gateSync(){
+  startPuzzle('coop');const C=G.progress.coop;
+  const intro='<div class="q card"><b>TEAM MISSION.</b> Sit together! Your two phones show <b>different halves</b> of each puzzle. Read your screen out loud and talk to each other.</div>';
+  if(isNav()){
+    if(C.seed==null){C.seed=100+Math.floor(Math.random()*900);save();}
+    const code=String(C.seed)+checkDigit(C.seed);
+    shell('Moon Gate','Team mission · Start',`${intro}<div class="card center">Tell the Swift this <b>Mission Code</b>:<div class="codebig">${code}</div></div><button class="btn primary" id="go">The Swift typed it ▸</button><button class="btn ghost" id="nw">Make a new code</button>`,{cls:'night',bg:BG.gate});
+    $('#go').onclick=()=>{C.step=1;save();gateBridge();};
+    $('#nw').onclick=()=>{C.seed=null;save();gateSync();};
+  }else{
+    shell('Moon Gate','Team mission · Start',`${intro}<div class="card"><b>Ask the Navigator for the Mission Code</b> and type it here:<div id="np"></div></div>`,{cls:'night',bg:BG.gate});
+    numpad($('#np'),{max:4,label:'Start mission ▸',onSubmit:(v,clr)=>{if(v.length===4&&+v[3]===checkDigit(v.slice(0,3))&&+v.slice(0,3)>=100){C.seed=+v.slice(0,3);C.step=1;save();sfx('good');gateBridge();}else{flash(false,'That code doesn\'t work. Check it with the Navigator!');clr();}}});
+  }
+}
+function gateBridge(){
+  startPuzzle('coop');const C=G.progress.coop;const P=bridgeParams(C.seed);let part=0;
+  const next=()=>{C.step=2;save();flash(true,'The bridge is fixed!',gateStones);};
+  const render=()=>{
+    if(isNav()){
+      const txt=part===0?`The old bridge has <b>${P.G} gaps</b>. Your map says only ${fracH(P.p,P.q)} of the gaps are broken. <b>How many planks</b> do you need?`:`Tell the Swift: <b>"We need ${P.planks} planks!"</b><br><br>The Swift will work out the vines. <b>Type the number of vines</b> the Swift tells you:`;
+      shell('Moon Gate · Bridge','Team mission 1 of 3',`<div class="q card">🧭 ${txt}</div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>part===0?[`Find 1/${P.q} of ${P.G} first: ${P.G} ÷ ${P.q}.`,`1/${P.q} of ${P.G} is ${P.G/P.q}. You need ${P.p} of those.`]:['Ask the Swift: "How many vines?"','Listen carefully and type their number.']});
+      numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(part===0){if(+v===P.planks){logA('frac',`${P.p}/${P.q} of ${P.G}`,true);flash(true,'Correct! Now tell the Swift.',()=>{part=1;render();});}else{pzMiss('frac',`${P.p}/${P.q} of ${P.G}`);flash(false,'Check your fraction again!');clr();}}else{if(+v===P.vines){next();}else{flash(false,'That doesn\'t match. Ask the Swift to check their answer!');clr();}}}});
+    }else{
+      const txt=part===0?'The Navigator has the map of the broken bridge. <b>Ask the Navigator: "How many planks do we need?"</b> Type their answer:':`Each plank needs <b>${P.v} vines</b> to tie it down. How many vines do you need for <b>${P.planks} planks</b>?`;
+      shell('Moon Gate · Bridge','Team mission 1 of 3',`<div class="q card">⚡ ${txt}</div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>part===0?['The Navigator must work it out first. Ask them!']:[`That's ${P.planks} × ${P.v}.`,`Break it up: ${P.planks} × ${P.v} = ${Math.floor(P.planks/10)*10} × ${P.v} + ${P.planks%10} × ${P.v}.`]});
+      numpad($('#np'),{max:3,onSubmit:(v,clr)=>{if(part===0){if(+v===P.planks){flash(true,'Got it!',()=>{part=1;render();});}else{flash(false,'Hmm, ask the Navigator to check again!');clr();}}else{if(+v===P.vines){logA('mult',`${P.planks}×${P.v}`,true);app.querySelector('.pz-body').innerHTML=`<div class="q card center">⚡ Tell the Navigator: <b style="font-size:26px">"${P.vines} vines!"</b></div><button class="btn primary" id="ok">The Navigator typed it ▸</button>`;$('#ok').onclick=next;}else{pzMiss('mult',`${P.planks}×${P.v}`);flash(false,'Not quite. Try again!');clr();}}}});
+    }
+  };render();
+}
+function gateStones(){
+  startPuzzle('coop');const C=G.progress.coop;const L=STONES[C.seed%STONES.length];const safe=new Set(L.safe);const word=WORDS[C.seed%WORDS.length];
+  const next=()=>{C.step=3;save();flash(true,'Across the river!',gateLock);};
+  if(isNav()){
+    const opts=shuffle([word,...shuffle(WORDS.filter(w=>w!==word)).slice(0,3)]);
+    shell('Moon Gate · Stones','Team mission 2 of 3',`<div class="q card">🧭 Fog hides the stepping stones from the Swift. Only <b>you</b> can see the safe stones (glowing). Plan a <b>knight route</b> from a1 to the tree on e5, and call out each square, like <b>"b3!"</b></div><div id="g"></div><div class="card"><b>When the Swift reaches the tree, they hear a secret word. Tap the word they tell you:</b><div class="row" style="flex-wrap:wrap">${opts.map(w=>`<button class="btn small" data-w="${w}">${w}</button>`).join('')}</div></div>`,{cls:'night',bg:BG.gate,hints:()=>['Knights hop in an L: 2 one way, 1 the other.','Start from the tree and work backwards: which safe stones can reach e5?',`One good route starts with ${L.path[1]}.`]});
+    grid5($('#g'),{cls:s=>s==='e5'?'goal':(s==='a1'?'safe':(safe.has(s)?'safe':'water')),cell:s=>s==='e5'?'🌳':(s==='a1'?'🌸':''),tap:()=>{}});
+    $$('[data-w]').forEach(b=>b.onclick=()=>{if(b.dataset.w===word){logA('team','stones',true);next();}else{flash(false,'That\'s not the word. Ask the Swift again!');}});
+  }else{
+    let cur='a1';
+    shell('Moon Gate · Stones','Team mission 2 of 3',`<div class="q card">⚡ Fog! You can't see which stones are safe. <b>Ask the Navigator where to hop</b>, then tap the square. Hop like a chess knight!</div><div id="g"></div>`,{cls:'night',bg:BG.gate,hints:()=>['Ask the Navigator: "Which square next?"','If you splash, go back and ask again. That\'s OK!']});
+    const draw=()=>grid5($('#g'),{cls:s=>[s===cur?'cur':'',kn(cur,s)?'can':'',s==='e5'?'goal':'fog'].join(' '),cell:s=>s===cur?'<span class="kn">♞︎</span>':(s==='e5'?'🌳':''),tap:s=>{if(s===cur)return;if(!kn(cur,s)){toast('Knights hop in an L-shape!');return;}sfx('tap');
+      if(s==='e5'){logA('team','stones',true);app.querySelector('.pz-body').innerHTML=`<div class="q card center">⚡ You made it! The tree whispers a secret word:<div class="codebig" style="font-size:34px;letter-spacing:3px">${word}</div>Tell the Navigator!</div><button class="btn primary" id="ok">The Navigator tapped it ▸</button>`;$('#ok').onclick=next;return;}
+      if(safe.has(s)||s==='a1'){cur=s;draw();}else{pzMiss('team','stones');flash(false,'Splash! That stone sank. Back to the start — ask the Navigator!');cur='a1';draw();}}});
+    draw();
+  }
+}
+function gateLock(){
+  startPuzzle('coop');
+  const nav=isNav();
+  const clue=nav?'🔢 <b>FIRST two digits:</b> 2/5 of 90':'🔢 <b>LAST two digits:</b> the number of ants in 8 rows of 9';
+  shell('Moon Gate · Lock','Team mission 3 of 3',`<div style="width:120px;margin:0 auto">${ART.gate()}</div><div class="q card">The Moon Gate has a <b>4-digit lock</b>. You have half of the code; your partner has the other half. Solve your half, then put them together!<div class="clue" style="margin-top:8px">${clue}</div></div><div id="np"></div>`,{cls:'night',bg:BG.gate,hints:()=>nav?['First find 1/5 of 90: 90 ÷ 5.','1/5 of 90 is 18, so 2/5 is 36. Now ask the Swift for the last two digits!']:['8 rows of 9 is 8 × 9.','8 × 9 = 72. Now ask the Navigator for the first two digits. Theirs go first!']});
+  numpad($('#np'),{max:4,label:'Unlock the Moon Gate 🌙',onSubmit:(v,clr)=>{if(v===GATE_CODE){logA('team','gate code',true);gateWin();}else{pzMiss('team','gate code');flash(false,v.length<4?'The code has 4 digits.':'The lock won\'t turn. Check both halves together!');clr();}}});
+}
+function gateWin(){
+  const s=finishPuzzle();G.progress.tarsi=true;save();
+  story([
+    {who:'narr',art:ART.gate,text:'Click… click… CLUNK. The Moon Gate swings open, and silver light pours out. The Grey Mist melts away!'},
+    {who:'narr',art:()=>ART.tarsi(true),cls:'thaw',text:'The stone around Tarsi begins to crack…'},
+    {who:'tarsi',art:()=>ART.tarsi(false),text:'I… I can move again! Thank you, Rangers! You make a wonderful team.'},
+    {who:'tarsi',text:'My gift is <b>Night Eyes</b>: I can see things others can\'t. From now on, I\'ll help you spot hidden secrets.'},
+    {who:'tarsi',art:ART.shadow,text:'Before I froze, I saw who brought the Mist: a <b>great grey hornbill</b>. He didn\'t look angry, Rangers. He looked… <b>lonely</b>.'},
+    {who:'kancil',text:'A grey hornbill… I must think about this. Rest well, Rangers. <b>Eleven Guardians</b> are still waiting for you.'},
+    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 1 complete!</b> Tarsi has joined your journal. Chapter 2 is coming soon…'}
+  ],()=>reward(s,'Team Mission',showMap),BG.gate);
+}
+
+/* ========== WORLD: walk around the Whispering River (v0.3) ========== */
+const WMAP=[
+"hhhhhhhhhhhhh",
+"hhhhh#G#hhhhh",
+"h#####C#####h",
+"##F...=..,.##",
+"#.....=..3..#",
+"#.S...=.....#",
+"#..,..=...,.#",
+"##....=....##",
+"~~~~~~B~~~~~~",
+"~~~~~~b~~~~~~",
+"##....=....##",
+"#.P.P.=.....#",
+"#.....=..2..#",
+"#.O.O.=.....#",
+"#..O..=..W..#",
+"#.Y...=....F#",
+"##....=....##",
+"######A######",
+"##....=....##",
+"#.....=..R..#",
+"#..1..=.....#",
+"#.....=...F.#",
+"#..K..=.....#",
+"##.,..=..,.##",
+"###...@...###",
+"hhhhhhhhhhhhh"];
+const WW=13,WH=WMAP.length,STEP_T=0.17;
+const NODE_ART={nav:['mira','map','board'],swift:['firefly','pond','ant']};
+const NODE_NAME={nav:['Mira the Monkey','the Torn Map','the Stone Chess Table'],swift:['the Firefly Lanterns','the Lily Pad Pond','Chief Ant']};
+const SKINS=['#f6d2b5','#e8b48f','#c98e62','#8d5a3b'];
+const SHIRTS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#fdd835'];
+let W=null;
+const IMG={};
+function svgImg(svg){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));return i;}
+function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond'].forEach(k=>IMG[k]=svgImg(ART[k]()));IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.ok=true;}
+function mistOpen(id){const d=G.progress.done,n=NODES[G.role];return id==='A'?!!d[n[0].id]:id==='B'?!!G.progress.boulder:soloDone();}
+function worldBuild(){
+  const base=[],objs=[],boulders=[],plates=[],feathers=[];let start=null,bi=0;const nums=[5,7,4];
+  for(let y=0;y<WH;y++){base.push([]);for(let x=0;x<WW;x++){const c=WMAP[y][x];
+    let b='grass';if(c==='#')b='tree';else if(c==='h'||c==='G')b='hill';else if(c==='~')b='water';else if(c==='b'||c==='B')b='bridge';else if(c==='='||c==='A'||c==='C')b='path';else if(c===',')b='flower';
+    base[y].push(b);
+    if(c==='G')objs.push({k:'gate',x,y,solid:true});
+    if('ABC'.includes(c))objs.push({k:'mist',id:c,x,y});
+    if('123'.includes(c))objs.push({k:'node',i:+c-1,x,y,solid:true});
+    if(c==='S')objs.push({k:'shrine',x,y,solid:true});
+    if(c==='W')objs.push({k:'twin',x,y,solid:true});
+    if(c==='R')objs.push({k:'riddle',x,y,solid:true});
+    if(c==='K')objs.push({k:'kancil',x,y,solid:true});
+    if(c==='Y')objs.push({k:'sign',x,y,solid:true});
+    if(c==='P')plates.push({x,y});
+    if(c==='O')boulders.push({k:'boulder',x,y,sx:x,sy:y,n:nums[bi++]});
+    if(c==='F')feathers.push({x,y});
+    if(c==='@')start={x,y};
+  }}
+  objs.push({k:'tarsi',x:5,y:3,solid:true,show:()=>G.progress.tarsi});
+  feathers.sort((a,b)=>a.y-b.y);['f3','f2','f1'].forEach((id,i)=>feathers[i].id=id);
+  if(G.progress.bpos)G.progress.bpos.forEach((p,i)=>{boulders[i].x=p[0];boulders[i].y=p[1];});
+  return{base,objs,boulders,plates,feathers,start};
+}
+function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];return b==='tree'||b==='hill'||b==='water';}
+function solidAt(x,y){for(const o of W.objs){if(o.x!==x||o.y!==y)continue;if(o.k==='mist'){if(!mistOpen(o.id))return o;}else if(o.solid&&(!o.show||o.show()))return o;}for(const b of W.boulders)if(b.x===x&&b.y===y)return b;return null;}
+function walkable(x,y){return !baseBlocked(x,y)&&!solidAt(x,y);}
+function objective(){
+  const n=NODES[G.role],d=G.progress.done,nm=NODE_NAME[G.role];
+  if(!d[n[0].id])return `Find ${nm[0]} near the start and help them.`;
+  if(!d[n[1].id])return `The Mist has cleared! Go north and find ${nm[1]}.`;
+  if(!G.progress.boulder)return 'Mist is blocking the bridge! Read the old sign, then push two number boulders onto the stone plates.';
+  if(!d[n[2].id])return `Cross the bridge and find ${nm[2]} in the northern woods.`;
+  if(!d.coop)return 'Your clues are ready! Sit with your partner and walk to the Moon Gate at the very top.';
+  return 'Tarsi is free! Look for secret treasures, or wait for Chapter 2.';
+}
+function boulderTarget(){return isNav()?12:11;}
+function signText(){return isNav()?`<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>3/4 of 16</b>. Then the Mist on the bridge will lift."`:`<b>The Old Sign says:</b><br>"Two boulders on the two plates. Together they must weigh <b>(3 × 4) − 1</b>. Then the Mist on the bridge will lift."`;}
+function interact(o){
+  const p=W.p;G.world={x:p.x,y:p.y,dir:p.dir};save();
+  const n=NODES[G.role],d=G.progress.done;
+  switch(o.k){
+    case 'node':{if(o.i>0&&!d[n[o.i-1].id]){toast(`Help ${NODE_NAME[G.role][o.i-1]} first!`);return;}if(o.i===2&&!G.progress.boulder){toast('Clear the Mist on the bridge first.');return;}W.stop();sfx('tap');n[o.i].run();return;}
+    case 'gate':if(!soloDone()){toast('The Moon Gate is sealed. Find your three clues first.');return;}W.stop();sfx('tap');pGate();return;
+    case 'mist':toast(o.id==='A'?`The Mist is too thick! Help ${NODE_NAME[G.role][0]} first.`:o.id==='B'?'A wall of Mist covers the bridge. Maybe the stone plates nearby can clear it…':'Thick Mist hides the Moon Gate. Finish your three places first.',3000);return;
+    case 'shrine':if(G.progress.treasures.shrine){toast('💎 You already found the Crystal Pawn here!');return;}W.stop();pShrine();return;
+    case 'twin':if(G.progress.treasures.twin){toast('💎 You already found the Silver Leaf here!');return;}W.stop();pTwin();return;
+    case 'riddle':if(G.progress.treasures.riddle){toast('💎 You already found the Riddle Pearl here!');return;}W.stop();pRiddle();return;
+    case 'kancil':tipBubble(fill('{name}! '+objective()),'kancil');return;
+    case 'sign':tipBubble(signText(),'sign');return;
+    case 'tarsi':tipBubble('Thank you for freeing me, Rangers! My Night Eyes see eleven more Guardians waiting…','tarsi');return;
+  }
+}
+function checkPlates(){
+  const on=W.boulders.filter(b=>W.plates.some(p=>p.x===b.x&&p.y===b.y));
+  if(on.length<2)return;
+  const sum=on[0].n+on[1].n,t=boulderTarget();
+  if(sum===t){G.progress.boulder=true;G.progress.bpos=W.boulders.map(b=>[b.x,b.y]);logA(isNav()?'frac':'mult',isNav()?'3/4 of 16 (boulders)':'(3×4)−1 (boulders)',true);save();sfx('win');toast('✨ The plates glow! The Mist on the bridge melts away!',3500);W.fade=1;}
+  else{logA(isNav()?'frac':'mult',isNav()?'3/4 of 16 (boulders)':'(3×4)−1 (boulders)',false);sfx('bad');toast(`The plates add up to ${sum}. The Mist doesn't move… Try other boulders!`,3200);}
+}
+function resetBoulders(){if(G.progress.boulder)return;W.boulders.forEach(b=>{b.x=b.sx;b.y=b.sy;b.ax=null;});sfx('tap');toast('Boulders are back where they started.');}
+function tryStep(dx,dy){
+  const p=W.p;p.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';
+  const nx=p.x+dx,ny=p.y+dy;
+  if(baseBlocked(nx,ny))return false;
+  const o=solidAt(nx,ny);
+  if(o){
+    if(o.k==='boulder'){
+      if(G.progress.boulder){toast('The boulders are stuck to the plates now.');return false;}
+      const bx=nx+dx,by=ny+dy;
+      const blocked=baseBlocked(bx,by)||solidAt(bx,by)||W.objs.some(q=>q.k==='mist'&&q.x===bx&&q.y===by)||by<10||by>16;
+      if(blocked){toast('This boulder won\'t move that way.',1500);return false;}
+      o.ax=o.x;o.ay=o.y;o.x=bx;o.y=by;o.at=0;W.pushed=o;sfx('tap');
+      startMove(nx,ny);return true;
+    }
+    W.path=[];interact(o);return false;
+  }
+  startMove(nx,ny);return true;
+}
+function startMove(nx,ny){const p=W.p;p.from={x:p.x,y:p.y};p.x=nx;p.y=ny;p.mt=0;p.moving=true;}
+function arrive(){
+  const p=W.p;p.moving=false;
+  const f=W.feathers.find(f=>f.x===p.x&&f.y===p.y&&!G.progress.treasures[f.id]);
+  if(f){G.progress.treasures[f.id]=true;save();sfx('sparkle');const n=['f1','f2','f3'].filter(k=>G.progress.treasures[k]).length;toast(`🪶 Golden Feather found! (${n}/3)`);}
+  if(W.pushed){const b=W.pushed;W.pushed=null;checkPlates();}
+  if(!W.path.length&&W.goal){const g=W.goal;W.goal=null;const dx=g.x-p.x,dy=g.y-p.y;if(Math.abs(dx)+Math.abs(dy)===1){p.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';const o=solidAt(g.x,g.y);if(o&&o.k!=='boulder')interact(o);}}
+  if(++W.steps%12===0){G.world={x:p.x,y:p.y,dir:p.dir};save();}
+}
+function findPath(tx,ty,adjacent){
+  const p=W.p,key=(x,y)=>y*WW+x,prev=new Map([[key(p.x,p.y),null]]),q=[[p.x,p.y]];
+  const isGoal=(x,y)=>adjacent?Math.abs(x-tx)+Math.abs(y-ty)===1:(x===tx&&y===ty);
+  while(q.length){const [x,y]=q.shift();if(isGoal(x,y)){const path=[];let k=key(x,y);while(prev.get(k)!=null){path.unshift([k%WW,Math.floor(k/WW)]);k=prev.get(k);}return path;}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(!prev.has(k)&&walkable(nx,ny)){prev.set(k,key(x,y));q.push([nx,ny]);}}}
+  return null;
+}
+function tapTile(tx,ty){
+  if(tx<0||ty<0||tx>=WW||ty>=WH)return;
+  const o=solidAt(tx,ty);const p=W.p;
+  if(o){if(Math.abs(tx-p.x)+Math.abs(ty-p.y)===1&&!p.moving){if(o.k==='boulder'){tryStep(tx-p.x,ty-p.y);}else{p.dir=tx>p.x?'right':tx<p.x?'left':ty>p.y?'down':'up';interact(o);}return;}
+    const path=findPath(tx,ty,true);if(path){W.path=path;W.goal=o.k==='boulder'?null:{x:tx,y:ty};}else toast('You can\'t reach that yet.');return;}
+  if(baseBlocked(tx,ty))return;
+  const path=findPath(tx,ty,false);if(path){W.path=path;W.goal=null;W.tapMark={x:tx,y:ty,t:0};}else toast('You can\'t reach that yet.');
+}
+function actionBtn(){const p=W.p;const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[p.dir];const o=solidAt(p.x+v[0],p.y+v[1]);if(o&&o.k!=='boulder')interact(o);else if(o)tryStep(v[0],v[1]);else{const near=W.objs.find(q=>q.solid&&(!q.show||q.show())&&Math.abs(q.x-p.x)+Math.abs(q.y-p.y)===1);if(near)interact(near);else toast('Walk next to someone or something, then tap Talk.',1800);}}
+
+/* ---- drawing ---- */
+function hash(x,y){let h=x*374761393+y*668265263;h=(h^(h>>13))*1274126177;return((h^(h>>16))>>>0)/4294967295;}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();}
+function drawStatic(T,dpr){
+  const cv=document.createElement('canvas');cv.width=WW*T*dpr;cv.height=WH*T*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const b=W.base[y][x],X=x*T,Y=y*T;
+    if(b==='water'||b==='bridge'){c.fillStyle='#4c9fd8';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=T*.04;c.beginPath();const o=hash(x,y)*T*.4;c.arc(X+T*.3+o,Y+T*.4,T*.14,Math.PI*1.1,Math.PI*1.9);c.stroke();}
+    else if(b==='hill'){c.fillStyle='#93a882';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#a9bc97';ell(c,X+T*(.3+hash(x,y)*.4),Y+T*.6,T*.35,T*.18);}
+    else{c.fillStyle=(x+y)%2?'#8fca6d':'#93ce71';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='#76b459';c.lineWidth=T*.035;for(let i=0;i<3;i++){const gx=X+T*hash(x*3+i,y),gy=Y+T*hash(x,y*3+i);c.beginPath();c.moveTo(gx,gy);c.lineTo(gx-T*.04,gy-T*.1);c.moveTo(gx,gy);c.lineTo(gx+T*.04,gy-T*.1);c.stroke();}}
+    if(b==='path'){c.fillStyle='#e8d3a0';const l=x>0&&W.base[y][x-1]==='path',r=x<WW-1&&W.base[y][x+1]==='path';rr(c,X+(l?0:T*.12),Y,T-(l?0:T*.12)-(r?0:T*.12),T+1,T*.12);c.fill();c.fillStyle='#d4bd86';ell(c,X+T*(.25+hash(x,y)*.5),Y+T*(.3+hash(y,x)*.4),T*.05,T*.04);}
+    if(b==='flower'){[['#f48fb1',.25,.3],['#fff176',.7,.55],['#ffffff',.4,.75]].forEach(([col,fx,fy])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,X+T*fx+Math.cos(a)*T*.05,Y+T*fy+Math.sin(a)*T*.05,T*.04,T*.04);}c.fillStyle='#ffb300';ell(c,X+T*fx,Y+T*fy,T*.03,T*.03);});}
+    if(b==='bridge'){c.fillStyle='#a8774a';c.fillRect(X+T*.12,Y,T*.76,T+1);c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=1;i<5;i++){c.beginPath();c.moveTo(X+T*.12,Y+i*T/5);c.lineTo(X+T*.88,Y+i*T/5);c.stroke();}c.fillStyle='#6b4423';c.fillRect(X+T*.08,Y,T*.06,T+1);c.fillRect(X+T*.86,Y,T*.06,T+1);}
+  }
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
+    c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.55,Y+T*.85,T*.42,T*.16);
+    c.fillStyle='#7b5233';rr(c,X+T*.42,Y+T*.5,T*.16,T*.38,T*.05);c.fill();
+    c.fillStyle='#2f7a3a';ell(c,X+T*.5+j,Y+T*.42,T*.46,T*.4);c.fillStyle='#3f8f45';ell(c,X+T*.42+j,Y+T*.34,T*.32,T*.28);c.fillStyle='#5cae5c';ell(c,X+T*.36+j,Y+T*.26,T*.14,T*.11);}
+  return cv;
+}
+function drawAvatar(c,cx,cy,s,av,dir,ph,moving){
+  const sw=moving?Math.sin(ph*Math.PI*2):0,bob=moving?Math.abs(sw)*s*.035:0;cy-=bob;
+  const hairC='#3b2a1a',pants='#3b4a6b';
+  c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,cy+s*.42+bob,s*.24,s*.08);
+  c.fillStyle=pants;rr(c,cx-s*.14,cy+s*.14,s*.11,s*.24+sw*s*.04,s*.04);c.fill();rr(c,cx+s*.03,cy+s*.14,s*.11,s*.24-sw*s*.04,s*.04);c.fill();
+  c.fillStyle='#4e342e';ell(c,cx-s*.085,cy+s*.39+sw*s*.04,s*.07,s*.035);ell(c,cx+s*.085,cy+s*.39-sw*s*.04,s*.07,s*.035);
+  if(av.hair==='long'&&dir!=='down'){c.fillStyle=hairC;const px=dir==='left'?cx+s*.14:dir==='right'?cx-s*.14:cx;ell(c,px,cy-s*.08,s*.08,s*.17);}
+  c.fillStyle=av.shirt;rr(c,cx-s*.2,cy-s*.1,s*.4,s*.3,s*.1);c.fill();
+  c.fillStyle='rgba(255,255,255,.25)';rr(c,cx-s*.14,cy-s*.07,s*.08,s*.2,s*.04);c.fill();
+  c.fillStyle=av.skin;ell(c,cx-s*.22,cy+s*.04+sw*s*.05,s*.06,s*.06);ell(c,cx+s*.22,cy+s*.04-sw*s*.05,s*.06,s*.06);
+  if(dir==='up'){c.fillStyle='#8d6e63';rr(c,cx-s*.13,cy-s*.07,s*.26,s*.22,s*.05);c.fill();}
+  c.fillStyle=av.skin;ell(c,cx,cy-s*.26,s*.19,s*.18);
+  c.fillStyle=hairC;c.beginPath();
+  if(dir==='up'){c.ellipse(cx,cy-s*.27,s*.195,s*.185,0,0,Math.PI*2);c.fill();}
+  else{c.ellipse(cx,cy-s*.32,s*.2,s*.14,0,Math.PI,Math.PI*2);c.fill();
+    if(dir==='left'){ell(c,cx+s*.1,cy-s*.27,s*.11,s*.12);}else if(dir==='right'){ell(c,cx-s*.1,cy-s*.27,s*.11,s*.12);}
+    if(av.hair==='long'){ell(c,cx-s*.17,cy-s*.18,s*.06,s*.14);ell(c,cx+s*.17,cy-s*.18,s*.06,s*.14);}}
+  if(av.hair==='long'&&dir==='up'){ell(c,cx,cy-s*.06,s*.09,s*.16);}
+  if(dir!=='up'){c.fillStyle='#222';const ex=dir==='left'?-s*.07:dir==='right'?s*.07:0;
+    if(dir==='down'){ell(c,cx-s*.07,cy-s*.24,s*.025,s*.032);ell(c,cx+s*.07,cy-s*.24,s*.025,s*.032);c.strokeStyle='#8a4b2f';c.lineWidth=s*.022;c.beginPath();c.arc(cx,cy-s*.18,s*.05,0.2,Math.PI-0.2);c.stroke();c.fillStyle='rgba(255,120,120,.35)';ell(c,cx-s*.12,cy-s*.19,s*.03,s*.02);ell(c,cx+s*.12,cy-s*.19,s*.03,s*.02);}
+    else ell(c,cx+ex,cy-s*.24,s*.025,s*.032);}
+  if(av.hat){c.fillStyle='#6b8e3a';ell(c,cx,cy-s*.38,s*.27,s*.07);c.fillStyle='#7da246';rr(c,cx-s*.14,cy-s*.52,s*.28,s*.15,s*.06);c.fill();c.fillStyle='#4e6b26';c.fillRect(cx-s*.14,cy-s*.42,s*.28,s*.035);}
+}
+function drawWorld(time){
+  const c=W.ctx,T=W.T,p=W.p,vw=W.vw,vh=W.vh;
+  const t=p.moving?Math.min(1,p.mt):1;const px=(p.moving?p.from.x+(p.x-p.from.x)*t:p.x),py=(p.moving?p.from.y+(p.y-p.from.y)*t:p.y);
+  let camX=(px+.5)*T-vw/2,camY=(py+.5)*T-vh/2;camX=Math.max(0,Math.min(WW*T-vw,camX));camY=Math.max(0,Math.min(WH*T-vh,camY));
+  if(WW*T<vw)camX=(WW*T-vw)/2;
+  c.setTransform(W.dpr,0,0,W.dpr,0,0);c.fillStyle='#2f6b3a';c.fillRect(0,0,vw,vh);
+  c.drawImage(W.stat,0,0,W.stat.width,W.stat.height,-camX,-camY,WW*T,WH*T);
+  c.save();c.translate(-camX,-camY);
+  // water shimmer
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=T*.03;
+  for(let y=Math.max(0,Math.floor(camY/T));y<Math.min(WH,Math.ceil((camY+vh)/T));y++)for(let x=0;x<WW;x++){if(W.base[y][x]!=='water')continue;const o=Math.sin(time*1.5+x*1.3+y)*T*.12;c.beginPath();c.moveTo(x*T+T*.2+o,y*T+T*.72);c.lineTo(x*T+T*.5+o,y*T+T*.72);c.stroke();}
+  // plates
+  W.plates.forEach(pl=>{const on=W.boulders.some(b=>b.x===pl.x&&b.y===pl.y);c.fillStyle=G.progress.boulder?'#fff59d':on?'#cfd8dc':'#b0bec5';ell(c,pl.x*T+T/2,pl.y*T+T/2,T*.4,T*.3);c.strokeStyle=G.progress.boulder?'#ffd54f':'#78909c';c.lineWidth=T*.05;c.beginPath();c.ellipse(pl.x*T+T/2,pl.y*T+T/2,T*.4,T*.3,0,0,Math.PI*2);c.stroke();c.fillStyle='#78909c';c.font=`700 ${T*.22}px sans-serif`;c.textAlign='center';c.textBaseline='middle';if(!on)c.fillText('◇',pl.x*T+T/2,pl.y*T+T/2);});
+  if(W.tapMark){W.tapMark.t+=1/60;if(W.tapMark.t>0.6)W.tapMark=null;else{c.strokeStyle=`rgba(255,255,255,${1-W.tapMark.t/0.6})`;c.lineWidth=T*.05;c.beginPath();c.ellipse(W.tapMark.x*T+T/2,W.tapMark.y*T+T*.7,T*.3*(1+W.tapMark.t),T*.14*(1+W.tapMark.t),0,0,Math.PI*2);c.stroke();}}
+  // feathers
+  W.feathers.forEach(f=>{if(G.progress.treasures[f.id])return;const X=f.x*T+T/2,Y=f.y*T+T/2+Math.sin(time*2+f.x)*T*.04;c.save();c.translate(X,Y);c.rotate(-.5);c.fillStyle='#ffca28';ell(c,0,0,T*.09,T*.2);c.strokeStyle='#c79100';c.lineWidth=T*.025;c.beginPath();c.moveTo(0,-T*.2);c.lineTo(0,T*.24);c.stroke();c.restore();const s=(Math.sin(time*3+f.y)+1)/2;if(s>.85){c.fillStyle='#fff';c.font=`${T*.25}px sans-serif`;c.textAlign='center';c.fillText('✦',X+T*.22,Y-T*.2);}});
+  // sprites sorted by y
+  const list=[];
+  W.objs.forEach(o=>{if(o.show&&!o.show())return;if(o.k==='mist'&&mistOpen(o.id))return;list.push(o);});
+  W.boulders.forEach(b=>list.push(b));
+  list.push({k:'player',y:py,x:px});
+  list.sort((a,b)=>a.y-b.y);
+  const near=(o)=>Math.abs(o.x-p.x)+Math.abs(o.y-p.y)<=2;
+  list.forEach(o=>{
+    const X=o.x*T,Y=o.y*T,cx=X+T/2;
+    switch(o.k){
+      case 'player':drawAvatar(c,px*T+T/2,py*T+T/2,T*1.05,G.avatar||{skin:SKINS[1],shirt:SHIRTS[1],hair:'short',hat:true},p.dir,p.moving?(p.mt+p.ph):0,p.moving);break;
+      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);c.fillStyle='#fff';c.font=`800 ${T*.36}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
+      case 'mist':{for(let i=0;i<4;i++){const a=time*.8+i*1.7;c.fillStyle=`rgba(236,240,244,${.75-i*.1})`;ell(c,cx+Math.sin(a)*T*.25,Y+T*.5+Math.cos(a*1.3)*T*.15,T*(.45+i*.08),T*(.32+i*.05));}break;}
+      case 'gate':{c.fillStyle='#8d8d86';ell(c,cx,Y+T*.4,T*.78,T*.78);c.fillStyle='#1f2d3d';ell(c,cx,Y+T*.4,T*.55,T*.55);c.fillStyle='#fff3b0';c.beginPath();c.arc(cx+T*.08,Y+T*.4,T*.34,0,Math.PI*2);c.fill();c.fillStyle='#1f2d3d';c.beginPath();c.arc(cx+T*.22,Y+T*.32,T*.3,0,Math.PI*2);c.fill();if(G.progress.tarsi){c.fillStyle='rgba(255,243,176,.25)';ell(c,cx,Y+T*.4,T*(.9+Math.sin(time*2)*.05),T*(.9+Math.sin(time*2)*.05));}break;}
+      case 'node':{const art=NODE_ART[G.role][o.i];const im=IMG[art];const bob=Math.sin(time*2.2+o.i)*T*.04;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.34,T*.1);if(im&&im.complete)c.drawImage(im,X-T*.1,Y-T*.15+bob,T*1.2,T*1.2);break;}
+      case 'kancil':{const bob=Math.sin(time*1.6)*T*.03;c.fillStyle='rgba(0,0,0,.18)';ell(c,cx,Y+T*.88,T*.3,T*.1);if(IMG.kancil.complete)c.drawImage(IMG.kancil,X-T*.05,Y-T*.1+bob,T*1.1,T*1.1);break;}
+      case 'tarsi':{if(IMG.tarsi.complete)c.drawImage(IMG.tarsi,X,Y-T*.05+Math.sin(time*3)*T*.04,T,T);break;}
+      case 'riddle':case 'twin':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.86,T*.36,T*.1);c.fillStyle='#9e9e96';rr(c,X+T*.16,Y+T*.05,T*.68,T*.82,T*.3);c.fill();c.fillStyle='#b9b9b0';rr(c,X+T*.24,Y+T*.12,T*.3,T*.5,T*.15);c.fill();c.fillStyle='#ffd54f';c.font=`800 ${T*.38}px sans-serif`;c.textAlign='center';c.textBaseline='middle';if(o.k==='riddle')c.fillText('?',cx,Y+T*.48);else{c.strokeStyle='#5f5f58';c.lineWidth=T*.04;c.beginPath();c.moveTo(cx,Y+T*.08);c.lineTo(cx-T*.06,Y+T*.4);c.lineTo(cx+T*.04,Y+T*.6);c.lineTo(cx,Y+T*.86);c.stroke();c.font=`${T*.22}px sans-serif`;c.fillText(isNav()?'🌙':'🍃',cx+(isNav()?-T*.16:T*.16),Y+T*.48);}break;}
+      case 'shrine':{c.fillStyle='rgba(0,0,0,.2)';ell(c,cx,Y+T*.9,T*.42,T*.1);c.fillStyle='#d7ccc8';c.fillRect(X+T*.1,Y+T*.72,T*.8,T*.14);c.fillStyle='#efebe9';c.fillRect(X+T*.2,Y+T*.32,T*.12,T*.42);c.fillRect(X+T*.68,Y+T*.32,T*.12,T*.42);c.fillStyle='#bcaaa4';c.beginPath();c.moveTo(X+T*.04,Y+T*.34);c.lineTo(cx,Y+T*.02);c.lineTo(X+T*.96,Y+T*.34);c.closePath();c.fill();c.fillStyle='#4fc3f7';c.font=`700 ${T*.34}px serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('♟︎',cx,Y+T*.54);break;}
+      case 'sign':{c.fillStyle='#6b4423';c.fillRect(cx-T*.05,Y+T*.4,T*.1,T*.5);c.fillStyle='#a8774a';rr(c,X+T*.1,Y+T*.12,T*.8,T*.38,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=0;i<3;i++){c.beginPath();c.moveTo(X+T*.2,Y+T*(.22+i*.1));c.lineTo(X+T*.8,Y+T*(.22+i*.1));c.stroke();}break;}
+    }
+    // markers
+    if(o.k==='node'){const d=G.progress.done[NODES[G.role][o.i].id];const avail=(o.i===0||G.progress.done[NODES[G.role][o.i-1].id])&&(o.i<2||G.progress.boulder);
+      if(d){c.fillStyle='#4caf6a';ell(c,X+T*.92,Y+T*.02,T*.15,T*.15);c.fillStyle='#fff';c.font=`800 ${T*.2}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('✓',X+T*.92,Y+T*.03);}
+      else if(avail)bang(c,cx,Y-T*.25+Math.sin(time*5)*T*.06,T);}
+    if(o.k==='gate'&&soloDone()&&!G.progress.done.coop)bang(c,cx,Y-T*.5+Math.sin(time*5)*T*.06,T);
+    if((o.k==='riddle'||o.k==='twin'||o.k==='shrine')&&G.progress.treasures[o.k]){c.font=`${T*.3}px sans-serif`;c.textAlign='center';c.fillText('💎',X+T*.85,Y+T*.05);}
+    if(o.k!=='player'&&o.k!=='boulder'&&o.k!=='mist'&&near(o)){const lbl=o.k==='node'?NODES[G.role][o.i].lb:{gate:'Moon Gate',kancil:'Old Kancil',riddle:'Riddle Stone',twin:'Twin Stone',shrine:'Chess Shrine',sign:'Old Sign',tarsi:'Tarsi'}[o.k];if(lbl){c.font=`700 ${Math.max(11,T*.24)}px sans-serif`;const w=c.measureText(lbl).width+T*.24;c.fillStyle='rgba(0,0,0,.55)';rr(c,cx-w/2,Y+T*1.0,w,T*.34,T*.1);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,cx,Y+T*1.17);}}
+  });
+  // fireflies ambience
+  for(let i=0;i<7;i++){const fx=(hash(i,7)*WW*T+Math.sin(time*.5+i)*T*1.5),fy=(hash(7,i)*WH*T+Math.cos(time*.4+i*2)*T);const a=(Math.sin(time*2+i)+1)/2;c.fillStyle=`rgba(255,245,157,${.25+a*.5})`;ell(c,fx,fy,T*.05,T*.05);}
+  c.restore();
+}
+function bang(c,x,y,T){c.fillStyle='#f2b632';ell(c,x,y,T*.17,T*.17);c.fillStyle='#3a2600';c.font=`900 ${T*.24}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('!',x,y+T*.01);}
+
+/* ---- screen ---- */
+function showWorld(){
+  SCREEN='world';IN_PUZZLE=false;loadImgs();
+  if(W&&W.raf)cancelAnimationFrame(W.raf);
+  W=worldBuild();W.path=[];W.goal=null;W.hold=null;W.steps=0;W.tapMark=null;
+  const st=G.world&&!baseBlocked(G.world.x,G.world.y)&&!solidAt(G.world.x,G.world.y)?G.world:{x:W.start.x,y:W.start.y,dir:'up'};
+  W.p={x:st.x,y:st.y,dir:st.dir||'up',moving:false,mt:0,ph:0,from:{x:st.x,y:st.y}};
+  W.stop=()=>{W.path=[];W.goal=null;W.hold=null;};
+  app.innerHTML=`<div class="screen worldscr">
+    <div class="bar"><button class="iconbtn" id="home">⌂</button><div class="who">${esc(G.name)}<span>${isNav()?'🧭 NAVIGATOR':'⚡ SWIFT'} · CHAPTER 1</span></div><div class="clock" id="clock"></div><button class="iconbtn" id="jr">📖</button></div>
+    <div class="goal" id="goal"></div>
+    <div class="cvwrap" id="cvw"><canvas id="cv"></canvas></div>
+    <div class="ctrl"><div class="dpad"><button data-d="up" class="du">▲</button><button data-d="left" class="dl">◀</button><button data-d="right" class="dr">▶</button><button data-d="down" class="dd">▼</button><div class="dc"></div></div>
+      <div class="acts"><button class="abtn" id="ab">Talk</button><button class="rbtn" id="rb">↺ Boulders</button></div></div>
+  </div>`;
+  $('#home').onclick=()=>{W.stop();G.world={x:W.p.x,y:W.p.y,dir:W.p.dir};save();showTitle();};
+  $('#jr').onclick=()=>{W.stop();G.world={x:W.p.x,y:W.p.y,dir:W.p.dir};save();showJournal(showWorld);};
+  $('#ab').onclick=actionBtn;$('#rb').onclick=resetBoulders;
+  $$('[data-d]').forEach(b=>{const d=b.dataset.d;const on=e=>{e.preventDefault();W.path=[];W.goal=null;W.hold=d;b.classList.add('on');};const off=()=>{if(W.hold===d)W.hold=null;b.classList.remove('on');};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off));b.addEventListener('contextmenu',e=>e.preventDefault());});
+  const cv=$('#cv');
+  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const T=W.T;const p=W.p;const t=p.moving?Math.min(1,p.mt):1;const px=p.moving?p.from.x+(p.x-p.from.x)*t:p.x,py=p.moving?p.from.y+(p.y-p.from.y)*t:p.y;let camX=(px+.5)*T-W.vw/2,camY=(py+.5)*T-W.vh/2;camX=Math.max(0,Math.min(WW*T-W.vw,camX));camY=Math.max(0,Math.min(WH*T-W.vh,camY));if(WW*T<W.vw)camX=(WW*T-W.vw)/2;tapTile(Math.floor((e.clientX-r.left+camX)/T),Math.floor((e.clientY-r.top+camY)/T));});
+  sizeWorld();updateClock();
+  W.lt=null;W.raf=requestAnimationFrame(worldFrame);
+}
+function sizeWorld(){
+  const cvw=$('#cvw');if(!cvw)return;const vw=cvw.clientWidth;const T=Math.floor(vw/9);
+  const avail=window.innerHeight-cvw.getBoundingClientRect().top-176;const rows=Math.max(8,Math.min(13,Math.floor(avail/T)));
+  W.T=T;W.vw=vw;W.vh=rows*T;W.dpr=Math.min(2,window.devicePixelRatio||1);
+  const cv=$('#cv');cv.width=vw*W.dpr;cv.height=W.vh*W.dpr;cv.style.width=vw+'px';cv.style.height=W.vh+'px';
+  W.ctx=cv.getContext('2d');W.stat=drawStatic(T,W.dpr);
+}
+window.addEventListener('resize',()=>{if(SCREEN==='world'&&W)sizeWorld();});
+function worldFrame(ts){
+  if(SCREEN!=='world'||!W){if(W)W.raf=null;return;}
+  const dt=W.lt==null?0:Math.min(.05,(ts-W.lt)/1000);W.lt=ts;
+  const p=W.p;
+  if(p.moving){p.mt+=dt/STEP_T;if(p.mt>=1){p.ph=(p.ph+1)%2;arrive();}}
+  if(!p.moving&&SCREEN==='world'){
+    if(W.path.length){const [nx,ny]=W.path.shift();if(!tryStep(nx-p.x,ny-p.y)){W.path=[];}}
+    else if(W.hold){const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[W.hold];tryStep(v[0],v[1]);}
+  }
+  if(SCREEN!=='world'){W.raf=null;return;}
+  const g=$('#goal');const obj='🎯 '+objective();if(g&&g.textContent!==obj)g.textContent=obj;
+  const rb=$('#rb');if(rb){const show=!G.progress.boulder&&p.y>=10&&p.y<=16;rb.style.visibility=show?'visible':'hidden';}
+  drawWorld(ts/1000);
+  W.raf=requestAnimationFrame(worldFrame);
+}
+document.addEventListener('keydown',e=>{if(SCREEN!=='world'||!W)return;const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];if(m){e.preventDefault();W.path=[];W.hold=m;}else if(e.key===' '||e.key==='Enter'){e.preventDefault();actionBtn();}});
+document.addEventListener('keyup',e=>{if(SCREEN!=='world'||!W)return;const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];if(m&&W.hold===m)W.hold=null;});
+
+/* ---- avatar creator ---- */
+function showAvatar(next){
+  SCREEN='avatar';
+  const av=Object.assign({hair:'short',skin:SKINS[1],shirt:SHIRTS[1],hat:true},G.avatar||{});
+  let dir='down',ph=0,raf=null;
+  const render=()=>{
+    app.innerHTML=`<div class="screen title"><h2 style="margin-top:4px">Get ready, Ranger ${esc(G.name)}!</h2><p class="small" style="color:#fff;opacity:.9">Choose how you look in the forest.</p>
+      <div style="background:linear-gradient(#a8dba0,#7fbf6c);border-radius:22px;margin:8px auto;width:190px;height:190px;box-shadow:0 5px 0 rgba(0,0,0,.25)"><canvas id="avc" width="380" height="380" style="width:190px;height:190px"></canvas></div>
+      <div class="row" style="justify-content:center;gap:6px"><button class="btn small" data-turn="left">↺ Turn</button><button class="btn small" data-turn="walk">🚶 Walk</button></div>
+      <div class="card" style="text-align:left">
+        <b>Hair</b><div class="row" style="margin:6px 0 10px">${[['short','Short'],['long','Long']].map(([v,l])=>`<button class="pick ${av.hair===v?'on':''}" data-hair="${v}">${l}</button>`).join('')}</div>
+        <b>Skin</b><div class="row" style="margin:6px 0 10px">${SKINS.map(s=>`<button class="sw ${av.skin===s?'on':''}" data-skin="${s}" style="background:${s}"></button>`).join('')}</div>
+        <b>Shirt</b><div class="row" style="margin:6px 0 10px;flex-wrap:wrap">${SHIRTS.map(s=>`<button class="sw ${av.shirt===s?'on':''}" data-shirt="${s}" style="background:${s}"></button>`).join('')}</div>
+        <b>Ranger hat</b><div class="row" style="margin:6px 0 0">${[[true,'Hat on'],[false,'No hat']].map(([v,l])=>`<button class="pick ${av.hat===v?'on':''}" data-hat="${v}">${l}</button>`).join('')}</div>
+      </div>
+      <button class="btn primary" id="ok">I'm ready! ▸</button></div>`;
+    $$('[data-hair]').forEach(b=>b.onclick=()=>{av.hair=b.dataset.hair;sfx('tap');render();});
+    $$('[data-skin]').forEach(b=>b.onclick=()=>{av.skin=b.dataset.skin;sfx('tap');render();});
+    $$('[data-shirt]').forEach(b=>b.onclick=()=>{av.shirt=b.dataset.shirt;sfx('tap');render();});
+    $$('[data-hat]').forEach(b=>b.onclick=()=>{av.hat=b.dataset.hat==='true';sfx('tap');render();});
+    $$('[data-turn]').forEach(b=>b.onclick=()=>{if(b.dataset.turn==='left'){dir={down:'left',left:'up',up:'right',right:'down'}[dir];}else walking=!walking;sfx('tap');});
+    $('#ok').onclick=()=>{cancelAnimationFrame(raf);G.avatar=av;save();sfx('good');next();};
+  };
+  let walking=false;
+  const loop=ts=>{const cv=$('#avc');if(!cv||SCREEN!=='avatar')return;const c=cv.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,190,190);ph=walking?(ts/1000/STEP_T)%2:0;drawAvatar(c,95,108,150,av,dir,ph,walking);raf=requestAnimationFrame(loop);};
+  render();raf=requestAnimationFrame(loop);
+}
+
+/* ========== JOURNAL ========== */
+function showJournal(back){
+  SCREEN='journal';const T=G.progress.treasures,Cl=G.progress.clues;
+  const items=[['f1','🪶','Golden Feather','Hidden near the start'],['f2','🪶','Golden Feather','Hidden near the river'],['f3','🪶','Golden Feather','Hidden in the northern woods'],['riddle','🔮','Riddle Pearl','A stone that asks questions'],['shrine','💠','Crystal Pawn','A shrine for chess masters'],['twin','🍂','Silver Leaf','Two halves make one']];
+  const clues=isNav()?[['mistNorth','🗺️ The Grey Mist rolled down from the North Hills.'],['mapGate','🗺️ The map shows Tarsi frozen at the Moon Gate.'],['feather','🪶 A huge grey feather — bigger than any forest bird.'],['codeA','🔢 Moon Gate code, FIRST two digits: 2/5 of 90.']]:[['tarsiTaken','✨ The fireflies saw Tarsi carried off toward the Moon Gate.'],['footprints','👣 Giant bird footprints by the pond.'],['shadow','🐜 A huge shadow with a horn on its beak. It sounded sad.'],['codeB','🔢 Moon Gate code, LAST two digits: the ants in 8 rows of 9.']];
+  const n=items.filter(i=>T[i[0]]).length;
+  app.innerHTML=`<div class="screen mapscreen"><div class="bar"><button class="iconbtn" id="bk">‹</button><div class="who">Ranger Journal<span>${esc(G.name)} · ${isNav()?'NAVIGATOR':'SWIFT'}</span></div></div>
+    <h3>💎 Secret treasures · Chapter 1 (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
+    <h3 style="margin-top:14px">🔍 My clues</h3>${clues.filter(c=>Cl[c[0]]).map(c=>`<div class="clue">${c[1]}</div>`).join('')||'<p class="small">No clues yet. Explore the map!</p>'}
+    <h3 style="margin-top:14px">🐾 Guardians freed (${G.progress.tarsi?1:0}/12)</h3><div class="guard">${Array.from({length:12},(_,i)=>i===0&&G.progress.tarsi?`<div style="background:#fdf6e3">${ART.tarsi(false)}</div>`:'<div>?</div>').join('')}</div>
+    ${G.progress.tarsi?'<p class="small">Tarsi the Tarsier — gift: Night Eyes.</p>':''}</div>`;
+  $('#bk').onclick=back;
+}
+
+/* ========== GROWN-UP MODE ========== */
+function showParent(){
+  SCREEN='parent';
+  const by={};(G.log||[]).forEach(e=>{by[e.s]=by[e.s]||{n:0,ok:0};by[e.s].n++;by[e.s].ok+=e.o;});
+  const LBL={mult:'Multiplication',frac:'Fractions',chess:'Chess puzzles',knight:'Knight hops (sums/products)',logic:'Logic & codes',team:'Team mission'};
+  const missed={};(G.log||[]).filter(e=>!e.o&&e.s==='mult').forEach(e=>missed[e.i]=(missed[e.i]||0)+1);
+  const mis=Object.entries(missed).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const fm={};(G.log||[]).filter(e=>!e.o&&e.s==='frac').forEach(e=>fm[e.i]=(fm[e.i]||0)+1);
+  const fmis=Object.entries(fm).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const s=k===G.daily.date?G.daily.secs:((G.hist||{})[k]||0);days.push([d.toLocaleDateString('en-GB',{weekday:'short'}),Math.round(s/60)]);}
+  const D=G.settings.duties;
+  app.innerHTML=`<div class="screen" style="background:#f1ead8"><div class="pz-top"><button class="iconbtn" id="bk">‹</button><div class="pz-title"><b>🔒 Grown-up mode</b><span>${esc(G.name)} · ${isNav()?'Navigator':'Swift'}</span></div></div>
+    <div class="card"><b>Today</b><br>Played ${Math.floor(G.daily.secs/60)} of ${G.settings.minutes+G.daily.extra} minutes · Duties ${G.daily.ok?'✅ checked':'not checked yet'}
+      <div class="row"><button class="btn small" id="p15">+15 min today</button><button class="btn small" id="rd">Undo today's duty check</button></div></div>
+    <div class="card"><b>Learning report</b><table class="rep"><tr><th>Skill</th><th>Tries</th><th>Correct</th></tr>${Object.keys(LBL).filter(k=>by[k]).map(k=>`<tr><td>${LBL[k]}</td><td>${by[k].n}</td><td>${Math.round(by[k].ok/by[k].n*100)}%</td></tr>`).join('')||'<tr><td colspan="3">No answers yet.</td></tr>'}</table>
+      ${mis.length?`<p><b>Times-table facts missed most:</b><br>${mis.map(([k,v])=>`${esc(k)} (${v}×)`).join(' · ')}</p>`:''}
+      ${fmis.length?`<p><b>Fraction questions missed most:</b><br>${fmis.map(([k,v])=>`${esc(k)} (${v}×)`).join(' · ')}</p>`:''}
+      <p><b>Minutes played (7 days):</b><br>${days.map(([d,m])=>`${d} ${m}`).join(' · ')}</p></div>
+    <div class="card"><b>Daily play time</b><select id="mins">${[20,30,40,45,60].map(m=>`<option value="${m}" ${m===G.settings.minutes?'selected':''}>${m} minutes</option>`).join('')}</select>
+      <b>Ranger Duties</b><div class="small">Ticked "school days" = only asked Monday–Friday.</div>
+      <div id="dl">${D.map((d,i)=>`<div class="duted"><input type="text" data-t="${i}" value="${esc(d.t)}" maxlength="40"><label class="sch"><input type="checkbox" data-c="${i}" ${d.school?'checked':''}>school days</label><button class="btn small danger" data-x="${i}">✕</button></div>`).join('')}</div>
+      <button class="btn small" id="add">+ Add duty</button><button class="btn green" id="sv">Save settings</button></div>
+    <div class="card"><b>Profile</b><label style="display:block">Ranger name</label><input type="text" id="nm" value="${esc(G.name)}" maxlength="14">
+      <label>Role on this phone</label><select id="rl"><option value="nav" ${isNav()?'selected':''}>Navigator (older)</option><option value="swift" ${!isNav()?'selected':''}>Swift (younger)</option></select>
+      <div class="small">Changing the role restarts Chapter 1 for this phone.</div><button class="btn green" id="sp">Save profile</button></div>
+    <div class="card"><b>Reset</b><button class="btn ghost" id="rc">Restart Chapter 1 (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
+    <p class="small center">Guardians of Nusantara · prototype v0.3</p></div>`;
+  $('#bk').onclick=showTitle;
+  $('#p15').onclick=()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showParent();};
+  $('#rd').onclick=()=>{G.daily.ok=false;save();toast('Duty check undone');showParent();};
+  const readD=()=>D.map((d,i)=>({t:$(`[data-t="${i}"]`).value.trim(),school:$(`[data-c="${i}"]`).checked}));
+  $$('[data-x]').forEach(b=>b.onclick=()=>{G.settings.duties=readD().filter((_,i)=>i!==+b.dataset.x);save();showParent();});
+  $('#add').onclick=()=>{G.settings.duties=readD();G.settings.duties.push({t:'',school:false});save();showParent();};
+  $('#sv').onclick=()=>{G.settings.minutes=+$('#mins').value;G.settings.duties=readD().filter(d=>d.t);save();toast('Settings saved');showParent();};
+  $('#sp').onclick=()=>{const nm=$('#nm').value.trim();if(nm)G.name=nm;const rl=$('#rl').value;if(rl!==G.role){G.role=rl;G.progress={intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};G.world=null;}save();toast('Profile saved');showParent();};
+  $('#rc').onclick=e=>confirm2(e.currentTarget,()=>{G.progress={intro:false,done:{},clues:{},treasures:{},coop:{seed:null,step:0},tarsi:false};G.world=null;save();toast('Chapter 1 restarted');showParent();});
+  $('#rx').onclick=e=>confirm2(e.currentTarget,()=>{G=null;sset('state',null);showSetup();});
+}
+
+boot();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
