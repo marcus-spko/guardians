@@ -205,6 +205,10 @@ table.rep{width:100%;border-collapse:collapse;font-size:14px}table.rep td,table.
 .spad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.spad button{min-width:48px;height:52px;border-radius:14px;background:#fdf6e3;font-size:24px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);color:#2b2416}
 .clockwrap svg{width:190px;height:190px;display:block;margin:4px auto}
 .c5.ice{background:#d6f0fb;border-radius:12px;box-shadow:inset 0 -4px 0 rgba(79,195,247,.35)}.c5.ice.rockc{background:#cfd8dc}.c5.ice.flag{background:#ffe0b2}.c5.ice.cur{background:#fff3cf}
+.sgrid.fzg{overflow:visible}.sgrid.fzg .sc{overflow:visible}
+.fz{position:absolute;z-index:3;font-size:17px;font-weight:900;font-style:normal;color:#c62828;background:#fff8e1;border:1.5px solid #c62828;border-radius:7px;line-height:16px;min-width:16px;text-align:center;pointer-events:none}
+.fz.h{right:-10px;top:50%;transform:translateY(-50%)}.fz.v{bottom:-10px;left:50%;transform:translateX(-50%)}
+.c5.water{background:#b3e0f2;border-radius:12px;box-shadow:inset 0 -4px 0 rgba(2,136,209,.25)}.c5.water.rockc{background:#cfd8dc}.c5.water.flag{background:#ffe0b2}.c5.water.cur{background:#fff3cf}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .thaw{animation:thaw 2.2s ease forwards}
@@ -904,13 +908,14 @@ const SHIRTS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#fdd835'];
 let W=null;
 const IMG={};
 function svgImg(svg){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));return i;}
-function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond','pip','nuri','nest','bee','statue','gecko','turtle','fireant','crab','hatch','lutung','owl','porcupine','frog'].forEach(k=>IMG[k]=svgImg(ART[k]()));['clam','octopus','fish','seahorse','manta','clown','starfish'].forEach(k=>IMG[k]=svgImg(ART[k]()));['gibbon','loris','kijang','edelweiss','squirrel','pangolin','argus','fowl','snowflake','icerook'].forEach(k=>IMG[k]=svgImg(ART[k]()));['komo','bara','dugong','shark','leopard','eagle'].forEach(k=>{IMG[k]=svgImg(ART[k](false));IMG[k+'F']=svgImg(ART[k](true));});IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.cendra=svgImg(ART.cendra(false));IMG.cendraF=svgImg(ART.cendra(true));IMG.ok=true;}
+function loadImgs(){if(IMG.ok)return;['kancil','mira','firefly','ant','map','board','pond','pip','nuri','nest','bee','statue','gecko','turtle','fireant','crab','hatch','lutung','owl','porcupine','frog'].forEach(k=>IMG[k]=svgImg(ART[k]()));['clam','octopus','fish','seahorse','manta','clown','starfish'].forEach(k=>IMG[k]=svgImg(ART[k]()));['gibbon','loris','kijang','edelweiss','squirrel','pangolin','argus','fowl','snowflake','icerook'].forEach(k=>IMG[k]=svgImg(ART[k]()));['otter','rafflesia','sunbear','pitcher','civet','beardedpig','treefrog','kingfisher','moth','raft'].forEach(k=>IMG[k]=svgImg(ART[k]()));['komo','bara','dugong','shark','leopard','eagle','bekantan','orangutan'].forEach(k=>{IMG[k]=svgImg(ART[k](false));IMG[k+'F']=svgImg(ART[k](true));});IMG.tarsiF=svgImg(ART.tarsi(true));IMG.tarsi=svgImg(ART.tarsi(false));IMG.cendra=svgImg(ART.cendra(false));IMG.cendraF=svgImg(ART.cendra(true));IMG.ok=true;}
 function mistOpen(id){const d=G.progress.done,n=CHP().nodes[G.role];return id==='A'?!!d[n[0].id]:id==='B'?!!G.progress.boulder:soloDone();}
 function worldBuild(){
-  WMAP=CHP().map;WW=WMAP[0].length;WH=WMAP.length;const canopy=CHP().style==='canopy',volc=CHP().style==='volcano',reef=CHP().style==='reef',mtn=CHP().style==='mountain';
+  WMAP=CHP().map;WW=WMAP[0].length;WH=WMAP.length;const canopy=CHP().style==='canopy',volc=CHP().style==='volcano',reef=CHP().style==='reef',mtn=CHP().style==='mountain',jng=CHP().style==='jungle';
   const base=[],objs=[],boulders=[],plates=[],feathers=[];let start=null,bi=0;const nums=[5,7,4,3];
   for(let y=0;y<WH;y++){base.push([]);for(let x=0;x<WW;x++){const c=WMAP[y][x];
-    let b='grass';if(mtn){b='snow';if(c==='~')b='cloud';else if(c==='h'||c==='G')b='cliff';else if(c==='#')b='pine';else if(c==='x')b='mrock';else if(c==='i')b='ice';else if(c==='b')b='mbridge';else if(c===',')b='edel';else if(c==='=')b='mpath';else if('ABC'.includes(c))b=(WMAP[y][x-1]==='~'?'mbridge':'mpath');}
+    let b='grass';if(jng){b='floor';if(c==='~')b='river';else if(c==='h'||c==='G')b='jwall';else if(c==='#')b='jtree';else if(c===',')b='rafflesia';else if(c==='=')b='jpath';else if(c==='b')b='logb';else if('ABC'.includes(c))b=(WMAP[y][x-1]==='~'?'logb':'jpath');else if('jklmnoqu'.includes(c))b='swing';}
+    else if(mtn){b='snow';if(c==='~')b='cloud';else if(c==='h'||c==='G')b='cliff';else if(c==='#')b='pine';else if(c==='x')b='mrock';else if(c==='i')b='ice';else if(c==='b')b='mbridge';else if(c===',')b='edel';else if(c==='=')b='mpath';else if('ABC'.includes(c))b=(WMAP[y][x-1]==='~'?'mbridge':'mpath');}
     else if(reef){b='sand';if(c==='~')b='deep';else if(c==='h'||c==='G')b='reefwall';else if(c==='#')b='coral';else if(c==='b')b='pier';else if(c==='^')b='curN';else if(c==='v')b='curS';else if(c===',')b='weed';else if(c==='=')b='spath';else if('ABC'.includes(c))b=('~ABC^v'.includes(WMAP[y][x-1]||'')?'pier':'spath');}
     else if(volc){b='ash';if(c==='~')b='lavasea';else if(c==='h'||c==='G')b='hill';else if(c==='#')b='rock';else if(c==='b')b='obsidian';else if(c==='L')b='lava';else if(c===',')b='vent';else if(c==='=')b='road';else if('ABC'.includes(c))b=(WMAP[y][x-1]==='~'?'obsidian':'road');}
     else if(canopy){b='deck';if(c==='v'||c==='G')b='void';else if(c==='#')b='foliage';else if(c==='='||'ABC'.includes(c))b='rope';else if(c==='H')b='hidden';else if(c==='o')b='orchid';}
@@ -929,6 +934,7 @@ function worldBuild(){
     if(c==='F')feathers.push({x,y});
     if(c==='@')start={x,y};
   }}
+  SWINGTO={};if(jng){const pos={};for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const c=WMAP[y][x];if('jklmnoqu'.includes(c))(pos[c]=pos[c]||[]).push([x,y]);}Object.values(pos).forEach(v=>{if(v.length===2){SWINGTO[v[0].join(',')]=v[1];SWINGTO[v[1].join(',')]=v[0];}});}
   objs.push({k:'guardian',x:5,y:3,solid:true,show:()=>G.progress.tarsi});
   if(feathers.length){feathers.sort((a,b)=>a.y-b.y);['f3','f2','f1'].forEach((id,i)=>feathers[i].id=id);feathers.forEach(f=>{const sp=featherSpot(f.id);if(sp){f.x=sp[0];f.y=sp[1];}});}
   else ['f1','f2','f3'].forEach(id=>{const sp=featherSpot(id);if(sp)feathers.push({id,x:sp[0],y:sp[1]});});
@@ -936,8 +942,8 @@ function worldBuild(){
   if(G.progress.bpos)G.progress.bpos.forEach((p,i)=>{boulders[i].x=p[0];boulders[i].y=p[1];});
   return{base,objs,boulders,plates,feathers,start,cr:CR};
 }
-function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];if(b==='hidden')return !(G.progress.rev&&G.progress.rev[x+','+y]);if(b==='lava')return IGNORE_LAVA?false:lavaHot();return b==='tree'||b==='hill'||b==='water'||b==='void'||b==='foliage'||b==='lavasea'||b==='rock'||b==='deep'||b==='reefwall'||b==='coral'||b==='cloud'||b==='cliff'||b==='pine'||b==='mrock';}
-let IGNORE_LAVA=false,IGNORE_ICE=false;const ICE_MSG='🧊 The ice is slippery! Walk to the edge, then use the arrow buttons to slide.';
+function baseBlocked(x,y){if(x<0||y<0||x>=WW||y>=WH)return true;const b=W.base[y][x];if(b==='hidden')return !(G.progress.rev&&G.progress.rev[x+','+y]);if(b==='lava')return IGNORE_LAVA?false:lavaHot();return b==='tree'||b==='hill'||b==='water'||b==='void'||b==='foliage'||b==='lavasea'||b==='rock'||b==='deep'||b==='reefwall'||b==='coral'||b==='cloud'||b==='cliff'||b==='pine'||b==='mrock'||b==='river'||b==='jwall'||b==='jtree';}
+let IGNORE_LAVA=false,IGNORE_ICE=false,SWINGTO={};const SWING_MSG='🌿 Rope swing! Walk onto a rope post with the arrow buttons. Posts with the same colour ribbon are connected.';function hazMsg(){return CHP().style==='jungle'?SWING_MSG:ICE_MSG;}const ICE_MSG='🧊 The ice is slippery! Walk to the edge, then use the arrow buttons to slide.';
 function solidAt(x,y){for(const o of W.objs){if(o.x!==x||o.y!==y)continue;if(o.k==='mist'){if(!mistOpen(o.id))return o;}else if(o.solid&&(!o.show||o.show()))return o;}for(const b of W.boulders)if(b.x===x&&b.y===y)return b;return null;}
 function walkable(x,y){return !baseBlocked(x,y)&&!solidAt(x,y);}
 function objective(){return CHP().objective();}
@@ -974,7 +980,7 @@ function tryStep(dx,dy){
     if(o.k==='boulder'){
       if(G.progress.boulder){toast('The boulders are stuck to the plates now.');return false;}
       const bx=nx+dx,by=ny+dy;
-      const blocked=baseBlocked(bx,by)||solidAt(bx,by)||W.objs.some(q=>q.k==='mist'&&q.x===bx&&q.y===by)||by<10||by>16||W.base[by][bx]==='ice';
+      const blocked=baseBlocked(bx,by)||solidAt(bx,by)||W.objs.some(q=>q.k==='mist'&&q.x===bx&&q.y===by)||by<10||by>16||W.base[by][bx]==='ice'||W.base[by][bx]==='swing';
       if(blocked){toast('This boulder won\'t move that way.',1500);return false;}
       o.ax=o.x;o.ay=o.y;o.x=bx;o.y=by;o.at=0;W.pushed=o;sfx('tap');
       startMove(nx,ny);return true;
@@ -987,7 +993,8 @@ function startMove(nx,ny){const p=W.p;p.from={x:p.x,y:p.y};p.slide=W.base[p.y][p
 function arrive(){
   const p=W.p;p.moving=false;if(W.base[p.y][p.x]!=='lava')W.safe={x:p.x,y:p.y};
   {const cb=W.base[p.y][p.x];W.forced=cb==='curN'?[0,-1]:cb==='curS'?[0,1]:null;
-   if(!W.forced&&cb==='ice'&&p.from){const dx=p.x-p.from.x,dy=p.y-p.from.y;if((dx||dy)&&Math.abs(dx)+Math.abs(dy)===1&&walkable(p.x+dx,p.y+dy))W.forced=[dx,dy];}}
+   if(!W.forced&&cb==='ice'&&p.from){const dx=p.x-p.from.x,dy=p.y-p.from.y;if((dx||dy)&&Math.abs(dx)+Math.abs(dy)===1&&walkable(p.x+dx,p.y+dy))W.forced=[dx,dy];}
+   if(cb==='swing'){if(p.swing)p.swing=false;else{const d=SWINGTO[p.x+','+p.y];if(d){W.swingGo=d;W.path=[];W.goal=null;}}}}
   const f=W.feathers.find(f=>f.x===p.x&&f.y===p.y&&!G.progress.treasures[f.id]&&(!CHP().hiddenFeathers||(G.progress.rev&&G.progress.rev[f.id])));
   if(f){G.progress.treasures[f.id]=true;save();sfx('sparkle');const n=['f1','f2','f3'].filter(k=>G.progress.treasures[k]).length;toast(`🪶 Golden Feather found! (${n}/3)`);}
   if(W.pushed){const b=W.pushed;W.pushed=null;checkPlates();}
@@ -998,16 +1005,16 @@ function findPath(tx,ty,adjacent){
   const p=W.p,key=(x,y)=>y*WW+x,prev=new Map([[key(p.x,p.y),null]]),q=[[p.x,p.y]];
   const isGoal=(x,y)=>adjacent?Math.abs(x-tx)+Math.abs(y-ty)===1:(x===tx&&y===ty);
   while(q.length){const [x,y]=q.shift();if(isGoal(x,y)){const path=[];let k=key(x,y);while(prev.get(k)!=null){path.unshift([k%WW,Math.floor(k/WW)]);k=prev.get(k);}return path;}
-    const bt=W.base[y][x];for(const [dx,dy] of (bt==='curN'?[[0,-1]]:bt==='curS'?[[0,1]]:[[1,0],[-1,0],[0,1],[0,-1]])){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(!prev.has(k)&&walkable(nx,ny)&&(IGNORE_ICE||W.base[ny][nx]!=='ice')){prev.set(k,key(x,y));q.push([nx,ny]);}}}
+    const bt=W.base[y][x];for(const [dx,dy] of (bt==='curN'?[[0,-1]]:bt==='curS'?[[0,1]]:[[1,0],[-1,0],[0,1],[0,-1]])){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(!prev.has(k)&&walkable(nx,ny)&&(IGNORE_ICE||(W.base[ny][nx]!=='ice'&&W.base[ny][nx]!=='swing'))){prev.set(k,key(x,y));if(IGNORE_ICE&&W.base[ny][nx]==='swing'&&SWINGTO[nx+','+ny]){const d=SWINGTO[nx+','+ny],k2=key(d[0],d[1]);if(!prev.has(k2)){prev.set(k2,k);q.push(d);}}else q.push([nx,ny]);}}}
   return null;
 }
 function tapTile(tx,ty){
   if(tx<0||ty<0||tx>=WW||ty>=WH)return;
   const o=solidAt(tx,ty);const p=W.p;
   if(o){if(Math.abs(tx-p.x)+Math.abs(ty-p.y)===1&&!p.moving){if(o.k==='boulder'){tryStep(tx-p.x,ty-p.y);}else{p.dir=tx>p.x?'right':tx<p.x?'left':ty>p.y?'down':'up';interact(o);}return;}
-    const path=findPath(tx,ty,true);if(path){W.path=path;W.goal=o.k==='boulder'?null:{x:tx,y:ty};}else{IGNORE_ICE=true;const p3=findPath(tx,ty,true);IGNORE_ICE=false;toast(p3?ICE_MSG:'You can\'t reach that yet.',2600);}return;}
+    const path=findPath(tx,ty,true);if(path){W.path=path;W.goal=o.k==='boulder'?null:{x:tx,y:ty};}else{IGNORE_ICE=true;const p3=findPath(tx,ty,true);IGNORE_ICE=false;toast(p3?hazMsg():'You can\'t reach that yet.',2600);}return;}
   if(baseBlocked(tx,ty)&&W.base[ty][tx]!=='lava')return;
-  let path=findPath(tx,ty,false);if(path){W.path=path;W.goal=null;W.tapMark={x:tx,y:ty,t:0};}else{IGNORE_LAVA=true;const p2=findPath(tx,ty,false);IGNORE_LAVA=false;IGNORE_ICE=true;const p3=findPath(tx,ty,false);IGNORE_ICE=false;if(p3&&!p2){toast(ICE_MSG,2600);return;}toast(p2?'🌋 Wait until the lava cools down (dark crust), then go!':'You can\'t reach that yet.');}
+  let path=findPath(tx,ty,false);if(path){W.path=path;W.goal=null;W.tapMark={x:tx,y:ty,t:0};}else{IGNORE_LAVA=true;const p2=findPath(tx,ty,false);IGNORE_LAVA=false;IGNORE_ICE=true;const p3=findPath(tx,ty,false);IGNORE_ICE=false;if(p3&&!p2){toast(hazMsg(),2600);return;}toast(p2?'🌋 Wait until the lava cools down (dark crust), then go!':'You can\'t reach that yet.');}
 }
 function actionBtn(){const p=W.p;const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[p.dir];const o=solidAt(p.x+v[0],p.y+v[1]);if(o&&o.k!=='boulder')interact(o);else if(o)tryStep(v[0],v[1]);else{const near=W.objs.find(q=>q.solid&&(!q.show||q.show())&&Math.abs(q.x-p.x)+Math.abs(q.y-p.y)===1);if(near)interact(near);else toast('Walk next to someone or something, then tap Talk.',1800);}}
 
@@ -1023,6 +1030,7 @@ function drawStatic(T,dpr){
     if(CHP().style==='volcano'){paintVolcano(c,b,x,y,X,Y,T);continue;}
     if(CHP().style==='reef'){paintReef(c,b,x,y,X,Y,T);continue;}
     if(CHP().style==='mountain'){paintMountain(c,b,x,y,X,Y,T);continue;}
+    if(CHP().style==='jungle'){paintJungle(c,b,x,y,X,Y,T,WMAP[y][x]);continue;}
     if(b==='water'||b==='bridge'){c.fillStyle='#4c9fd8';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=T*.04;c.beginPath();const o=hash(x,y)*T*.4;c.arc(X+T*.3+o,Y+T*.4,T*.14,Math.PI*1.1,Math.PI*1.9);c.stroke();}
     else if(b==='hill'){c.fillStyle='#93a882';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#a9bc97';ell(c,X+T*(.3+hash(x,y)*.4),Y+T*.6,T*.35,T*.18);}
     else{c.fillStyle=(x+y)%2?'#8fca6d':'#93ce71';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='#76b459';c.lineWidth=T*.035;for(let i=0;i<3;i++){const gx=X+T*hash(x*3+i,y),gy=Y+T*hash(x,y*3+i);c.beginPath();c.moveTo(gx,gy);c.lineTo(gx-T*.04,gy-T*.1);c.moveTo(gx,gy);c.lineTo(gx+T*.04,gy-T*.1);c.stroke();}}
@@ -1030,7 +1038,7 @@ function drawStatic(T,dpr){
     if(b==='flower'){[['#f48fb1',.25,.3],['#fff176',.7,.55],['#ffffff',.4,.75]].forEach(([col,fx,fy])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,X+T*fx+Math.cos(a)*T*.05,Y+T*fy+Math.sin(a)*T*.05,T*.04,T*.04);}c.fillStyle='#ffb300';ell(c,X+T*fx,Y+T*fy,T*.03,T*.03);});}
     if(b==='bridge'){c.fillStyle='#a8774a';c.fillRect(X+T*.12,Y,T*.76,T+1);c.strokeStyle='#7a5230';c.lineWidth=T*.03;for(let i=1;i<5;i++){c.beginPath();c.moveTo(X+T*.12,Y+i*T/5);c.lineTo(X+T*.88,Y+i*T/5);c.stroke();}c.fillStyle='#6b4423';c.fillRect(X+T*.08,Y,T*.06,T+1);c.fillRect(X+T*.86,Y,T*.06,T+1);}
   }
-  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='foliage'){paintFoliage(c,x,y,T);continue;}if(W.base[y][x]==='rock'){paintRock(c,x,y,T);continue;}if(W.base[y][x]==='coral'){paintCoral(c,x,y,T);continue;}if(W.base[y][x]==='pine'){paintPine(c,x,y,T);continue;}if(W.base[y][x]==='mrock'){paintMRock(c,x,y,T);continue;}if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){if(W.base[y][x]==='foliage'){paintFoliage(c,x,y,T);continue;}if(W.base[y][x]==='rock'){paintRock(c,x,y,T);continue;}if(W.base[y][x]==='coral'){paintCoral(c,x,y,T);continue;}if(W.base[y][x]==='pine'){paintPine(c,x,y,T);continue;}if(W.base[y][x]==='jtree'){paintJTree(c,x,y,T);continue;}if(W.base[y][x]==='mrock'){paintMRock(c,x,y,T);continue;}if(W.base[y][x]!=='tree')continue;const X=x*T,Y=y*T,j=(hash(x,y)-.5)*T*.12;
     c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.55,Y+T*.85,T*.42,T*.16);
     c.fillStyle='#7b5233';rr(c,X+T*.42,Y+T*.5,T*.16,T*.38,T*.05);c.fill();
     c.fillStyle='#2f7a3a';ell(c,X+T*.5+j,Y+T*.42,T*.46,T*.4);c.fillStyle='#3f8f45';ell(c,X+T*.42+j,Y+T*.34,T*.32,T*.28);c.fillStyle='#5cae5c';ell(c,X+T*.36+j,Y+T*.26,T*.14,T*.11);}
@@ -1092,10 +1100,11 @@ function drawWorld(time){
   list.forEach(o=>{
     const X=o.x*T,Y=o.y*T,cx=X+T/2;
     switch(o.k){
-      case 'player':drawAvatar(c,px*T+T/2,py*T+T/2,T*1.05,G.avatar||{skin:SKINS[1],shirt:SHIRTS[1],hair:'short',hat:true},p.dir,p.moving&&!p.slide?(p.mt+p.ph):0,p.moving&&!p.slide);break;
-      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);if(CHP().style==='mountain'){c.fillStyle='#f5f9fc';ell(c,BX,BY+T*.02,T*.38,T*.35);c.fillStyle='#dbe7ef';ell(c,BX+T*.1,BY+T*.12,T*.22,T*.18);}else if(CHP().style==='reef'){c.fillStyle='#ff8a80';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.2);c.fill();c.fillStyle='#ffab91';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='volcano'){c.fillStyle='#37474f';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.14);c.fill();c.fillStyle='#546e7a';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='canopy'){c.fillStyle='#b07d47';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.05;c.strokeRect(BX-T*.3,BY-T*.26,T*.6,T*.54);}else{c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);}c.fillStyle='#fff';c.font=`800 ${T*(String(o.n).length>2?.25:.36)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
+      case 'player':{const sy=p.swing&&p.moving?Math.sin(Math.PI*Math.min(1,p.mt))*T*1.1:0;if(sy){c.strokeStyle='#558b2f';c.lineWidth=T*.07;c.beginPath();c.moveTo((p.from.x+p.x)/2*T+T/2,Math.min(p.from.y,p.y)*T-T*1.4);c.lineTo(px*T+T/2,py*T+T*.2-sy);c.stroke();}drawAvatar(c,px*T+T/2,py*T+T/2-sy,T*1.05,G.avatar||{skin:SKINS[1],shirt:SHIRTS[1],hair:'short',hat:true},p.dir,p.moving&&!p.slide&&!p.swing?(p.mt+p.ph):0,p.moving&&!p.slide&&!p.swing);break;}
+      case 'boulder':{let bx=o.x,by=o.y;if(o.ax!=null){o.at=Math.min(1,(o.at||0)+1/60/STEP_T);bx=o.ax+(o.x-o.ax)*o.at;by=o.ay+(o.y-o.ay)*o.at;if(o.at>=1)o.ax=null;}const BX=bx*T+T/2,BY=by*T+T/2;c.fillStyle='rgba(0,0,0,.2)';ell(c,BX,BY+T*.3,T*.36,T*.1);if(CHP().style==='jungle'){c.fillStyle='#7cb342';for(let k=0;k<14;k++){const a=k/14*Math.PI*2;c.beginPath();c.moveTo(BX+Math.cos(a)*T*.3,BY+Math.sin(a)*T*.3);c.lineTo(BX+Math.cos(a+.22)*T*.44,BY+Math.sin(a+.22)*T*.44);c.lineTo(BX+Math.cos(a+.45)*T*.3,BY+Math.sin(a+.45)*T*.3);c.fill();}c.fillStyle='#9ccc65';ell(c,BX,BY,T*.34,T*.33);c.fillStyle='#689f38';ell(c,BX+T*.1,BY+T*.1,T*.16,T*.14);}else if(CHP().style==='mountain'){c.fillStyle='#f5f9fc';ell(c,BX,BY+T*.02,T*.38,T*.35);c.fillStyle='#dbe7ef';ell(c,BX+T*.1,BY+T*.12,T*.22,T*.18);}else if(CHP().style==='reef'){c.fillStyle='#ff8a80';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.2);c.fill();c.fillStyle='#ffab91';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='volcano'){c.fillStyle='#37474f';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.14);c.fill();c.fillStyle='#546e7a';rr(c,BX-T*.26,BY-T*.24,T*.3,T*.2,T*.08);c.fill();}else if(CHP().style==='canopy'){c.fillStyle='#b07d47';rr(c,BX-T*.36,BY-T*.32,T*.72,T*.66,T*.06);c.fill();c.strokeStyle='#7a5230';c.lineWidth=T*.05;c.strokeRect(BX-T*.3,BY-T*.26,T*.6,T*.54);}else{c.fillStyle='#8d949a';ell(c,BX,BY+T*.04,T*.38,T*.34);c.fillStyle='#a7aeb3';ell(c,BX-T*.08,BY-T*.06,T*.22,T*.16);}c.fillStyle='#fff';c.font=`800 ${T*(String(o.n).length>2?.25:.36)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=T*.06;c.strokeStyle='#455a64';c.strokeText(o.n,BX,BY+T*.04);c.fillText(o.n,BX,BY+T*.04);break;}
       case 'mist':{for(let i=0;i<4;i++){const a=time*.8+i*1.7;c.fillStyle=`rgba(236,240,244,${.75-i*.1})`;ell(c,cx+Math.sin(a)*T*.25,Y+T*.5+Math.cos(a*1.3)*T*.15,T*(.45+i*.08),T*(.32+i*.05));}break;}
-      case 'gate':if(CHP().style==='mountain'){c.fillStyle='rgba(225,245,254,'+(.35+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#78909c';rr(c,cx-T*.85,Y-T*.25,T*.3,T*1.05,T*.08);c.fill();rr(c,cx+T*.55,Y-T*.25,T*.3,T*1.05,T*.08);c.fill();rr(c,cx-T*.95,Y-T*.42,T*1.9,T*.3,T*.1);c.fill();c.fillStyle='#fafcfd';rr(c,cx-T*.95,Y-T*.48,T*1.9,T*.14,T*.07);c.fill();const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.12,T,T);break;}
+      case 'gate':if(CHP().style==='jungle'){c.fillStyle='rgba(200,230,201,'+(.3+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#5d4037';rr(c,cx-T*.85,Y-T*.3,T*.3,T*1.1,T*.12);c.fill();rr(c,cx+T*.55,Y-T*.3,T*.3,T*1.1,T*.12);c.fill();c.strokeStyle='#558b2f';c.lineWidth=T*.12;c.beginPath();c.moveTo(cx-T*.8,Y-T*.2);c.quadraticCurveTo(cx,Y-T*.75,cx+T*.8,Y-T*.2);c.stroke();c.fillStyle='#e53935';ell(c,cx,Y-T*.5,T*.1,T*.08);const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.12,T,T);break;}
+      if(CHP().style==='mountain'){c.fillStyle='rgba(225,245,254,'+(.35+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#78909c';rr(c,cx-T*.85,Y-T*.25,T*.3,T*1.05,T*.08);c.fill();rr(c,cx+T*.55,Y-T*.25,T*.3,T*1.05,T*.08);c.fill();rr(c,cx-T*.95,Y-T*.42,T*1.9,T*.3,T*.1);c.fill();c.fillStyle='#fafcfd';rr(c,cx-T*.95,Y-T*.48,T*1.9,T*.14,T*.07);c.fill();const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.12,T,T);break;}
       if(CHP().style==='reef'){c.fillStyle='rgba(129,212,250,'+(.3+.15*Math.sin(time*2))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#f8bbd0';c.beginPath();c.moveTo(cx-T*.8,Y+T*.75);c.quadraticCurveTo(cx,Y-T*.6,cx+T*.8,Y+T*.75);c.closePath();c.fill();c.strokeStyle='#ad1457';c.lineWidth=T*.04;for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(cx,Y+T*.75);c.lineTo(cx+k*T*.3,Y-T*.1+Math.abs(k)*T*.15);c.stroke();}const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.3,T,T);break;}
       if(CHP().style==='volcano'){c.fillStyle='rgba(255,111,0,'+(.25+.15*Math.sin(time*3))+')';ell(c,cx,Y+T*.4,T*.95,T*.85);c.fillStyle='#3e2723';ell(c,cx,Y+T*.4,T*.78,T*.78);c.fillStyle='#bf360c';ell(c,cx,Y+T*.42,T*.52,T*.52);c.fillStyle='#ff8f00';ell(c,cx,Y+T*.48,T*.3,T*.22);const im=IMG[CHP().gArt+'F'];if(!G.progress.tarsi&&im&&im.complete)c.drawImage(im,cx-T*.5,Y-T*.45,T,T);break;}
       if(CHP().style==='canopy'){c.fillStyle='#6d4c41';rr(c,X-T*.6,Y+T*.55,T*2.2,T*.18,T*.08);c.fill();c.fillStyle='#8d6e63';ell(c,cx,Y+T*.55,T*.62,T*.28);c.fillStyle='#5d4037';ell(c,cx,Y+T*.48,T*.46,T*.16);[[-.55,.4,'#ce93d8'],[.55,.45,'#f48fb1'],[.1,.75,'#ba68c8']].forEach(([fx,fy,col])=>{c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,cx+T*fx+Math.cos(a)*T*.09,Y+T*fy+Math.sin(a)*T*.09,T*.08,T*.08);}c.fillStyle='#fff59d';ell(c,cx+T*fx,Y+T*fy,T*.04,T*.04);});if(!G.progress.tarsi&&IMG.cendraF.complete)c.drawImage(IMG.cendraF,cx-T*.5,Y-T*.55,T,T);break;}
@@ -1158,7 +1167,8 @@ function worldFrame(ts){
   if(SCREEN!=='world'||!W){if(W)W.raf=null;return;}
   const dt=W.lt==null?0:Math.min(.05,(ts-W.lt)/1000);W.lt=ts;
   const p=W.p;
-  if(p.moving){p.mt+=dt/(p.slide?STEP_T*.7:STEP_T);if(p.mt>=1){p.ph=(p.ph+1)%2;arrive();}}
+  if(!p.moving&&SCREEN==='world'&&W.swingGo){const d=W.swingGo;W.swingGo=null;p.from={x:p.x,y:p.y};p.dir=d[0]>p.x?'right':d[0]<p.x?'left':d[1]<p.y?'up':'down';p.x=d[0];p.y=d[1];p.mt=0;p.moving=true;p.swing=true;p.slide=false;sfx('tap');}
+  if(p.moving){p.mt+=dt/(p.swing?STEP_T*3.2:p.slide?STEP_T*.7:STEP_T);if(p.mt>=1){p.ph=(p.ph+1)%2;arrive();}}
   if(!p.moving&&SCREEN==='world'&&W.forced){const f=W.forced;W.forced=null;if(W.path.length&&W.path[0][0]===p.x+f[0]&&W.path[0][1]===p.y+f[1])W.path.shift();if(!tryStep(f[0],f[1])){}}
   if(!p.moving&&SCREEN==='world'){
     if(W.path.length){const [nx,ny]=W.path.shift();if(!tryStep(nx-p.x,ny-p.y)){W.path=[];}}
@@ -1313,7 +1323,7 @@ function genRiddle2(){
   if(isNav()){for(;;){const d=pick(r,[4,6,8,10,12]);const a=ri(r,1,d-2),t=ri(r,a+1,d-1);const x=fsimp([t-a,d]);const tt=fsimp([t,d]),aa=fsimp([a,d]);if(x[1]===d&&tt[1]===d)continue;return{q:`The stone rumbles: <i>"I am a fraction. Add me to <b>${flab(aa)}</b> and you get <b>${flab(tt)}</b>. What am I? Answer in simplest form."</i>`,ans:x,h:[`Find a fraction that fills the gap from ${flab(aa)} to ${flab(tt)}.`,`Write both with the bottom number ${d}: ${a}/${d} and ${t}/${d}.`,`${t}/${d} − ${a}/${d} = ${t-a}/${d}. Can you simplify it?`],it:'missing addend'};}}
   const x=ri(r,2,9),a=ri(r,1,5);return{q:`The stone rumbles: <i>"Double me, then add <b>${a}</b>. You get <b>${2*x+a}</b>. What number am I?"</i>`,ans:x,h:[`First undo the "add ${a}": ${2*x+a} − ${a} = ?`,`${2*x} is double the number.`,`Half of ${2*x} is ${x}!`],it:'double and add'};
 }
-const CHESS_AVOID={shrineN:['nestN','rock3','rock4','rock5','rock6','rock7','rock8'],shrineS:['statueS','sand1','sand2','sea1','sea2','peak1','peak2'],sand2:['sand1'],sea2:['sea1'],rock7:['rock5','rock6'],rock8:['rock5','rock6','rock7'],peak1:['sea1','sea2'],peak2:['peak1','sea1','sea2']};
+const CHESS_AVOID={shrineN:['nestN','rock3','rock4','rock5','rock6','rock7','rock8','rock9','rock10'],shrineS:['statueS','sand1','sand2','sea1','sea2','peak1','peak2','jung1','jung2'],rock9:['rock7','rock8'],rock10:['rock7','rock8','rock9'],jung1:['peak1','peak2'],jung2:['jung1','peak1','peak2'],sand2:['sand1'],sea2:['sea1'],rock7:['rock5','rock6'],rock8:['rock5','rock6','rock7'],peak1:['sea1','sea2'],peak2:['peak1','sea1','sea2']};
 function isM2(k){return k==='nestN'||k==='shrineN'||k.startsWith('rock');}
 function chessPick(kind){const n=isM2(kind)?POOLS.M2.length:POOLS.M1.length;let i=Math.floor(RR('chess2-'+kind)()*n);const av=(CHESS_AVOID[kind]||[]).filter(k=>isM2(k)===isM2(kind)).map(chessPick);let g=0;while(av.includes(i)&&g++<n)i=(i+1)%n;return i;}
 function genChess2(kind){
@@ -1498,7 +1508,7 @@ function switchChapter(n){
   if(b){G.progress=b.progress;G.seed=b.seed;G.link=b.link;G.world=b.world;}else{G.progress=freshProgress();G.seed=1+Math.floor(Math.random()*999);G.link=null;G.world=null;}
   G.chap=n;save();
 }
-const CHAPTERS=[{id:1,label:'Chapter 1',title:'The Whispering River',sub:'Free Tarsi the Tarsier'},{id:2,label:'Chapter 2',title:'The Orchid Canopy',sub:'Free Cendra the Bird-of-Paradise'},{id:3,label:'Chapter 3 · Part 1',title:'Volcano Isle: Ash Beach',sub:'Free Komo the Komodo'},{id:4,label:'Chapter 3 · Part 2',title:'Volcano Isle: Crater Ridge',sub:'Free Bara the Javan Rhino'},{id:5,label:'Chapter 4 · Part 1',title:'Coral Sea: The Reef',sub:'Free Duyu the Dugong'},{id:6,label:'Chapter 4 · Part 2',title:'Coral Sea: The Deep Blue',sub:'Free Bintang the Whale Shark'},{id:7,label:'Chapter 5 · Part 1',title:'Misty Mountains: Cloud Forest',sub:'Free Tutul the Javan Leopard'},{id:8,label:'Chapter 5 · Part 2',title:'Misty Mountains: Frozen Peak',sub:'Free Jaya the Javan Hawk-Eagle'},{id:0,label:'Chapter 6',title:'Where did Raja Kelabu go?',sub:'Coming soon'}];
+const CHAPTERS=[{id:1,label:'Chapter 1',title:'The Whispering River',sub:'Free Tarsi the Tarsier'},{id:2,label:'Chapter 2',title:'The Orchid Canopy',sub:'Free Cendra the Bird-of-Paradise'},{id:3,label:'Chapter 3 · Part 1',title:'Volcano Isle: Ash Beach',sub:'Free Komo the Komodo'},{id:4,label:'Chapter 3 · Part 2',title:'Volcano Isle: Crater Ridge',sub:'Free Bara the Javan Rhino'},{id:5,label:'Chapter 4 · Part 1',title:'Coral Sea: The Reef',sub:'Free Duyu the Dugong'},{id:6,label:'Chapter 4 · Part 2',title:'Coral Sea: The Deep Blue',sub:'Free Bintang the Whale Shark'},{id:7,label:'Chapter 5 · Part 1',title:'Misty Mountains: Cloud Forest',sub:'Free Tutul the Javan Leopard'},{id:8,label:'Chapter 5 · Part 2',title:'Misty Mountains: Frozen Peak',sub:'Free Jaya the Javan Hawk-Eagle'},{id:9,label:'Chapter 6 · Part 1',title:'Borneo Rainforest: The River',sub:'Free Bekan the Proboscis Monkey'},{id:10,label:'Chapter 6 · Part 2',title:'Borneo Rainforest: Great Ironwood',sub:'Free Oma the Orangutan'},{id:0,label:'Chapter 7',title:'Across the sea, toward the sunrise',sub:'Coming soon'}];
 function chOpen(id){return id===1||chFreed(id-1)||(G.unlocked||1)>=id;}
 function showChapters(){
   SCREEN='chapters';
@@ -1857,17 +1867,19 @@ function sudokuUI(el,P,onWin,onMiss){
   const cageOf=i=>P.cages?P.cages.findIndex(c=>c.cells.includes(i)):-1;
   const sym=v=>v?(P.sym?P.sym[v-1]:v):'';
   const bad=()=>{const B=new Set();for(let i=0;i<n*n;i++){const v=cur[i];if(!v)continue;const R=Math.floor(i/n),C=i%n;for(let j=0;j<n*n;j++){if(j===i||cur[j]!==v)continue;const R2=Math.floor(j/n),C2=j%n;const box=P.bw&&Math.floor(R/P.bh)===Math.floor(R2/P.bh)&&Math.floor(C/P.bw)===Math.floor(C2/P.bw);if(R===R2||C===C2||box)B.add(i);}}
+    if(P.ineq)P.ineq.forEach(([a,b])=>{if(cur[a]&&cur[b]&&!(cur[a]<cur[b])){B.add(a);B.add(b);}});
     if(P.cages)P.cages.forEach(cg=>{const vs=cg.cells.map(j=>cur[j]);if(vs.every(Boolean)){const s=cg.op===''?vs[0]:cg.op==='+'?vs.reduce((a,b)=>a+b,0):cg.op==='×'?vs.reduce((a,b)=>a*b,1):Math.abs(vs[0]-vs[1]);if(s!==cg.t)cg.cells.forEach(j=>B.add(j));}});return B;};
-  const render=()=>{const B=bad();let h=`<div class="sgrid" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`;
+  const render=()=>{const B=bad();let h=`<div class="sgrid${P.ineq?' fzg':''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`;
     for(let i=0;i<n*n;i++){const R=Math.floor(i/n),C=i%n;const cls=['sc'];if(P.givens[i])cls.push('giv');if(i===sel)cls.push('sel');if(B.has(i)&&!P.givens[i])cls.push('bad');
       if(P.bw){if((C+1)%P.bw===0&&C<n-1)cls.push('bR');if((R+1)%P.bh===0&&R<n-1)cls.push('bB');}
       let lab='';if(P.cages){const k=cageOf(i);if(C<n-1&&cageOf(i+1)!==k)cls.push('bR');if(R<n-1&&cageOf(i+n)!==k)cls.push('bB');if(P.cages[k].cells[0]===i)lab=`<i class="cg">${P.cages[k].t}${P.cages[k].op}</i>`;}
+      if(P.ineq)lab+=futoSigns(P,i);
       h+=`<button class="${cls.join(' ')}" data-i="${i}">${lab}<span>${sym(cur[i])}</span></button>`;}
     h+=`</div><div class="spad">${Array.from({length:n},(_,k)=>`<button data-v="${k+1}">${P.sym?P.sym[k]:k+1}</button>`).join('')}<button data-v="0" class="k-alt">⌫</button></div>`;el.innerHTML=h;
     $$('.sc',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(P.givens[i])return;sel=i;sfx('tap');render();});
     $$('.spad [data-v]',el).forEach(b=>b.onclick=()=>{if(sel<0||P.givens[sel])return;cur[sel]=+b.dataset.v;sfx('tap');
       if(cur[sel]){const nx=cur.findIndex((v,j)=>j>sel&&v===0);sel=nx>=0?nx:cur.findIndex(v=>v===0);if(sel<0)sel=cur.length-1;}
-      if(!cur.includes(0)){if(cur.every((v,j)=>v===P.sol[j])){render();onWin();return;}onMiss();render();flash(false,P.cages?'Some blocks don\'t make their number. Check the red ones!':'Something\'s not right. Look for repeats (red)!');return;}
+      if(!cur.includes(0)){if(cur.every((v,j)=>v===P.sol[j])){render();onWin();return;}onMiss();render();flash(false,P.ineq?'Check the < > signs and look for repeats (red)!':P.cages?'Some blocks don\'t make their number. Check the red ones!':'Something\'s not right. Look for repeats (red)!');return;}
       render();});};
   render();
 }
@@ -2155,7 +2167,7 @@ function rookBoard(el,P,o){
   const AR={up:'⬆️',left:'⬅️',down:'⬇️',right:'➡️'};
   el.innerHTML=`<div class="total">Moves: <b id="mv">0</b> / ${o.limit}</div><div id="g"></div><div class="arrows">${['up','left','down','right'].map(d=>`<button data-a="${d}">${AR[d]}</button>`).join('')}</div><button class="btn ghost" id="rs">↺ Start again</button>`;
   let cur=P.start,mv=0;const seen=new Set();
-  const draw=()=>grid5($('#g',el),{cls:s=>{const i=IX(s);const rk=P.rocks.has(i)&&(o.showRocks||seen.has(i));return['ice',rk?'rockc':'',i===cur?'cur':'',i===P.goal&&o.showGoal?'flag':''].join(' ');},cell:s=>{const i=IX(s);if(i===cur)return '<span class="kn">♜</span>';if(P.rocks.has(i)&&(o.showRocks||seen.has(i)))return '🪨';if(i===P.goal&&(o.showGoal||cur===i))return '🚩';return '';},tap:()=>toast('Use the arrow buttons to slide the rook!',1600)});
+  const draw=()=>grid5($('#g',el),{cls:s=>{const i=IX(s);const rk=P.rocks.has(i)&&(o.showRocks||seen.has(i));return[o.tile||'ice',rk?'rockc':'',i===cur?'cur':'',i===P.goal&&o.showGoal?'flag':''].join(' ');},cell:s=>{const i=IX(s);if(i===cur)return o.piece||'<span class="kn">♜</span>';if(P.rocks.has(i)&&(o.showRocks||seen.has(i)))return '🪨';if(i===P.goal&&(o.showGoal||cur===i))return '🚩';return '';},tap:()=>toast('Use the arrow buttons to slide the rook!',1600)});
   const reset=()=>{cur=P.start;mv=0;$('#mv',el).textContent=0;draw();};
   $$('[data-a]',el).forEach(b=>b.onclick=()=>{const d=RDIR[b.dataset.a];const j=rookSlide(P.rocks,cur,d);if(j===cur){toast('Blocked! The rook can\'t slide that way.',1500);return;}
     const x=j%5+d[0],y=Math.floor(j/5)+d[1];if(x>=0&&y>=0&&x<5&&y<5&&P.rocks.has(x+y*5))seen.add(x+y*5);
@@ -2307,7 +2319,257 @@ CH[8]={n:8,label:'Chapter 5 · Part 2',name:'Misty Mountains: Frozen Peak',guard
     {who:'eagle',art:()=>ART.eagle(false),text:'KLIIIEEW! I am free! Thank you, Rangers. I am Jaya.'},
     {who:'eagle',text:'My gift is <b>Far Sight</b>. I can see through any mist, even the thickest storm.'},
     {who:'eagle',art:ART.hornbill,text:'I saw Raja Kelabu fly away into the dark clouds. The Mist is growing into a storm… the <b>Badai Kabut</b>. We must find him before it is too big.'},
-    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 5 complete!</b> Eight Guardians are free. Chapter 6 is coming soon…'}]};
+    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 5 complete!</b> Eight Guardians are free. Chapter 6, <b>the Borneo Rainforest</b>, is now open in the chapter list!'}]};
+
+/* ================= CHAPTER 6: BORNEO RAINFOREST (Part 1 = Bekan, Part 2 = Oma) ================= */
+const WMAP9=["hhhhhhhhhhhhh", "hhhhh#G#hhhhh", "h#####C#####h", "##....=~~q..#", "#....j=~~~~3#", "#.S...=~j.l~#", "#..,..=~~~~q#", "##..u.=~u.~l#", "~~~~~~B~~~~~~", "~~~~~~b~~~~~~", "##....=....##", "#.P.P.=.....#", "#.....=..2..#", "#.O.O.=.....#", "#..O..=..W..#", "#.Y.,.=..,..#", "##....=....##", "######A######", "##....=....##", "#.....=..R..#", "#..1..=.....#", "#.....=.....#", "#..K..=..,..#", "##.,..=.....#", "###...@...###", "hhhhhhhhhhhhh"];
+const WMAP10=["~~~~~~~~~~~~~", "~~~~~#G#~~~~~", "~~~~~~C~~~~~~", "~#.........#~", "~........3..~", "~.S.........~", "~..,.....,..~", "~#....=....#~", "~~~~~~B~~~~~~", "~~~~~~b~~~~~~", "~#...l=~kj~~~", "~.P.P.=~~~~~~", "~.....=~m~j.~", "~.O.O.=~n~2.~", "~..O.O=~~~~~~", "~.Y...=~km~l~", "~#..Wn=~~~~.~", "~~~~~~A~~~~~~", "~~~~~~b~~~~~~", "~~~~~~b~~~~~~", "~#....=....#~", "~.....=.R...~", "~..1..=.....~", "~.....=...,.~", "~..K..=.....~", "~#.,..@....#~", "~~~~~~~~~~~~~"];
+const SWING_COL={j:'#e53935',k:'#1e88e5',l:'#fdd835',m:'#8e24aa',n:'#fb8c00',o:'#ec407a',q:'#00897b',u:'#ffffff'};
+Object.assign(ART,{
+otter:()=>`<svg viewBox="0 0 120 120"><path d="M84 92q30 0 30-24" stroke="#6d4c41" stroke-width="10" stroke-linecap="round" fill="none"/><ellipse cx="62" cy="84" rx="30" ry="20" fill="#795548"/><ellipse cx="56" cy="88" rx="16" ry="12" fill="#d7ccc8"/><circle cx="48" cy="52" r="24" fill="#8d6e63"/><ellipse cx="46" cy="62" rx="14" ry="10" fill="#d7ccc8"/><circle cx="30" cy="34" r="6" fill="#6d4c41"/><circle cx="66" cy="34" r="6" fill="#6d4c41"/><circle cx="40" cy="48" r="3.4" fill="#111"/><circle cx="56" cy="48" r="3.4" fill="#111"/><ellipse cx="48" cy="58" rx="5" ry="3.5" fill="#3e2723"/><path d="M36 62l-14-2M36 66l-14 2M60 62l14-2M60 66l14 2" stroke="#4e342e" stroke-width="1.5"/><ellipse cx="38" cy="98" rx="8" ry="5" fill="#5d4037"/></svg>`,
+rafflesia:()=>`<svg viewBox="0 0 120 120">${[0,72,144,216,288].map(a=>`<ellipse cx="60" cy="34" rx="22" ry="26" transform="rotate(${a} 60 64)" fill="#c62828"/>`).join('')}${[0,72,144,216,288].map(a=>[0,1,2].map(k=>`<circle cx="${54+k*6}" cy="${24+k*8}" r="3" transform="rotate(${a} 60 64)" fill="#ffcdd2"/>`).join('')).join('')}<circle cx="60" cy="64" r="20" fill="#8e1b1b"/><circle cx="60" cy="64" r="13" fill="#4a0f0f"/><circle cx="54" cy="60" r="2.6" fill="#fff"/><circle cx="66" cy="60" r="2.6" fill="#fff"/><path d="M54 70q6 4 12 0" stroke="#ffcdd2" stroke-width="2" fill="none"/></svg>`,
+sunbear:()=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="84" rx="32" ry="26" fill="#2b2b2b"/><path d="M44 74q16-12 32 0q-16 10-32 0z" fill="#ffb74d"/><circle cx="60" cy="46" r="26" fill="#2f2f2f"/><circle cx="38" cy="26" r="8" fill="#2f2f2f"/><circle cx="82" cy="26" r="8" fill="#2f2f2f"/><ellipse cx="60" cy="56" rx="15" ry="11" fill="#d7a86e"/><circle cx="50" cy="42" r="3.4" fill="#fff"/><circle cx="70" cy="42" r="3.4" fill="#fff"/><circle cx="50" cy="42" r="1.8" fill="#111"/><circle cx="70" cy="42" r="1.8" fill="#111"/><ellipse cx="60" cy="52" rx="5" ry="3.5" fill="#111"/><path d="M55 60q5 4 10 0" stroke="#5d4037" stroke-width="2" fill="none"/><path d="M92 96q14-6 10-20" stroke="#f9a825" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`,
+pitcher:()=>`<svg viewBox="0 0 120 120"><path d="M40 30q-14 4-12 20" stroke="#558b2f" stroke-width="4" fill="none"/><path d="M38 36q-6 40 12 70h24q18-30 10-70z" fill="#8bc34a"/><path d="M44 46q-2 30 10 54M66 46q6 28-2 54" stroke="#689f38" stroke-width="3" fill="none"/><ellipse cx="61" cy="36" rx="24" ry="9" fill="#c62828"/><ellipse cx="61" cy="36" rx="17" ry="5" fill="#4e342e"/><path d="M44 30q16-22 36-6" fill="#7cb342"/><circle cx="54" cy="68" r="3.4" fill="#111"/><circle cx="68" cy="68" r="3.4" fill="#111"/><path d="M55 78q6 5 12 0" stroke="#33691e" stroke-width="2.5" fill="none"/></svg>`,
+civet:()=>`<svg viewBox="0 0 120 120"><path d="M88 80q28 4 24 30" stroke="#5d4037" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M96 86l8 4M100 96l9 2M104 104l8 0" stroke="#d7ccc8" stroke-width="3"/><ellipse cx="66" cy="80" rx="30" ry="18" fill="#8d8173"/>${[[56,72],[68,76],[80,72],[62,86],[76,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#3e2723"/>`).join('')}<path d="M40 70l-26-10 10 22z" fill="#8d8173"/><path d="M14 60l26 10" stroke="#fff" stroke-width="4"/><ellipse cx="30" cy="68" rx="9" ry="6" fill="#212121"/><circle cx="30" cy="66" r="2.4" fill="#fff"/><path d="M34 54l4-12 6 12z" fill="#6d6358"/><path d="M44 96v12M84 96v12" stroke="#4e342e" stroke-width="6" stroke-linecap="round"/></svg>`,
+beardedpig:()=>`<svg viewBox="0 0 120 120"><ellipse cx="66" cy="72" rx="36" ry="24" fill="#bcaaa4"/><path d="M42 92v14M58 94v12M78 94v12M94 90v14" stroke="#8d6e63" stroke-width="7" stroke-linecap="round"/><ellipse cx="34" cy="64" rx="22" ry="18" fill="#c8b6ae"/><ellipse cx="16" cy="70" rx="9" ry="7" fill="#efdcd5"/><circle cx="14" cy="69" r="1.8" fill="#5d4037"/><circle cx="19" cy="69" r="1.8" fill="#5d4037"/><circle cx="32" cy="58" r="3" fill="#111"/><path d="M22 74q-6 10 4 18q4-8 10-6q4 8 12 2q-2-10-10-14z" fill="#f5f5f5"/><path d="M40 48l6-10 4 12z" fill="#a1887f"/><path d="M100 68q8-2 8 6" stroke="#8d6e63" stroke-width="3" fill="none"/></svg>`,
+treefrog:()=>`<svg viewBox="0 0 120 120"><path d="M20 80q-12 10-6 24l20-12M100 80q12 10 6 24l-20-12" fill="#ff9800"/><ellipse cx="60" cy="78" rx="34" ry="24" fill="#43a047"/><ellipse cx="60" cy="86" rx="20" ry="14" fill="#fff59d"/><circle cx="40" cy="50" r="14" fill="#43a047"/><circle cx="80" cy="50" r="14" fill="#43a047"/><circle cx="40" cy="50" r="9" fill="#111"/><circle cx="80" cy="50" r="9" fill="#111"/><circle cx="37" cy="47" r="3" fill="#fff"/><circle cx="77" cy="47" r="3" fill="#fff"/><path d="M46 70q14 8 28 0" stroke="#1b5e20" stroke-width="3" fill="none"/></svg>`,
+kingfisher:()=>`<svg viewBox="0 0 120 120"><path d="M70 70l40 18-36 6z" fill="#1565c0"/><ellipse cx="60" cy="70" rx="24" ry="20" fill="#ff7043"/><path d="M40 60q10-26 36-10q-6 18-36 10z" fill="#1e88e5"/><circle cx="46" cy="40" r="17" fill="#1e88e5"/><path d="M30 40L4 46l26 4z" fill="#e53935"/><circle cx="44" cy="36" r="3.4" fill="#111"/><path d="M50 46q8 4 12 0" stroke="#fff" stroke-width="4" fill="none"/><path d="M52 88v16M64 88v16" stroke="#e53935" stroke-width="3"/></svg>`,
+moth:()=>`<svg viewBox="0 0 120 120"><path d="M58 60Q14 6 8 52Q18 70 58 66z" fill="#d84315"/><path d="M62 60Q106 6 112 52Q102 70 62 66z" fill="#d84315"/><path d="M58 64Q20 74 26 108Q46 104 58 70z" fill="#bf360c"/><path d="M62 64Q100 74 94 108Q74 104 62 70z" fill="#bf360c"/><path d="M30 40q8 2 10 10M90 40q-8 2-10 10" stroke="#ffe0b2" stroke-width="4" fill="none"/><path d="M28 30l12 8M92 30l-12 8" stroke="#fff3e0" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="66" rx="6" ry="20" fill="#4e342e"/><path d="M58 48q-8-14-14-16M62 48q8-14 14-16" stroke="#4e342e" stroke-width="2" fill="none"/><circle cx="57" cy="52" r="1.8" fill="#fff"/><circle cx="63" cy="52" r="1.8" fill="#fff"/></svg>`,
+raft:()=>`<svg viewBox="0 0 120 120"><rect x="0" y="0" width="120" height="120" rx="20" fill="#81d4fa"/><path d="M10 40q15-8 30 0t30 0 30 0M10 92q15-8 30 0t30 0 30 0" stroke="#fff" stroke-width="4" fill="none"/>${[0,1,2,3,4].map(i=>`<rect x="${26+i*14}" y="46" width="12" height="40" rx="6" fill="#a1662f" stroke="#6d4c41" stroke-width="2"/>`).join('')}<path d="M24 58h74M24 74h74" stroke="#5d4037" stroke-width="3"/></svg>`,
+bekantan:(fz)=>{const c=fz?{b:'#9aa0a6',f:'#b9bec3',n:'#8f969c',d:'#767c82'}:{b:'#c46a35',f:'#f3c9a0',n:'#ef8a6a',d:'#8d4a26'};return `<svg viewBox="0 0 120 120"><path d="M88 92q28 0 26 24" stroke="${c.d}" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="62" cy="84" rx="28" ry="26" fill="${c.b}"/><ellipse cx="62" cy="90" rx="16" ry="16" fill="${fz?'#c4c8cc':'#f5f5f5'}"/><circle cx="60" cy="44" r="24" fill="${c.b}"/><ellipse cx="60" cy="48" rx="17" ry="15" fill="${c.f}"/><circle cx="52" cy="40" r="3.2" fill="#111"/><circle cx="68" cy="40" r="3.2" fill="#111"/><path d="M54 46q6-4 12 0q4 18-6 20q-10-2-6-20z" fill="${c.n}"/><path d="M54 70q6 3 12 0" stroke="#5d4037" stroke-width="2" fill="none"/><path d="M36 100l-6 14M84 100l6 14" stroke="${c.d}" stroke-width="7" stroke-linecap="round"/>${fz?'<path d="M48 82l8 10-4 8M72 80l-6 10" stroke="#5f656b" stroke-width="2" fill="none"/>':''}</svg>`;},
+orangutan:(fz)=>{const c=fz?{b:'#9aa0a6',d:'#7b8187',f:'#b9bec3',k:'#8f969c'}:{b:'#d35400',d:'#a04000',f:'#e8b48a',k:'#5d4037'};return `<svg viewBox="0 0 120 120"><path d="M30 60q-24 14-18 50M90 60q24 14 18 50" stroke="${c.b}" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M14 104q-4 8 6 8M106 104q4 8-6 8" stroke="${c.d}" stroke-width="5" fill="none"/><ellipse cx="60" cy="80" rx="32" ry="30" fill="${c.b}"/><path d="M34 70q6 30 26 36q20-6 26-36" stroke="${c.d}" stroke-width="3" fill="none"/><circle cx="60" cy="42" r="26" fill="${c.b}"/><ellipse cx="60" cy="46" rx="20" ry="19" fill="${c.f}"/><ellipse cx="34" cy="44" rx="8" ry="12" fill="${c.f}"/><ellipse cx="86" cy="44" rx="8" ry="12" fill="${c.f}"/><circle cx="52" cy="40" r="3.4" fill="#111"/><circle cx="68" cy="40" r="3.4" fill="#111"/><ellipse cx="60" cy="50" rx="3" ry="2" fill="${c.k}"/><path d="M50 58q10 7 20 0" stroke="${c.k}" stroke-width="2.6" fill="none"/><path d="M48 30q12-10 24 0" stroke="${c.d}" stroke-width="3" fill="none"/>${fz?'<path d="M48 76l8 10-4 8M72 74l-6 10" stroke="#5f656b" stroke-width="2" fill="none"/>':''}</svg>`;}
+});
+Object.assign(WHO,{otter:'Berang the Otter',rafflesia:'Rafflesia the Giant Flower',sunbear:'Madu the Sun Bear',pitcher:'Kantong the Pitcher Plant',civet:'Musang the Civet',beardedpig:'Jenggot the Bearded Pig',treefrog:'Terbang the Flying Frog',kingfisher:'Raja Udang the Kingfisher',moth:'Atlas the Giant Moth',raft:'The River Raft',bekantan:'Bekan the Proboscis Monkey',orangutan:'Oma the Orangutan'});
+const NODES9={nav:[{id:'n1',lb:'Otter River',run:()=>pOtter()},{id:'n2',lb:'Rafflesia Puzzle',run:()=>pRaffFuto()},{id:'n3',lb:'River Chess Rock',run:()=>pRockBo(9)}],swift:[{id:'s1',lb:'Durian Groups',run:()=>pDurian()},{id:'s2',lb:'Pitcher Puzzle',run:()=>pPitcherFuto()},{id:'s3',lb:'Civet Chess',run:()=>pCivetChess()}]};
+const NODES10={nav:[{id:'n1',lb:'Fair Shares',run:()=>pShares()},{id:'n2',lb:'Flying Frog KenKen',run:()=>pFrogKen()},{id:'n3',lb:'Ironwood Chess Rock',run:()=>pRockBo(10)}],swift:[{id:'s1',lb:'Floating Market',run:()=>pMarket()},{id:'s2',lb:'Moth Puzzle',run:()=>pMothFuto()},{id:'s3',lb:'Hornbill Hops',run:()=>pHops()}]};
+const FEATHER_SPOTS9={f3:[[2,3],[3,6],[9,7],[1,6],[4,4],[10,3]],f2:[[11,15],[11,11],[10,10],[11,13],[8,16],[9,10]],f1:[[10,21],[1,19],[11,22],[2,18],[10,18],[11,20],[9,23]]};
+const FEATHER_SPOTS10={f3:[[1,4],[10,3],[11,4],[1,6],[11,6],[2,7],[10,7]],f2:[[2,10],[1,12],[5,12],[2,16],[11,16],[11,12]],f1:[[10,21],[1,21],[11,22],[2,23],[10,20],[11,24],[9,23]]};
+/* ---- Futoshiki ("greater-than puzzle"): Latin square + < > signs ---- */
+function futoSolve(n,giv,ineq,limit){
+  const g=giv.slice();const rows=Array(n).fill(0),cols=Array(n).fill(0);const L=Array.from({length:n*n},()=>[]);
+  ineq.forEach(([a,b])=>{L[a].push([a,b]);L[b].push([a,b]);});
+  for(let i=0;i<n*n;i++)if(g[i]){const b=1<<g[i];if(rows[Math.floor(i/n)]&b||cols[i%n]&b)return 0;rows[Math.floor(i/n)]|=b;cols[i%n]|=b;}
+  const ok=i=>L[i].every(([a,b])=>!g[a]||!g[b]||g[a]<g[b]);
+  if(!Array.from({length:n*n},(_,i)=>i).every(i=>!g[i]||ok(i)))return 0;
+  let cnt=0;const empt=[];for(let i=0;i<n*n;i++)if(!g[i])empt.push(i);
+  const rec=k=>{if(cnt>=limit)return;if(k===empt.length){cnt++;return;}const i=empt[k],R=Math.floor(i/n),C=i%n;
+    for(let v=1;v<=n;v++){const b=1<<v;if(rows[R]&b||cols[C]&b)continue;g[i]=v;if(ok(i)){rows[R]|=b;cols[C]|=b;rec(k+1);rows[R]&=~b;cols[C]&=~b;}g[i]=0;if(cnt>=limit)return;}};
+  rec(0);return cnt;
+}
+function makeFuto(n,keep,nIneq,r){
+  for(let t=0;t<50;t++){const sol=sdkFull(n,0,0,r);const edges=[];for(let i=0;i<n*n;i++){if(i%n<n-1)edges.push([i,i+1]);if(i+n<n*n)edges.push([i,i+n]);}
+    const ineq=shuffle(edges,r).slice(0,nIneq).map(([a,b])=>sol[a]<sol[b]?[a,b]:[b,a]);
+    const giv=sol.slice();for(const i of shuffle(Array.from({length:n*n},(_,i)=>i),r)){if(giv.filter(Boolean).length<=keep)break;const v=giv[i];giv[i]=0;if(futoSolve(n,giv,ineq,2)!==1)giv[i]=v;}
+    if(futoSolve(n,giv,ineq,2)===1)return{n,givens:giv,sol,ineq,futo:true};}
+  return null;
+}
+function futoSigns(P,i){const n=P.n;let h='';P.ineq.forEach(([a,b])=>{const lo=Math.min(a,b),hi=Math.max(a,b);if(lo!==i)return;if(hi===lo+1)h+=`<i class="fz h">${a===lo?'&lt;':'&gt;'}</i>`;else h+=`<i class="fz v">${a===lo?'∧':'∨'}</i>`;});return h;}
+const FUTO_INTRO=n=>`Use <b>1–${n}</b> once in every row and column. The signs must be true: <b>&lt;</b> means "smaller than", <b>&gt;</b> means "bigger than". The <b>pointy end</b> always points to the <b>smaller</b> number.`;
+const FUTO_HINTS=()=>['The pointy end of a sign points to the smaller number. ∧ means the top number is smaller.',`A square bigger than another can never be 1. A square smaller than another can never be the biggest number.`,'Look for a row or column that is almost full. Red means a repeat or a wrong sign.'];
+/* ---- generators: Part 1 ---- */
+function genRiverFrac(){
+  const r=RR('riverfrac');const out=[];
+  const same=sub=>{for(;;){const d=ri(r,5,12),a=ri(r,1,d-1),b=ri(r,1,d-1);if(sub?a<=b:a+b>=d)continue;const v=fsimp(sub?[a-b,d]:[a+b,d]);if(v[0]===0)continue;return{a,b,d,v};}};
+  const rel=sub=>{for(;;){const b=ri(r,2,6),m=ri(r,2,3),d=b*m;if(d>12)continue;const a=ri(r,1,b-1),c=ri(r,1,d-1);const A=a*m;if(sub?A<=c:A+c>=d)continue;if(gcd(a,b)!==1)continue;const v=fsimp(sub?[A-c,d]:[A+c,d]);return{a,b,c,d,m,A,v};}};
+  {const S=same(false);out.push({q:`Berang swims ${fracH(S.a,S.d)} of the river, then ${fracH(S.b,S.d)} more. How much of the river did he swim? Write it in <b>simplest form</b>.`,frac:true,ans:S.v,skill:'frac',it:`${S.a}/${S.d}+${S.b}/${S.d}`,h:['Same bottom numbers? Just add the top numbers.',`${S.a} + ${S.b} = ${S.a+S.b}, so it is ${S.a+S.b}/${S.d}.`,`Simplify ${S.a+S.b}/${S.d} if you can.`]});}
+  {const S=same(true);out.push({q:`${fracH(S.a,S.d)} − ${fracH(S.b,S.d)} = ? Write it in <b>simplest form</b>.`,frac:true,ans:S.v,skill:'frac',it:`${S.a}/${S.d}-${S.b}/${S.d}`,h:['Same bottom numbers? Just take away the top numbers.',`${S.a} − ${S.b} = ${S.a-S.b}, so it is ${S.a-S.b}/${S.d}.`,'Can you make it simpler?']});}
+  {const S=rel(false);out.push({q:`${fracH(S.a,S.b)} + ${fracH(S.c,S.d)} = ? Write it in <b>simplest form</b>.`,frac:true,ans:S.v,skill:'frac',it:`${S.a}/${S.b}+${S.c}/${S.d}`,h:['Make the bottom numbers the same first.',`${fracH(S.a,S.b)} = ${fracH(S.A,S.d)}.`,`${S.A}/${S.d} + ${S.c}/${S.d} = ${S.A+S.c}/${S.d}. Simplify if you can.`]});}
+  {const S=rel(true);out.push({q:`${fracH(S.a,S.b)} − ${fracH(S.c,S.d)} = ? Write it in <b>simplest form</b>.`,frac:true,ans:S.v,skill:'frac',it:`${S.a}/${S.b}-${S.c}/${S.d}`,h:['Make the bottom numbers the same first.',`${fracH(S.a,S.b)} = ${fracH(S.A,S.d)}.`,`${S.A}/${S.d} − ${S.c}/${S.d} = ${S.A-S.c}/${S.d}. Simplify if you can.`]});}
+  {const S=rel(false);out.push({q:`Berang\'s boat carries ${fracH(S.a,S.b)} of a basket of fish, and his sister\'s boat carries ${fracH(S.c,S.d)} of a basket. How much fish altogether? (<b>simplest form</b>)`,frac:true,ans:S.v,skill:'frac',it:`fish ${S.a}/${S.b}+${S.c}/${S.d}`,h:['Change both into the same kind of piece.',`${fracH(S.a,S.b)} = ${fracH(S.A,S.d)}.`,`Add the tops: ${S.A} + ${S.c}.`]});}
+  {const S=rel(true);out.push({q:`Berang had ${fracH(S.a,S.b)} of a fish. He ate ${fracH(S.c,S.d)} of a fish. How much is <b>left</b>? (<b>simplest form</b>)`,frac:true,ans:S.v,skill:'frac',it:`left ${S.a}/${S.b}-${S.c}/${S.d}`,h:['Left means take away.',`${fracH(S.a,S.b)} = ${fracH(S.A,S.d)}.`,`${S.A} − ${S.c} = ${S.A-S.c}. Then simplify.`]});}
+  return out;
+}
+function groupsVis(g,e,ic){return `<div class="beegrid">${Array.from({length:g},()=>`<span class="grp">${ic.repeat(e)}</span>`).join('')}</div>`;}
+function genGroups(){
+  const r=RR('groups');const out=[];const IC=['🍈','🥥','🍌','🍯','🥭'];
+  const plan=[[2,ri(r,3,6)],[5,ri(r,2,5)],[ri(r,3,5),2],[10,ri(r,2,5)],[3,ri(r,3,5)],[ri(r,2,4),5],[4,ri(r,3,5)],[ri(r,6,9),2]];
+  plan.forEach(([g,e],i)=>{const ic=IC[i%IC.length];const a=g*e;let q;
+    if(i===2||i===5)q=`Madu has <b>${g} baskets</b>. Each basket has <b>${e}</b> ${ic}. How many altogether?`;
+    else if(i===6)q=`<b>${g} × ${e} = ?</b>`;
+    else if(i===7)q=`<b>${g} bears</b> each eat <b>${e}</b> honeycombs ${ic}. How many honeycombs is that?`;
+    else q=`<b>${g} groups</b> of <b>${e}</b> ${ic}. How many ${ic} altogether?`;
+    out.push({q,vis:i<6?groupsVis(g,e,ic):'',ans:a,skill:'mult',it:`${g}×${e}`,h:[`Count in ${e>g?g:e}s, or ${e}s.`,`${g} groups of ${e} is the same as ${g} × ${e}.`,`${Array.from({length:g},(_,k)=>e*(k+1)).join(', ')}…`]});});
+  return out;
+}
+/* ---- generators: Part 2 ---- */
+function genShares(){
+  const r=RR('shares');const out=[];
+  {const d=ri(r,3,9),v=ri(r,3,12);out.push({q:`<b>${d*v} rambutans</b> are shared <b>equally</b> by <b>${d} bearded pigs</b>. How many does each pig get?`,ans:v,skill:'mult',it:`${d*v}÷${d}`,h:['Sharing equally means dividing.',`${d*v} ÷ ${d} = ?`,`Which number times ${d} makes ${d*v}?`]});}
+  {let d,N;for(;;){d=ri(r,3,9);N=ri(r,20,60);if(N%d)break;}out.push({q:`<b>${N} figs</b> are shared equally by <b>${d} pigs</b>. Each pig gets the same number. How many figs are <b>left over</b>?`,ans:N%d,skill:'mult',it:`${N} mod ${d}`,h:[`Find the biggest number in the ${d} times table that is not more than ${N}.`,`${d} × ${Math.floor(N/d)} = ${d*Math.floor(N/d)}.`,`${N} − ${d*Math.floor(N/d)} = ?`]});}
+  {let d,N;for(;;){d=ri(r,3,9);N=ri(r,20,70);if(N%d)break;}out.push({q:`<b>${N} durians</b>, <b>${d} pigs</b>. Each pig gets the same number, and some are left over. How many does <b>each</b> pig get?`,ans:Math.floor(N/d),skill:'mult',it:`${N} div ${d}`,h:[`How many ${d}s fit into ${N}?`,`${d} × ${Math.floor(N/d)} = ${d*Math.floor(N/d)}, and ${d} × ${Math.floor(N/d)+1} = ${d*(Math.floor(N/d)+1)} is too many.`,`So each gets ${Math.floor(N/d)}.`]});}
+  {const d=ri(r,4,9),v=ri(r,4,9);out.push({q:`${d} × <b>?</b> = ${d*v}`,ans:v,skill:'mult',it:`${d}×?=${d*v}`,h:[`Count in ${d}s until you reach ${d*v}.`,`${d*v} ÷ ${d} = ?`,`${d} × ${v-1} = ${d*(v-1)}, one more ${d}…`]});}
+  {const d=ri(r,3,6),k=ri(r,3,8),N=d*k+ri(r,5,20);out.push({q:`The pigs found <b>${N} mangoes</b>. <b>${d} pigs</b> each eat <b>${k}</b> mangoes. How many mangoes are left?`,ans:N-d*k,skill:'mult',it:`${N}-${d}×${k}`,h:[`First: how many did they eat? ${d} × ${k}.`,`${d} × ${k} = ${d*k}.`,`${N} − ${d*k} = ?`]});}
+  {let d,N;for(;;){d=ri(r,3,6);N=ri(r,13,40);if(N%d)break;}out.push({q:`<b>${N} pigs</b> want to cross the river. Each raft carries <b>${d} pigs</b>. How many rafts do they need so that <b>everyone</b> crosses?`,ans:Math.ceil(N/d),skill:'mult',it:`rafts ${N}/${d}`,h:[`${d} × ${Math.floor(N/d)} = ${d*Math.floor(N/d)}. Is everyone across?`,`${N-d*Math.floor(N/d)} pigs are still waiting!`,'They need one more raft for the pigs left over.']});}
+  return out;
+}
+const rp=k=>`Rp ${k}.000`;
+function genMarket(){
+  const r=RR('market');const out=[];const MC=(q,ans,c,it,h,vis)=>{const M=mcOpts(r,ans,c,x=>x);out.push({q,vis:vis||'',...M,skill:'add',it,h});};
+  {const a=ri(r,2,6),b=ri(r,2,7);MC(`At the floating market, rambutans cost <b>${rp(a)}</b> and bananas cost <b>${rp(b)}</b>. How much for both?`,rp(a+b),[rp(a+b+1),rp(a+b-1),rp(a+b+2),rp(Math.abs(a-b)||1)],'add prices',['Just add the thousands.',`${a} + ${b} = ${a+b}.`,`So it is ${rp(a+b)}.`]);}
+  {const a=ri(r,1,3),b=ri(r,1,2);const t=a*2+b*5;MC(`Raja Udang pays with <b>${a}</b> × 💵 ${rp(2)} and <b>${b}</b> × 💵 ${rp(5)}. How much money is that?`,rp(t),[rp(t+2),rp(t-1),rp(a+b),rp(t+5)],'count notes',[`${a} notes of ${rp(2)} make ${rp(a*2)}.`,`${b} notes of ${rp(5)} make ${rp(b*5)}.`,`${a*2} + ${b*5} = ${t}.`]);}
+  {const p=ri(r,3,8);MC(`A durian costs <b>${rp(p)}</b>. You pay with <b>${rp(10)}</b>. How much <b>change</b> do you get back?`,rp(10-p),[rp(10-p+1),rp(10-p-1||9),rp(p),rp(10+p)],'change from 10',['Change = what you pay − the price.',`10 − ${p} = ?`,`Count up from ${p} to 10.`]);}
+  {const p=ri(r,2,5);MC(`One coconut costs <b>${rp(p)}</b>. How much do <b>2 coconuts</b> cost?`,rp(2*p),[rp(2*p+1),rp(p+2),rp(2*p-1),rp(3*p)],'double price',['Two coconuts = the price twice.',`${p} + ${p} = ?`,`Double ${p} is ${2*p}.`]);}
+  {const a=ri(r,3,7),b=ri(r,3,7);const yes=a+b<=10;MC(`You have <b>${rp(10)}</b>. Can you buy a fish for <b>${rp(a)}</b> AND a mango for <b>${rp(b)}</b>?`,yes?`Yes, with ${rp(10-a-b)} left`:'No, not enough money',[yes?'No, not enough money':`Yes, with ${rp(Math.max(0,10-a-b+2))} left`,`Yes, with ${rp(a)} left`,yes?`Yes, with ${rp(10-a-b+1)} left`:`Yes, with ${rp(1)} left`],'enough money?',[`Add the prices: ${a} + ${b}.`,`${a} + ${b} = ${a+b}. Is that more than 10?`,yes?`${a+b} is not more than 10. You have ${10-a-b} left.`:`${a+b} is more than 10.`]);}
+  {const a=ri(r,2,6),b=ri(r,2,6),c=ri(r,2,6);const t=a+b+c;MC(`Raja Udang buys three things: <b>${rp(a)}</b>, <b>${rp(b)}</b> and <b>${rp(c)}</b>. What is the total?`,rp(t),[rp(t+1),rp(t-1),rp(t+2),rp(a+b)],'add three prices',['Add two of them first.',`${a} + ${b} = ${a+b}.`,`${a+b} + ${c} = ?`]);}
+  return out;
+}
+function genHops(){const r=RR('hops10');const all=[];for(const f of 'abcde')for(let k=1;k<=5;k++)all.push(f+k);return [3,3,4].map(n=>{const start=pick(r,['a1','e1','a5','e5','c1']);const seeds=shuffle(all.filter(s=>s!==start&&s!=='c3'),r).slice(0,n);const m=knightMin(start,seeds);return{start,seeds,limit:m+1,min:m};});}
+/* ---- puzzles: Part 1 ---- */
+function pOtter(){const R=genRiverFrac();story([{who:'otter',text:'Splish! I\'m Berang the otter. I swim this river every day.'},{who:'otter',text:'But the Mist made my river maps blurry. Can you add and take away my fractions?'}],()=>roundsRun('n1','Otter River',R,{dots:true,unit:'River',bg:BG.pond,done:()=>nodeDone('n1','Otter River',['home'],[{who:'otter',text:'Splash-tastic! My maps are clear again.'},{who:'otter',art:ART.hornbill,text:'Did you know? Borneo is where hornbills come from. <b>Raja Kelabu was born here</b>, in this very forest.'}])}),BG.river);}
+function pRaffFuto(){const r=RR('rafffuto');const P=[makeFuto(5,6,9,r)];story([{who:'rafflesia',text:'Hello, small human! I\'m Rafflesia, the biggest flower in the world. Yes, I\'m a bit smelly. Sorry!'},{who:'rafflesia',text:'My puzzle uses signs: <b>&lt;</b> and <b>&gt;</b>. The pointy end always points to the smaller number.'}],()=>sudokuRun('n2','Rafflesia Puzzle',P,()=>FUTO_INTRO(5),{bg:BG.pond,hints:FUTO_HINTS,done:()=>nodeDone('n2','Rafflesia Puzzle',['seeds'],[{who:'rafflesia',text:'Lovely! I smell… happy!'},{who:'rafflesia',art:ART.hornbill,text:'Hornbills carry fruit seeds far away. <b>Many trees in this forest were planted by Raja Kelabu!</b>'}])}),BG.river);}
+function pRockBo(n){
+  const C=genChess2('rock'+n);const A=CH[n].halfA(sd());const L=n===9?{k:'ironwood',t:'Words carved in the bark: <i>"He hides at the top of the oldest tree: the Great Ironwood."</i>'}:{k:'storm2',t:'Words carved in the bark: <i>"The Badai Kabut is right above the forest now."</i>'};
+  story([{who:'narr',art:ART.board,text:'A huge flat stone covered in moss has a chessboard carved into it.'},{who:'narr',art:ART.board,text:'<i>"Checkmate in TWO, and my message is yours."</i>'}],()=>{startPuzzle('n3');
+    mate2(C.P,CH[n].nodes.nav[2].lb,'Mate in 2',()=>nodeDone('n3',CH[n].nodes.nav[2].lb,[L.k,'codeA'],[{who:'narr',art:ART.hornbill,text:L.t},{who:'narr',text:`And: <b>"The FIRST half of the ${CH[n].gateName} code is ${A.txt}."</b>`}]),C.h,'mate2');},BG.river);
+}
+function pDurian(){const R=genGroups();story([{who:'sunbear',text:'Hello! I\'m Madu the sun bear. I LOVE honey and fruit!'},{who:'sunbear',text:'I put my fruit into groups, but I can\'t count them all. Can you help?'}],()=>roundsRun('s1','Durian Groups',R,{dots:true,unit:'Basket',bg:BG.pond,done:()=>nodeDone('s1','Durian Groups',['fruit'],[{who:'sunbear',text:'Yum! Thank you!'},{who:'sunbear',art:ART.hornbill,text:'Raja Kelabu used to bring <b>fruit to every Guardian on their birthday</b>. He never forgot one.'}])}),BG.river);}
+function pPitcherFuto(){const r=RR('pitchfuto');const P=[makeFuto(4,6,4,r),makeFuto(4,4,5,r)];story([{who:'pitcher',text:'Glub glub! I\'m Kantong, the pitcher plant. I look like a little cup!'},{who:'kancil',text:'Fill in 1, 2, 3, 4. Watch the signs: <b>&lt;</b> means smaller, <b>&gt;</b> means bigger.'}],()=>sudokuRun('s2','Pitcher Puzzle',P,()=>FUTO_INTRO(4),{bg:BG.pond,hints:FUTO_HINTS,done:()=>nodeDone('s2','Pitcher Puzzle',['window'],[{who:'pitcher',text:'Glub! You\'re clever!'},{who:'pitcher',art:ART.hornbill,text:'Hornbill dads feed their family through a <b>tiny window in the nest</b>. They take care of everyone.'}])}),BG.river);}
+function pCivetChess(){
+  const C1=genChess2('jung1'),C2=genChess2('jung2');const B=CH[9].halfB(sd());
+  story([{who:'civet',text:'Psst! I\'m Musang the civet. I only come out at night… and I love chess!'},{who:'civet',text:'Two checkmates in one move, and I\'ll whisper you a secret.'}],()=>{startPuzzle('s3');
+    mate1(C1.P,'Civet Chess','Puzzle 1 of 2 · Mate in 1',()=>mate1(C2.P,'Civet Chess','Puzzle 2 of 2 · Mate in 1',()=>nodeDone('s3','Civet Chess',['rain','codeB'],[{who:'civet',art:()=>ART.bekantan(false),text:'Bekan the monkey saw Raja Kelabu <b>sitting alone in the rain</b>.'},{who:'civet',text:`And the secret: <b>"The SECOND half of the River Gate code is ${B.txt}."</b>`}]),C2.h,'mate1'),C1.h,'mate1');},BG.river);
+}
+/* ---- puzzles: Part 2 ---- */
+function pShares(){const R=genShares();story([{who:'beardedpig',text:'Oink! I\'m Jenggot, the bearded pig. Yes, pigs can have beards!'},{who:'beardedpig',text:'My family found lots of fruit. Help us share it fairly!'}],()=>roundsRun('n1','Fair Shares',R,{dots:true,unit:'Share',bg:BG.pond,done:()=>nodeDone('n1','Fair Shares',['oma'],[{who:'beardedpig',text:'Oink oink! Everyone is happy.'},{who:'beardedpig',art:()=>ART.orangutan(false),text:'Oma the orangutan is the oldest Guardian. <b>Oma never forgets a friend.</b>'}])}),BG.river);}
+function pFrogKen(){const r=RR('frogken');const P=[makeKenken(5,r)];story([{who:'treefrog',text:'Wheee! I\'m Terbang, the flying frog. I glide from tree to tree!'},{who:'treefrog',text:'Land on my lily-leaf puzzle: numbers <b>1 to 5</b>, once in every row and column. Each thick block makes its number with its sign.'}],()=>sudokuRun('n2','Flying Frog KenKen',P,()=>'Use <b>1–5</b> once in every row and column. Each block must make its number with its sign.',{bg:BG.pond,hints:()=>['Start with one-square blocks — that number is the answer.','Each row adds up to 15 (1+2+3+4+5).','For a × block, think: which numbers multiply to make it?'],done:()=>nodeDone('n2','Flying Frog KenKen',['presents'],[{who:'treefrog',text:'Ribbit-tastic!'},{who:'treefrog',art:ART.hornbill,text:'From the treetops I saw it: Raja Kelabu has <b>a present wrapped in leaves for every Guardian</b>.'}])}),BG.river);}
+function pMarket(){const R=genMarket();story([{who:'kingfisher',text:'Hello! I\'m Raja Udang, the kingfisher. I sell fish at the floating market!'},{who:'kingfisher',text:'In Borneo, people shop from boats on the river. Can you help me count my Rupiah?'}],()=>roundsRun('s1','Floating Market',R,{dots:true,unit:'Boat',bg:BG.pond,done:()=>nodeDone('s1','Floating Market',['lonely'],[{who:'kingfisher',text:'Thank you, little shopkeeper!'},{who:'kingfisher',art:ART.hornbill,text:'Every night Raja Kelabu sits at the top of the Ironwood and <b>looks at the stars alone</b>.'}])}),BG.river);}
+function pMothFuto(){const r=RR('mothfuto');const P=[makeFuto(4,4,5,r),makeFuto(4,3,6,r)];story([{who:'moth',text:'Flutter… I\'m Atlas, the giant moth. My wings are as big as your hands!'},{who:'kancil',text:'Another sign puzzle, {name}! 1, 2, 3, 4 in every row and column. The pointy end points to the smaller number.'}],()=>sudokuRun('s2','Moth Puzzle',P,()=>FUTO_INTRO(4),{bg:BG.pond,hints:FUTO_HINTS,done:()=>nodeDone('s2','Moth Puzzle',['brave'],[{who:'moth',text:'Flutter-ful!'},{who:'moth',art:ART.hornbill,text:'Oma says: <i>"Being kind to a lonely friend takes courage."</i>'}])}),BG.river);}
+function pHops(){
+  const R=genHops();const B=CH[10].halfB(sd());
+  story([{who:'kancil',text:'Hornbill chicks hop from branch to branch like chess knights!'},{who:'kancil',text:'Collect the fruit 🍒 the way a knight moves, {name}!'}],()=>{
+    startPuzzle('s3');let r=0;
+    const round=()=>{const Q=R[r];let cur=Q.start,hops=0;const got=new Set();
+      shell('Hornbill Hops',`Round ${r+1} of 3`,`<div class="q card">Hop like a chess knight and collect <b>all ${Q.seeds.length} fruits 🍒</b> in <b>${Q.limit} hops</b> or fewer.</div><div class="total">Hops: <b id="hp">0</b> / ${Q.limit}</div><div id="g"></div><button class="btn ghost" id="rs">↺ Start again</button>`,{hints:()=>['Which fruit is closest in knight hops?',`It can be done in ${Q.min} hops.`,'Sometimes you need to go the long way round.'],bg:BG.pond});
+      const draw=()=>grid5($('#g'),{cls:s=>[s===cur?'cur':'',kn(cur,s)?'can':'','pad'].join(' '),cell:s=>s===cur?'<span class="kn">♞︎</span>':(Q.seeds.includes(s)&&!got.has(s)?'🍒':''),tap:s=>{if(s===cur)return;if(!kn(cur,s)){toast('Knights hop in an L-shape!');return;}sfx('tap');cur=s;hops++;if(Q.seeds.includes(s))got.add(s);$('#hp').textContent=hops;
+        if(got.size===Q.seeds.length){logA('chess','knight fruit',true);draw();flash(true,'All fruit collected!',()=>{r++;r<R.length?round():fin();});return;}
+        if(hops>=Q.limit){pzMiss('chess','knight fruit');flash(false,'Out of hops! Try a different route.');reset();return;}draw();}});
+      const reset=()=>{cur=Q.start;hops=0;got.clear();$('#hp').textContent=0;draw();};$('#rs').onclick=reset;draw();};
+    const fin=()=>nodeDone('s3','Hornbill Hops',['east','codeB'],[{who:'kancil',art:ART.hornbill,text:'A hornbill chick chirps: <i>"Grandpa Raja flew <b>east</b>, over the sea, toward the islands where the sun rises."</i>'},{who:'kancil',text:`And: <b>"The SECOND half of the Ironwood Gate code is ${B.txt}."</b>`}]);
+    round();},BG.river);
+}
+/* ---- team missions ---- */
+function boat9(seed){const r=rng(cyrb53(seed+'|boat9'));for(;;){const q=ri(r,2,6),p=ri(r,1,q-1);if(gcd(p,q)!==1)continue;const k=ri(r,2,8),v=p*k;if(v<2||v>10)continue;const m=pick(r,[2,3,4,5,10]);if(v*m>60)continue;return{N:q*k,p,q,k,v,m,tot:v*m};}}
+function feast10(seed){const r=rng(cyrb53(seed+'|feast10'));for(;;){const d=ri(r,3,9),v=ri(r,3,12),m=ri(r,7,19);if((v%10)+(m%10)<10&&r()<.6)continue;return{N:d*v,d,v,m,tot:v+m};}}
+function halfA9(seed){const r=RR('gate9A',seed);for(;;){const q=ri(r,2,9),k=ri(r,3,12),v=q*k;if(v>=10&&v<=99)return{txt:`the number of fruits in the whole basket, if 1/${q} of the basket is ${k} fruits`,v,q,k};}}
+function halfB9(seed){const r=RR('gate9B',seed);for(;;){const b=pick(r,[2,3,4,5,10]),a=ri(r,2,9),v=a*b;if(v>=10&&v<=50)return{txt:`${a} groups of ${b}`,v,a,b};}}
+function halfA10(seed){const r=RR('gate10A',seed);const d=ri(r,2,9),v=ri(r,10,Math.floor(99/d));return{txt:`${d*v} ÷ ${d}`,v,d,N:d*v};}
+function halfB10(seed){const r=RR('gate10B',seed);for(;;){const a=ri(r,31,95),b=ri(r,12,29);if(a%10<b%10&&a-b>=10)return{txt:`${a} − ${b}`,v:a-b,a,b};}}
+function crates9(){
+  const r=RR('crates9');const pairs=[[0,1],[0,2],[1,2]];
+  if(isNav()){const FAM=[[[1,2],[1,4],[3,4],[1,8],[3,8],[5,8],[7,8]],[[1,2],[1,3],[2,3],[1,6],[5,6]],[[1,2],[1,5],[2,5],[3,10],[7,10],[1,10]]];
+    for(;;){const v=shuffle(pick(r,FAM).slice(),r).slice(0,3);const pr=pick(r,pairs);const t=fadd(v[pr[0]],v[pr[1]]);if(t[0]>=t[1])continue;if(pairs.filter(p=>feq(fadd(v[p[0]],v[p[1]]),t)).length!==1)continue;return{vals:v,t,expr:flab(t)};}}
+  for(;;){const v=shuffle(Array.from({length:38},(_,i)=>i+11),r).slice(0,3).map(n=>[n,1]);const pr=pick(r,pairs);const t=v[pr[0]][0]+v[pr[1]][0];if(t>99)continue;if(pairs.filter(p=>v[p[0]][0]+v[p[1]][0]===t).length!==1)continue;const fs=[];for(let a=2;a<=10;a++)if(t%a===0&&t/a>=2&&t/a<=10)fs.push([a,t/a]);if(!fs.length)continue;const f=pick(r,fs);return{vals:v,t:[t,1],expr:`${f[0]} × ${f[1]}`};}
+}
+function crates10(){
+  const r=RR('crates10');const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  if(isNav()){for(;;){const D=pick(r,[6,8,10,12]);const all=[];for(let n=1;n<D;n++)all.push(fsimp([n,D]));const v=shuffle(all,r).slice(0,4);const pr=pick(r,pairs);const t=fadd(v[pr[0]],v[pr[1]]);if(t[0]>=t[1]||t[1]*3>36)continue;if(pairs.filter(p=>feq(fadd(v[p[0]],v[p[1]]),t)).length!==1)continue;return{vals:v,t,expr:`${t[0]*3}/${t[1]*3}`};}}
+  for(;;){const v=shuffle(Array.from({length:30},(_,i)=>i+11),r).slice(0,4).map(n=>[n,1]);const pr=pick(r,pairs);const t=v[pr[0]][0]+v[pr[1]][0];if(pairs.filter(p=>v[p[0]][0]+v[p[1]][0]===t).length!==1)continue;const k=ri(r,5,19);if(t+k>99)continue;return{vals:v,t:[t,1],expr:`${t+k} − ${k}`};}
+}
+function twinFutoStep(next){
+  startPuzzle('coop');const C=G.progress.coop;const r=rng(cyrb53(C.seed+'|twinfuto'));let P=null;while(!P)P=makeFuto(4,4,6,r);
+  const gi=P.givens.map((v,i)=>v?i:-1).filter(i=>i>=0);const nav=isNav();const mineG=new Set(gi.filter((_,k)=>nav?k%2===0:k%2===1));const mineI=P.ineq.filter((_,k)=>nav?k%2===0:k%2===1);
+  const P2={...P,givens:P.givens.map((v,i)=>mineG.has(i)?v:0),ineq:mineI};
+  shell('Twin Sign Puzzle','Team mission 2 of 3',`<div class="q card">${nav?'🧭':'⚡'} You and your partner have the <b>same puzzle</b>, but each of you sees only <b>half of the numbers and half of the signs</b>. Tell each other everything — like <b>"top row: first square is 2, and it is smaller than the next one!"</b></div><div id="sdk"></div>`,{cls:'night',bg:BG.gate,hints:()=>['Read ALL your numbers and signs to your partner first.','Draw your partner\'s signs in your head, or say them again when you need them.','1–4 once in every row and column. The pointy end points to the smaller number.']});
+  sudokuUI($('#sdk'),P2,()=>{logA('team','twin futoshiki',true);flash(true,'Your puzzle is complete! Wait for your partner too.',next);},()=>pzMiss('team','twin futoshiki'));
+}
+function blindRaftStep(next){
+  startPuzzle('coop');const C=G.progress.coop;const r=rng(cyrb53(C.seed+'|blindraft'));let P=null;for(let t=0;t<20&&!P;t++)P=genRook(r,4,5);const lim=P.min+2;const nav=isNav();
+  shell('Blind Raft','Team mission 2 of 3',`<div class="q card">${nav?`🧭 Rain hides the <b>landing place</b> 🚩 from you, but you can see every <b>rock</b> 🪨. The Swift can see the landing place. Ask: <b>"Which square is it on?"</b>`:`⚡ Rain hides the <b>rocks</b> from you, but you can see the <b>landing place</b> 🚩. Tell the Navigator which square it is on (like <b>"b2"</b>). The Navigator will tell you which way to paddle.`}<br>The raft 🛶 drifts until it bumps into a rock or the riverbank. Make it <b>stop</b> on the landing place in <b>${lim} moves</b> or fewer.</div><div id="rk"></div>`,{cls:'night',bg:BG.gate,hints:()=>nav?['Ask the Swift for the landing square first.','The raft only stops at a rock or the bank.','Tell the Swift each move: "up", "left"…']:['Say the landing square out loud: letter first, then number.','Ask the Navigator for each move.','If your raft stops early, it hit a hidden rock — tell the Navigator!']});
+  rookBoard($('#rk'),P,{limit:lim,showRocks:nav,showGoal:!nav,piece:'🛶',tile:'water',missMsg:'Out of moves! Plan it again together.',win:()=>{logA('team','blind raft',true);flash(true,'Your raft reached the landing place! Wait for your partner too.',next);},miss:()=>pzMiss('team','blind raft')});
+}
+function pGate9(){gateGeneric6(9);}
+function pGate10(){gateGeneric6(10);}
+function gateGeneric6(n){
+  const C=G.progress.coop,CF=CH[n];
+  if(G.progress.done.coop){story([{who:CF.gArt,text:CF.guardTalk}],showMap,BG.gate);return;}
+  teamLink(()=>{C.seed=coopSeed();if(!(C.step>=1))C.step=1;save();gateStep6(n);},showMap,CF.gateName+' · Team Link');
+}
+function gateStep6(n){
+  const C=G.progress.coop,CF=CH[n];const go=s=>{C.step=s;save();gateStep6(n);};
+  if(C.step===1){exchangeStep(CF.ex(C.seed),()=>flash(true,CF.exDone,()=>go(2)));return;}
+  if(C.step===2){if(n===9)twinFutoStep(()=>go(3));else blindRaftStep(()=>go(3));return;}
+  lockGeneric(n);
+}
+function showIntro9(){
+  story([
+    {who:'narr',art:()=>ART.tree(false),text:'Eight Guardians are free! Jaya\'s sharp eyes saw Raja Kelabu fly west, to the great rainforest of <b>Borneo</b> — Kalimantan, the land of hornbills.'},
+    {who:'narr',art:()=>ART.bekantan(true),text:'Here lives <b>Bekan the Proboscis Monkey</b>, Guardian of the rivers. The Mist has turned him to stone at the <b>River Gate</b>.'},
+    {who:'kancil',text:'So many rivers! Use the <b>rope swings</b> 🌿. Walk onto a rope post and you will swing across to the post with the <b>same colour ribbon</b>.'},
+    isNav()?{who:'kancil',text:'Navigator {name}: find out why Raja Kelabu came to <b>Borneo</b>.'}:{who:'kancil',text:'Swift {name}: find out what Raja Kelabu used to do for his <b>friends</b>.'},
+    {who:'kancil',text:'This chapter has two parts. First, free Bekan at the River Gate!'}
+  ],()=>{G.progress.intro=true;save();showWorld();},BG.river);
+}
+function showIntro10(){
+  story([
+    {who:'bekantan',text:'Honk! Thank you, Rangers! Now follow the river to the <b>Great Ironwood</b>, the oldest tree in Borneo.'},
+    {who:'narr',art:()=>ART.orangutan(true),text:'At its roots, <b>Oma the Orangutan</b>, the oldest and wisest Guardian, is frozen at the <b>Ironwood Gate</b>.'},
+    {who:'bekantan',text:'The river islands in the middle are tricky. Some rope swings lead nowhere… choose carefully!'},
+    isNav()?{who:'kancil',text:'Navigator {name}: find out what Raja Kelabu has been <b>keeping</b> for his friends.'}:{who:'kancil',text:'Swift {name}: find out <b>where Raja Kelabu flew next</b>.'},
+    {who:'kancil',text:'Part 2 — free Oma at the Ironwood Gate!'}
+  ],()=>{G.progress.intro=true;save();showWorld();},BG.river);
+}
+/* ---- jungle painter ---- */
+function paintJungle(c,b,x,y,X,Y,T,ch){
+  if(b==='river'){c.fillStyle=(x+y)%2?'#4f9a8a':'#53a08f';c.fillRect(X,Y,T+1,T+1);c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=T*.04;c.beginPath();const o=hash(x,y)*T*.4;c.moveTo(X+T*.1+o,Y+T*.4);c.quadraticCurveTo(X+T*.3+o,Y+T*.3,X+T*.5+o,Y+T*.4);c.stroke();return;}
+  if(b==='jwall'){c.fillStyle='#1b4d2e';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#235f39';for(let i=0;i<3;i++)ell(c,X+T*hash(x+i,y),Y+T*hash(x,y+i),T*.3,T*.22);return;}
+  c.fillStyle=(x+y)%2?'#5d8a3a':'#628f3e';c.fillRect(X,Y,T+1,T+1);c.fillStyle='rgba(56,94,32,.6)';for(let i=0;i<3;i++)ell(c,X+T*hash(x*3+i,y),Y+T*hash(x,y*3+i),T*.08,T*.04);
+  if(b==='jpath'){c.fillStyle='#a1785a';c.fillRect(X+T*.14,Y,T*.72,T+1);c.fillStyle='#8d6748';ell(c,X+T*(.3+hash(x,y)*.4),Y+T*.4,T*.08,T*.05);}
+  if(b==='rafflesia'){c.fillStyle='#c62828';for(let k=0;k<5;k++){const a=k/5*Math.PI*2;ell(c,X+T*.5+Math.cos(a)*T*.16,Y+T*.52+Math.sin(a)*T*.16,T*.12,T*.1);}c.fillStyle='#4a0f0f';ell(c,X+T*.5,Y+T*.52,T*.09,T*.09);}
+  if(b==='logb'){c.fillStyle='#53a08f';c.fillRect(X,Y,T+1,T+1);c.fillStyle='#8d5b34';for(let i=0;i<3;i++){c.fillRect(X+T*.12,Y+i*T/3+T*.04,T*.76,T*.25);}c.fillStyle='#6d4425';c.fillRect(X+T*.12,Y,T*.06,T+1);c.fillRect(X+T*.82,Y,T*.06,T+1);}
+  if(b==='swing'){const col=SWING_COL[ch]||'#fff';const land=W.base[y][x];c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.5,Y+T*.88,T*.3,T*.08);c.fillStyle='#6d4c41';c.fillRect(X+T*.44,Y+T*.12,T*.12,T*.76);c.fillStyle='#4e342e';c.fillRect(X+T*.2,Y+T*.1,T*.6,T*.1);c.strokeStyle='#7cb342';c.lineWidth=T*.06;c.beginPath();c.moveTo(X+T*.72,Y+T*.18);c.quadraticCurveTo(X+T*.9,Y+T*.5,X+T*.7,Y+T*.72);c.stroke();c.fillStyle=col;c.strokeStyle='#263238';c.lineWidth=1.5;c.beginPath();c.moveTo(X+T*.56,Y+T*.24);c.lineTo(X+T*.9,Y+T*.32);c.lineTo(X+T*.56,Y+T*.42);c.closePath();c.fill();c.stroke();}
+  const below=y+1<WH?W.base[y+1][x]:'';if(b!=='logb'&&below==='river'){c.fillStyle='rgba(40,60,30,.35)';c.fillRect(X,Y+T*.86,T+1,T*.14);}
+}
+function paintJTree(c,x,y,T){const X=x*T,Y=y*T;c.fillStyle='rgba(0,0,0,.18)';ell(c,X+T*.55,Y+T*.9,T*.4,T*.1);c.fillStyle='#5d4037';c.fillRect(X+T*.42,Y+T*.5,T*.16,T*.42);c.fillStyle='#2e7d32';ell(c,X+T*.5,Y+T*.38,T*.46,T*.34);c.fillStyle='#388e3c';ell(c,X+T*.36,Y+T*.3,T*.24,T*.2);ell(c,X+T*.64,Y+T*.34,T*.22,T*.18);c.fillStyle='#43a047';ell(c,X+T*.5,Y+T*.2,T*.18,T*.12);}
+
+CH[9]={n:9,label:'Chapter 6 · Part 1',name:'Borneo Rainforest: The River',guardian:'Bekan the Proboscis Monkey',gArt:'bekantan',map:WMAP9,style:'jungle',nodes:NODES9,art:{nav:['otter','rafflesia','board'],swift:['sunbear','pitcher','civet']},nn:{nav:['Berang the Otter','the Rafflesia Flower','the River Chess Rock'],swift:['Madu the Sun Bear','Kantong the Pitcher Plant','Musang the Civet']},
+  crates:crates9,crateWord:'Durians',gateName:'River Gate',gate:()=>pGate9(),intro:()=>showIntro9(),spots:FEATHER_SPOTS9,hiddenFeathers:true,eyes:true,riddle:genRiddle3,chess:genChess2,halfA:halfA9,halfB:halfB9,
+  sign:()=>`<b>The Jungle Sign says:</b><br>"Push two durians onto the two stone circles. Together they must make exactly <b>${crates9().expr}</b>. Then the Mist on the bridge will clear."`,
+  liftMsg:'Clear the Mist on the bridge first: push two durians onto the stone circles.',crateDone:'✨ The stone circles glow, and the Mist on the bridge melts away!',
+  mist:id=>id==='A'?`Thick Mist! Help ${CH[9].nn[G.role][0]} first.`:id==='B'?'Mist covers the bridge. Push two durians onto the stone circles first!':'Thick Mist hides the River Gate. Finish your three places first.',
+  guardTalk:'Honk honk! Want to see me jump across the whole river? 🐒',
+  ex:seed=>{const S=boat9(seed);return{title:'River Gate · Mango Boats',navQ:`Bekan picked <b>${S.N} mangoes</b> and put ${fracH(S.p,S.q)} of them in one boat. How many mangoes are in the boat?`,navAns:S.v,navH:[`1/${S.q} of ${S.N} is ${S.k}.`,`${S.p} × ${S.k} = ?`],navWait:'The Swift will count all the boats. <b>Type the total the Swift tells you:</b>',swiftAsk:'The mango boats are coming! <b>Ask the Navigator: "How many mangoes are in one boat?"</b> Type their answer:',swiftQ:`There are <b>${S.m} boats</b>, and each boat has <b>${S.v}</b> mangoes. How many mangoes altogether? (${S.m} × ${S.v})`,swiftVis:S.v*S.m<=40?groupsVis(S.m,S.v,'🥭'):'',swiftAns:S.tot,swiftH:[`Count in ${S.v}s, ${S.m} times.`,`${S.m} × ${S.v} = ?`],swiftSkill:'mult'};},exDone:'The mango boats arrive safely!',
+  clues:()=>isNav()?[['home','🏡 Borneo is where hornbills come from. Raja Kelabu was born here.'],['seeds','🌱 Hornbills carry fruit seeds far away. Many trees here were planted by him!'],['ironwood','🌳 He hides at the top of the oldest tree: the Great Ironwood.'],['codeA',`🔢 River Gate code, FIRST two digits: ${halfA9(sd()).txt}.`]]:[['fruit','🍈 He used to bring fruit to every Guardian on their birthday.'],['window','🪺 Hornbill dads feed their family through a tiny window in the nest.'],['rain','🌧️ Bekan saw him sitting alone in the rain.'],['codeB',`🔢 River Gate code, LAST two digits: ${halfB9(sd()).txt}.`]],
+  hints:['Only Night Eyes can see it… near the start','Glowing near the durians','Hidden near the top — maybe on an island?'],
+  hintA:A=>[`If 1/${A.q} is ${A.k} fruits, the whole basket is ${A.q} parts.`,`${A.q} × ${A.k} = ${A.v}. Your half goes first!`],hintB:B=>[`${B.a} groups of ${B.b} means ${B.a} × ${B.b}.`,`${B.a} × ${B.b} = ${B.v}. The Navigator's half goes first!`],
+  objective:()=>{const C=CH[9],nd=C.nodes[G.role],d=G.progress.done,nm=C.nn[G.role];
+    if(!d[nd[0].id])return `Find ${nm[0]} near the start and help.`;
+    if(!d[nd[1].id])return `The Mist has cleared! Go north and find ${nm[1]}.`;
+    if(!G.progress.boulder)return 'Mist covers the bridge! Read the sign, then push two durians onto the stone circles.';
+    if(!d[nd[2].id])return `Cross the bridge, then use the rope swings 🌿 to reach ${nm[2]}. Same colour ribbons are connected!`;
+    if(!d.coop)return 'Your clues are ready! Meet your partner at the River Gate at the very top.';
+    return 'Bekan is free! Part 2 is open in the chapter list. Or hunt for golden feathers with 👁 Night Eyes.';},
+  ending:()=>[
+    {who:'narr',art:ART.gate,text:'The River Gate opens, and the river sparkles in the sunshine!'},
+    {who:'narr',art:()=>ART.bekantan(true),cls:'thaw',text:'The grey stone around Bekan cracks and falls away…'},
+    {who:'bekantan',art:()=>ART.bekantan(false),text:'HONK! I can move again! Thank you, Rangers. I\'m Bekan.'},
+    {who:'bekantan',text:'My gift is <b>River Leap</b>. I can jump across any river in one big leap!'},
+    {who:'bekantan',art:ART.hornbill,text:'I saw Raja Kelabu in the rain, but I didn\'t know what to say to him… so I said nothing. I wish I had said hello.'},
+    {who:'kancil',text:'<b>Part 1 complete!</b> Part 2, the Great Ironwood, is now open in the chapter list.'}]};
+CH[10]={n:10,label:'Chapter 6 · Part 2',name:'Borneo Rainforest: Great Ironwood',guardian:'Oma the Orangutan',gArt:'orangutan',map:WMAP10,style:'jungle',nodes:NODES10,art:{nav:['beardedpig','treefrog','board'],swift:['kingfisher','moth','board']},nn:{nav:['Jenggot the Bearded Pig','Terbang the Flying Frog','the Ironwood Chess Rock'],swift:['Raja Udang the Kingfisher','Atlas the Giant Moth','the Hornbill Hops board']},
+  crates:crates10,crateWord:'Durians',gateName:'Ironwood Gate',gate:()=>pGate10(),intro:()=>showIntro10(),spots:FEATHER_SPOTS10,hiddenFeathers:true,eyes:true,riddle:genRiddle3,chess:genChess2,halfA:halfA10,halfB:halfB10,
+  sign:()=>`<b>The Jungle Sign says:</b><br>"Push two durians onto the two stone circles. Together they must make exactly <b>${crates10().expr}</b>. Then the Mist on the bridge will clear."${isNav()?'<br><i>Tip: the durians may show a simpler fraction!</i>':''}`,
+  liftMsg:'Clear the Mist on the bridge first: push two durians onto the stone circles.',crateDone:'✨ The stone circles glow, and the Mist on the bridge melts away!',
+  mist:id=>id==='A'?`Thick Mist! Help ${CH[10].nn[G.role][0]} first.`:id==='B'?'Mist covers the bridge. Push two durians onto the stone circles first!':'Thick Mist hides the Ironwood Gate. Finish your three places first.',
+  guardTalk:'Hello again, dear Ranger. I remember your name, you know. I never forget a friend. 🧡',
+  ex:seed=>{const S=feast10(seed);return{title:'Ironwood Gate · Rambutan Feast',navQ:`<b>${S.N} rambutans</b> are shared equally by <b>${S.d} orangutans</b>. How many does each orangutan get?`,navAns:S.v,navH:['Sharing equally means dividing.',`${S.N} ÷ ${S.d} = ?`],navWait:'The Swift will add Oma\'s gift. <b>Type the total the Swift tells you:</b>',swiftAsk:'Feast time! <b>Ask the Navigator: "How many rambutans does each orangutan get?"</b> Type their answer:',swiftQ:`Then Oma gives each orangutan <b>${S.m}</b> more. How many does each one have now? (${S.v} + ${S.m})`,swiftVis:`<div class="tovis">${tensOnes(S.v)}<b>+</b>${tensOnes(S.m)}</div>`,swiftAns:S.tot,swiftH:['Add the ones first, then the tens.',`${S.v} + ${S.m} = ?`],swiftSkill:'add'};},exDone:'What a feast!',
+  clues:()=>isNav()?[['oma','🧡 Oma the orangutan never forgets a friend.'],['presents','🎁 He has a present wrapped in leaves for every Guardian.'],['storm2','⛈️ The Badai Kabut is right above the forest now.'],['codeA',`🔢 Ironwood Gate code, FIRST two digits: ${halfA10(sd()).txt}.`]]:[['lonely','🌙 Every night he sits at the top of the Ironwood and looks at the stars alone.'],['brave','🦸 "Being kind to a lonely friend takes courage."'],['east','🌅 He flew east, over the sea, toward the islands where the sun rises.'],['codeB',`🔢 Ironwood Gate code, LAST two digits: ${halfB10(sd()).txt}.`]],
+  hints:['Only Night Eyes can see it… near the start','On an island, or beside the durians','Hidden high near the Ironwood Gate'],
+  hintA:A=>['Sharing equally means dividing.',`${A.N} ÷ ${A.d} = ${A.v}, because ${A.d} × ${A.v} = ${A.N}. Your half goes first!`],hintB:B=>['Take away the tens first, then the ones.',`${B.a} − ${B.b} = ${B.v}. The Navigator's half goes first!`],
+  objective:()=>{const C=CH[10],nd=C.nodes[G.role],d=G.progress.done,nm=C.nn[G.role];
+    if(!d[nd[0].id])return `Find ${nm[0]} near the start and help.`;
+    if(!d[nd[1].id])return `Cross the bridge and use the rope swings 🌿 to reach ${nm[1]} on the river islands.`;
+    if(!G.progress.boulder)return 'Mist covers the top bridge! Read the sign, then push two durians onto the stone circles.';
+    if(!d[nd[2].id])return `Cross the top bridge and find ${nm[2]}.`;
+    if(!d.coop)return 'Your clues are ready! Meet your partner at the Ironwood Gate at the very top.';
+    return 'Oma is free! Chapter 6 is complete. Hunt for golden feathers with 👁 Night Eyes, or start a New Game.';},
+  ending:()=>[
+    {who:'narr',art:ART.gate,text:'The Ironwood Gate opens, and warm light fills the whole forest!'},
+    {who:'narr',art:()=>ART.orangutan(true),cls:'thaw',text:'The stone around Oma cracks slowly, piece by piece…'},
+    {who:'orangutan',art:()=>ART.orangutan(false),text:'Ahh… thank you, little Rangers. I am Oma, the oldest of all the Guardians.'},
+    {who:'orangutan',text:'My gift is <b>Forest Memory</b>. I never forget a friend — not their name, not their song, not their birthday.'},
+    {who:'orangutan',art:ART.hornbill,text:'I remember Raja Kelabu\'s festival songs. When you find him, I will help you remind him that he is <b>not forgotten</b>.'},
+    {who:'orangutan',text:'He flew east, over the sea, and the storm followed him. Be brave, Rangers.'},
+    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 6 complete!</b> Ten Guardians are free. Chapter 7 is coming soon…'}]};
 
 /* ========== JOURNAL ========== */
 function showJournal(back){
@@ -2318,8 +2580,8 @@ function showJournal(back){
   app.innerHTML=`<div class="screen mapscreen"><div class="bar"><button class="iconbtn" id="bk">‹</button><div class="who">Ranger Journal<span>${esc(G.name)} · ${isNav()?'NAVIGATOR':'SWIFT'}</span></div></div>
     <h3>💎 Secret treasures · ${CHP().label} (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
     <h3 style="margin-top:14px">🔍 My clues</h3>${clues.filter(c=>Cl[c[0]]).map(c=>`<div class="clue">${c[1]}</div>`).join('')||'<p class="small">No clues yet. Explore the map!</p>'}
-    <h3 style="margin-top:14px">🐾 Guardians freed (${[1,2,3,4,5,6,7,8].filter(chFreed).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>{const g=[['tarsi',1],['cendra',2],['komo',3],['bara',4],['dugong',5],['shark',6],['leopard',7],['eagle',8]][i];return g&&chFreed(g[1])?`<div style="background:#fdf6e3">${ART[g[0]](false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>';}).join('')}</div>
-    <p class="small">${[chFreed(1)?'Tarsi — Night Eyes.':'',chFreed(2)?'Cendra — Sky Dance.':'',chFreed(3)?'Komo — Iron Scales.':'',chFreed(4)?'Bara — Mighty Stomp.':'',chFreed(5)?'Duyu — Healing Song.':'',chFreed(6)?'Bintang — Great Current.':'',chFreed(7)?'Tutul — Silent Paws.':'',chFreed(8)?'Jaya — Far Sight.':''].filter(Boolean).join(' ')}</p></div>`;
+    <h3 style="margin-top:14px">🐾 Guardians freed (${[1,2,3,4,5,6,7,8,9,10].filter(chFreed).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>{const g=[['tarsi',1],['cendra',2],['komo',3],['bara',4],['dugong',5],['shark',6],['leopard',7],['eagle',8],['bekantan',9],['orangutan',10]][i];return g&&chFreed(g[1])?`<div style="background:#fdf6e3">${ART[g[0]](false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>';}).join('')}</div>
+    <p class="small">${[chFreed(1)?'Tarsi — Night Eyes.':'',chFreed(2)?'Cendra — Sky Dance.':'',chFreed(3)?'Komo — Iron Scales.':'',chFreed(4)?'Bara — Mighty Stomp.':'',chFreed(5)?'Duyu — Healing Song.':'',chFreed(6)?'Bintang — Great Current.':'',chFreed(7)?'Tutul — Silent Paws.':'',chFreed(8)?'Jaya — Far Sight.':'',chFreed(9)?'Bekan — River Leap.':'',chFreed(10)?'Oma — Forest Memory.':''].filter(Boolean).join(' ')}</p></div>`;
   $('#bk').onclick=back;
 }
 
@@ -2349,7 +2611,7 @@ function showParent(){
       <label>Role on this phone</label><select id="rl"><option value="nav" ${isNav()?'selected':''}>Navigator (older)</option><option value="swift" ${!isNav()?'selected':''}>Swift (younger)</option></select>
       <div class="small">Changing the role restarts Chapter 1 for this phone.</div><button class="btn green" id="sp">Save profile</button></div>
     <div class="card"><b>Reset</b><button class="btn ghost" id="rc">New Game with new puzzles (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
-    <p class="small center">Guardians of Nusantara · prototype v0.8</p></div>`;
+    <p class="small center">Guardians of Nusantara · prototype v0.9</p></div>`;
   $('#bk').onclick=showTitle;
   $('#p15').onclick=()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showParent();};
   $('#rd').onclick=()=>{G.daily.ok=false;save();toast('Duty check undone');showParent();};
