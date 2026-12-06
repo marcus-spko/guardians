@@ -212,6 +212,15 @@ table.rep{width:100%;border-collapse:collapse;font-size:14px}table.rep td,table.
 .skyg{display:grid;max-width:340px;margin:8px auto;gap:0}.skyg .sc{border:1px solid #cfc3a6}.skc{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#6a1b9a;aspect-ratio:1/1}
 .sc.tw{position:relative;overflow:hidden}.sc .twr{position:absolute;left:28%;right:28%;bottom:0;background:rgba(121,85,72,.22);border-radius:4px 4px 0 0;font-style:normal}.sc.tw span{position:relative;z-index:1}
 .sc .cg.hid{color:#9e9e9e}
+.giftgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.giftc{background:#fdf6e3;border-radius:14px;padding:6px 8px 8px;color:#2b2416;text-align:center;border:3px solid transparent;box-shadow:0 3px 0 rgba(0,0,0,.25)}.giftc.on{border-color:#f2b632;background:#fff3cf}.giftc.lock{opacity:.45}.giftc .ga svg{width:56px;height:56px}.giftc b{display:block;font-size:15px}.giftc span{display:block;font-size:12px;line-height:1.25}
+#finb{display:flex;flex-direction:column;gap:8px}.fintop{display:flex;align-items:center;gap:8px;color:#fff}.finclock{flex:1;height:12px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}.finclock i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ffe082);transition:width .1s linear}
+.finstorm{position:relative;text-align:center}.stormsvg{width:190px;height:133px}.hpbar{height:14px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;margin:2px 10px}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#7e57c2,#b39ddb);transition:width .3s}
+.fdmg{position:absolute;left:0;right:0;top:30px;font-size:30px;font-weight:900;opacity:0;pointer-events:none}.fdmg.good{color:#ffe082}.fdmg.bad{color:#ef9a9a}.fdmg.go{animation:fdm .9s ease-out}@keyframes fdm{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+.runebox{background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:6px 10px;text-align:center;font-size:15px}.runebox b{font-size:22px;color:#ffe082}
+.fch button{font-size:22px;padding:12px 4px}.fch button.ok{background:#c8e6c9}.fch button.no{background:#ffcdd2;opacity:.6}.fch button.hint{box-shadow:0 0 0 4px #ffe082}
+.giftrow{display:flex;gap:6px}.gbtn{flex:1;background:#fdf6e3;border-radius:12px;padding:4px;font-size:12px;font-weight:700;color:#2b2416}.gbtn span svg{width:34px;height:34px;display:block;margin:0 auto}.gbtn.used{opacity:.35}
+.memgrid{display:grid;gap:8px}.memc{background:#fdf6e3;color:#2b2416;border-radius:14px;padding:10px;text-align:left;font-size:15px;display:flex;gap:10px;align-items:center}.memc span{font-size:26px}.memc.on{background:#c8e6c9}
+.cert{background:#fffdf5;color:#2b2416;border-radius:18px;margin:10px;padding:16px;text-align:center;border:6px double #c9a227}.certh{font-size:20px;font-weight:900;color:#8d6e00}.certn{font-size:28px;font-weight:900;margin:4px 0}.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}.certs b{display:block;font-size:22px}.certs span{font-size:11px}.certg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:8px 0}.certg svg{width:100%;height:auto}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .thaw{animation:thaw 2.2s ease forwards}
@@ -1142,6 +1151,7 @@ function bang(c,x,y,T){c.fillStyle='#f2b632';ell(c,x,y,T*.17,T*.17);c.fillStyle=
 
 /* ---- screen ---- */
 function showWorld(){
+  if(CHP().finale){showFinale();return;}
   SCREEN='world';IN_PUZZLE=false;loadImgs();
   if(W&&W.raf)cancelAnimationFrame(W.raf);
   W=worldBuild();W.path=[];W.goal=null;W.hold=null;W.steps=0;W.tapMark=null;
@@ -1517,7 +1527,7 @@ function switchChapter(n){
   if(b){G.progress=b.progress;G.seed=b.seed;G.link=b.link;G.world=b.world;}else{G.progress=freshProgress();G.seed=1+Math.floor(Math.random()*999);G.link=null;G.world=null;}
   G.chap=n;save();
 }
-const CHAPTERS=[{id:1,label:'Chapter 1',title:'The Whispering River',sub:'Free Tarsi the Tarsier'},{id:2,label:'Chapter 2',title:'The Orchid Canopy',sub:'Free Cendra the Bird-of-Paradise'},{id:3,label:'Chapter 3 · Part 1',title:'Volcano Isle: Ash Beach',sub:'Free Komo the Komodo'},{id:4,label:'Chapter 3 · Part 2',title:'Volcano Isle: Crater Ridge',sub:'Free Bara the Javan Rhino'},{id:5,label:'Chapter 4 · Part 1',title:'Coral Sea: The Reef',sub:'Free Duyu the Dugong'},{id:6,label:'Chapter 4 · Part 2',title:'Coral Sea: The Deep Blue',sub:'Free Bintang the Whale Shark'},{id:7,label:'Chapter 5 · Part 1',title:'Misty Mountains: Cloud Forest',sub:'Free Tutul the Javan Leopard'},{id:8,label:'Chapter 5 · Part 2',title:'Misty Mountains: Frozen Peak',sub:'Free Jaya the Javan Hawk-Eagle'},{id:9,label:'Chapter 6 · Part 1',title:'Borneo Rainforest: The River',sub:'Free Bekan the Proboscis Monkey'},{id:10,label:'Chapter 6 · Part 2',title:'Borneo Rainforest: Great Ironwood',sub:'Free Oma the Orangutan'},{id:11,label:'Chapter 7 · Part 1',title:'Sulawesi: The Karst Caves',sub:'Free Tanduk the Anoa'},{id:12,label:'Chapter 7 · Part 2',title:'Sulawesi: Maleo Beach',sub:'Free Mala the Maleo'},{id:0,label:'Chapter 8 · Finale',title:'The Badai Kabut',sub:'Coming soon'}];
+const CHAPTERS=[{id:1,label:'Chapter 1',title:'The Whispering River',sub:'Free Tarsi the Tarsier'},{id:2,label:'Chapter 2',title:'The Orchid Canopy',sub:'Free Cendra the Bird-of-Paradise'},{id:3,label:'Chapter 3 · Part 1',title:'Volcano Isle: Ash Beach',sub:'Free Komo the Komodo'},{id:4,label:'Chapter 3 · Part 2',title:'Volcano Isle: Crater Ridge',sub:'Free Bara the Javan Rhino'},{id:5,label:'Chapter 4 · Part 1',title:'Coral Sea: The Reef',sub:'Free Duyu the Dugong'},{id:6,label:'Chapter 4 · Part 2',title:'Coral Sea: The Deep Blue',sub:'Free Bintang the Whale Shark'},{id:7,label:'Chapter 5 · Part 1',title:'Misty Mountains: Cloud Forest',sub:'Free Tutul the Javan Leopard'},{id:8,label:'Chapter 5 · Part 2',title:'Misty Mountains: Frozen Peak',sub:'Free Jaya the Javan Hawk-Eagle'},{id:9,label:'Chapter 6 · Part 1',title:'Borneo Rainforest: The River',sub:'Free Bekan the Proboscis Monkey'},{id:10,label:'Chapter 6 · Part 2',title:'Borneo Rainforest: Great Ironwood',sub:'Free Oma the Orangutan'},{id:11,label:'Chapter 7 · Part 1',title:'Sulawesi: The Karst Caves',sub:'Free Tanduk the Anoa'},{id:12,label:'Chapter 7 · Part 2',title:'Sulawesi: Maleo Beach',sub:'Free Mala the Maleo'},{id:13,label:'Chapter 8 · Finale',title:'The Badai Kabut',sub:'Calm the storm and bring Raja Kelabu home'}];
 function chOpen(id){return id===1||chFreed(id-1)||(G.unlocked||1)>=id;}
 function showChapters(){
   SCREEN='chapters';
@@ -2876,19 +2886,190 @@ CH[12]={n:12,label:'Chapter 7 · Part 2',name:'Sulawesi: Maleo Beach',guardian:'
     {who:'maleo',art:()=>ART.maleo(false),text:'Cluck-coo! I\'m free! Thank you, Rangers. I\'m Mala.'},
     {who:'maleo',text:'My gift is <b>Warm Nest</b>. I can warm up anything that has gone cold — even a lonely heart.'},
     {who:'maleo',art:ART.hornbill,text:'Twelve Guardians are free now. Only one is left: Raja Kelabu, in the Eye of the Storm. He is waiting for someone to remember him.'},
-    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 7 complete!</b> Twelve Guardians are free. The final chapter, <b>the Badai Kabut</b>, is coming soon…'}]};
+    {who:'narr',art:()=>ART.tree(false),text:'<b>Chapter 7 complete!</b> Twelve Guardians are free. The final chapter, <b>the Badai Kabut</b>, is now open in the chapter list!'}]};
+
+/* ================= CHAPTER 8 · FINALE: THE BADAI KABUT ================= */
+Object.assign(ART,{
+storm:(hp)=>{hp=hp==null?1:hp;const s=.6+.4*hp;return `<svg viewBox="0 0 200 140" class="stormsvg"><defs><radialGradient id="sg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#9aa3ad"/><stop offset=".7" stop-color="#5f6872"/><stop offset="1" stop-color="#3b424a"/></radialGradient></defs><g transform="translate(100 70) scale(${s}) translate(-100 -70)">${[[60,60,42],[100,48,50],[142,62,40],[80,86,40],[124,88,42]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#sg)"/>`).join('')}<path d="M70 70q30-30 60 0q-30 24-60 0z" fill="#2b3036" opacity=".55"/><ellipse cx="84" cy="68" rx="9" ry="${4+6*hp}" fill="#e3f2fd"/><ellipse cx="116" cy="68" rx="9" ry="${4+6*hp}" fill="#e3f2fd"/><circle cx="84" cy="70" r="3.5" fill="#263238"/><circle cx="116" cy="70" r="3.5" fill="#263238"/><path d="M86 92q14-8 28 0" stroke="#263238" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M78 98l-6 18 8-6-2 14M128 98l6 16-8-4 4 12" stroke="#fff59d" stroke-width="3" fill="none" opacity="${hp>.3?1:.3}"/></g></svg>`;},
+rajagold:(fz)=>{if(fz)return ART.hornbill();return `<svg viewBox="0 0 120 120"><path d="M70 64Q112 60 112 98Q90 92 74 80z" fill="#c62828"/><path d="M76 72Q106 72 108 94" stroke="#fdd835" stroke-width="5" fill="none"/><ellipse cx="60" cy="72" rx="24" ry="22" fill="#e53935"/><ellipse cx="56" cy="80" rx="14" ry="12" fill="#fff8e1"/><circle cx="48" cy="44" r="17" fill="#c62828"/><path d="M34 40Q8 44 6 60q16-4 30-10z" fill="#fdd835"/><path d="M34 34q-6-18 14-20q8 0 10 8q-10-2-24 12z" fill="#ff8f00"/><circle cx="50" cy="42" r="3.4" fill="#111"/><circle cx="51" cy="41" r="1.2" fill="#fff"/><path d="M52 92v16M64 92v16" stroke="#5d4037" stroke-width="4"/><path d="M28 24l4-8M40 18l2-9M52 18l4-8" stroke="#fdd835" stroke-width="3" stroke-linecap="round"/></svg>`;}
+});
+Object.assign(WHO,{rajagold:'Raja Kelabu',storm:'The Badai Kabut'});
+const GIFTS=[
+ {id:'eyes',g:'tarsi',ch:1,nm:'Night Eyes',fx:'Remove two wrong answers.'},
+ {id:'sky',g:'cendra',ch:2,nm:'Sky Dance',fx:'Skip a question with no penalty.'},
+ {id:'iron',g:'komo',ch:3,nm:'Iron Scales',fx:'Your next mistake does not help the storm.'},
+ {id:'stomp',g:'bara',ch:4,nm:'Mighty Stomp',fx:'Hit the storm for 25 right away.'},
+ {id:'heal',g:'dugong',ch:5,nm:'Healing Song',fx:'+15 seconds on the clock.'},
+ {id:'current',g:'shark',ch:6,nm:'Great Current',fx:'Your next right answer hits twice as hard.'},
+ {id:'paws',g:'leopard',ch:7,nm:'Silent Paws',fx:'Stop the clock for 10 seconds.'},
+ {id:'far',g:'eagle',ch:8,nm:'Far Sight',fx:'Show the right answer.'},
+ {id:'leap',g:'bekantan',ch:9,nm:'River Leap',fx:'Jump past a question and hit the storm for 10.'},
+ {id:'memory',g:'orangutan',ch:10,nm:'Forest Memory',fx:'Remember your partner\'s rune for the next Team Strike.'},
+ {id:'horns',g:'anoa',ch:11,nm:'Brave Horns',fx:'The storm cannot heal for the rest of this round.'},
+ {id:'nest',g:'maleo',ch:12,nm:'Warm Nest',fx:'+20 seconds on the clock.'}];
+const FIN_TIME=[90,105,120];
+function finState(){G.progress.fin=G.progress.fin||{stage:'gifts',round:0,att:0,gifts:[]};return G.progress.fin;}
+function finRune(role){return 10+(cyrb53(coopSeed()+'|rune|'+role)%90);}
+/* ---- quick battle questions (all multiple choice except Team Strike) ---- */
+function bq(r,round){
+  const nav=isNav();const N=(a)=>String(a);
+  const mk=(q,ans,c,skill,it)=>{const seen=new Set([String(ans)]);const o=[String(ans)];for(const x of c){if(o.length>=4)break;if(x==null||seen.has(String(x))||(typeof x==='number'&&x<0))continue;seen.add(String(x));o.push(String(x));}if(Number.isFinite(+ans))while(o.length<4){const v=String(+ans+o.length*3);if(!seen.has(v)){seen.add(v);o.push(v);}}return{q,ans:String(ans),opts:shuffle(o,r),skill,it};};
+  const fr=(a,b)=>`${a}/${b}`;
+  if(nav){const k=ri(r,0,3);
+    if(round===0){
+      if(k===0){const q=ri(r,2,6),m=ri(r,2,8),N0=q*m;return mk(`1/${q} of ${N0} = ?`,m,[m+1,m-1,N0-q,q],'frac','1/q of N');}
+      if(k===1){const a=ri(r,6,9),b=ri(r,6,9);return mk(`${a} × ${b} = ?`,a*b,[a*b+a,a*b-b,a*b+1,a*b-10],'mult','times');}
+      if(k===2){let p,q;for(;;){q=ri(r,2,6);p=ri(r,1,q-1);if(gcd(p,q)===1)break;}const m=ri(r,2,4);return mk(`Which is the same as ${fr(p,q)}?`,fr(p*m,q*m),[fr(p+m,q+m),fr(p*m,q),fr(p,q*m),fr(q*m,p*m)],'frac','equivalent');}
+      {const b=ri(r,2,6),d=b*2;const a=ri(r,1,b-1),c=ri(r,1,d-1);if(a*2===c)return bq(r,round);return mk(`Which is bigger: ${fr(a,b)} or ${fr(c,d)}?`,a*2>c?fr(a,b):fr(c,d),[a*2>c?fr(c,d):fr(a,b),'They are equal'],'frac','compare');}}
+    if(round===1){
+      if(k===0){let d,a,b;for(;;){d=ri(r,5,12);a=ri(r,1,d-1);b=ri(r,1,d-1);if(a+b<d)break;}const s=fsimp([a+b,d]);return mk(`${fr(a,d)} + ${fr(b,d)} = ?`,fr(s[0],s[1]),[fr(a+b,d*2),fr(a+b+1,d),fr(a*b,d),fr(s[0]+1,s[1])].filter(x=>x!==fr(a+b,d)||s[1]===d),'frac','add same');}
+      if(k===1){const a=ri(r,3,15),b=ri(r,2,12);return mk(`Perimeter of a ${a} m × ${b} m rectangle?`,2*(a+b),[a*b,a+b,2*a+b,2*(a+b)+2],'mult','perimeter');}
+      if(k===2){const d=ri(r,3,9),v=ri(r,4,12);return mk(`${d*v} ÷ ${d} = ?`,v,[v+1,v-1,d*v-d,v+d],'mult','divide');}
+      {const h=ri(r,2,5);return mk(`${h} hours = ? minutes`,60*h,[100*h,60*h+30,24*h,60*(h-1)],'time','hours-min');}}
+    if(k===0){let b,m,a,c;for(;;){b=ri(r,2,6);m=ri(r,2,3);a=ri(r,1,b-1);c=ri(r,1,b*m-1);if(gcd(a,b)===1&&a*m+c<b*m)break;}const s=fsimp([a*m+c,b*m]);return mk(`${fr(a,b)} + ${fr(c,b*m)} = ?`,fr(s[0],s[1]),[fr(a+c,b+b*m),fr(a+c,b*m),fr(s[0]+1,s[1]),fr(a*m+c,b)],'frac','add related');}
+    if(k===1){const a=ri(r,12,49),b=ri(r,3,9);return mk(`${a} × ${b} = ?`,a*b,[a*b+b,a*b-10,a*b+10,(a+1)*b],'mult','2d x 1d');}
+    if(k===2){let d,N0;for(;;){d=ri(r,3,9);N0=ri(r,20,80);if(N0%d)break;}return mk(`${N0} ÷ ${d} = ? remainder ${N0%d}`,Math.floor(N0/d),[Math.floor(N0/d)+1,Math.floor(N0/d)-1,N0%d],'mult','remainder');}
+    {const w=ri(r,2,9),d=ri(r,1,6);return mk(`${w} weeks and ${d} days = ? days`,7*w+d,[7*w,w+d,7*w+d+7,10*w+d],'time','weeks-days');}}
+  const k=ri(r,0,3);
+  if(round===0){
+    if(k===0){const a=ri(r,5,12),b=ri(r,3,9);return mk(`${a} + ${b} = ?`,a+b,[a+b+1,a+b-1,a+b+10],'add','add');}
+    if(k===1){const m=pick(r,[2,5,10]),a=ri(r,2,9);return mk(`${a} × ${m} = ?`,a*m,[a*m+m,a*m-m,a+m],'mult','times');}
+    if(k===2){const s=pick(r,[2,5,10]),a=ri(r,1,20);return mk(`What comes next? ${a}, ${a+s}, ${a+2*s}, ?`,a+3*s,[a+3*s+1,a+2*s+1,a+4*s],'pattern','next');}
+    {const n=ri(r,6,20);return mk(`Double ${n} = ?`,2*n,[2*n+1,n+2,2*n-2],'add','double');}}
+  if(round===1){
+    if(k===0){let a,b;for(;;){a=ri(r,15,68);b=ri(r,3,9);if(a%10+b>=10)break;}return mk(`${a} + ${b} = ?`,a+b,[a+b-10,a+b+1,a+b+10],'add','carry');}
+    if(k===1){const a=ri(r,20,50),b=ri(r,3,15);return mk(`${a} − ${b} = ?`,a-b,[a-b+1,a-b-1,a-b+10,a+b],'add','take away');}
+    if(k===2){const m=pick(r,[3,4]),a=ri(r,2,9);return mk(`${a} × ${m} = ?`,a*m,[a*m+m,a*m-m,a+m],'mult','times 3 4');}
+    {const h=ri(r,1,11),half=r()<.5;return mk(`The long hand points at ${half?6:12} and the short hand ${half?'is just past':'points at'} ${h}. What time is it?`,half?`half past ${h}`:`${h} o'clock`,half?[`half past ${hh(h+1)}`,`${h} o'clock`,`quarter past ${h}`]:[`half past ${h}`,`${hh(h+1)} o'clock`,`12 o'clock`],'time','clock');}}
+  if(k===0){let a,b;for(;;){a=ri(r,15,59);b=ri(r,15,39);if(a+b<=99&&a%10+b%10>=10)break;}return mk(`${a} + ${b} = ?`,a+b,[a+b-10,a+b+10,a+b+1],'add','2d+2d');}
+  if(k===1){let a,b;for(;;){a=ri(r,40,95);b=ri(r,12,35);if(a%10>=b%10)break;}return mk(`${a} − ${b} = ?`,a-b,[a-b+10,a-b-10,a-b+1],'add','2d-2d');}
+  if(k===2){const p=ri(r,2,8);return mk(`You pay Rp 10.000 for a mango that costs Rp ${p}.000. Your change?`,`Rp ${10-p}.000`,[`Rp ${11-p}.000`,`Rp ${p}.000`,`Rp ${Math.max(1,9-p)}.000`],'add','change');}
+  {const g=ri(r,3,6),e=pick(r,[3,4,5]);return mk(`${g} baskets with ${e} durians each. How many durians?`,g*e,[g+e,g*e+e,g*e-g],'mult','groups');}
+}
+/* ---- screens ---- */
+function showFinaleIntro(){
+  story([
+    {who:'narr',art:()=>ART.storm(1),text:'All twelve Guardians are free! Together they fly over the sea to the edge of the <b>Badai Kabut</b> — the great Grey Mist storm.'},
+    {who:'orangutan',text:'This storm is made of sadness, Rangers. We cannot beat it with anger. We calm it with what we know… and with friendship.'},
+    {who:'kancil',text:'The storm has <b>two sides</b>. The Navigator calms one side, the Swift calms the other. Sit together — you will need each other!'},
+    {who:'kancil',text:'Answer quickly to calm the storm. A wrong answer makes it a little stronger. If time runs out, you just try that round again — with new questions.'},
+    {who:'kancil',text:'First, choose <b>3 Guardian gifts</b> to take with you.'}
+  ],()=>{G.progress.intro=true;save();showFinale();},BG.night);
+}
+function showFinale(){
+  SCREEN='puzzle';if(W&&W.raf)cancelAnimationFrame(W.raf);
+  const F=finState();
+  if(F.stage==='gifts')return finGifts();
+  if(F.stage==='link')return teamLink(()=>{F.stage='battle';F.round=0;save();finBattle();},showChapters,'Badai Kabut · Team Link');
+  if(F.stage==='battle')return finInterlude(F.round);
+  if(F.stage==='remember')return finRemember();
+  return finCertificate();
+}
+function finGifts(){
+  const F=finState();const sel=new Set(F.gifts||[]);
+  const draw=()=>{shell('Choose 3 gifts','Chapter 8 · The Badai Kabut',`<div class="q card">Each gift can be used <b>once in every round</b>. Choose the <b>3</b> you think will help you most!</div><div class="giftgrid">${GIFTS.map(g=>{const ok=chFreed(g.ch);return `<button class="giftc ${sel.has(g.id)?'on':''} ${ok?'':'lock'}" data-g="${g.id}"><div class="ga">${ART[g.g](!ok)}</div><b>${g.nm}</b><span>${ok?g.fx:'Free this Guardian first'}</span></button>`;}).join('')}</div><button class="btn primary" id="go" ${sel.size===3?'':'disabled'}>Ready (${sel.size}/3) ▸</button>`,{bg:BG.night,cls:'night',onBack:showChapters});
+    $$('[data-g]').forEach(b=>b.onclick=()=>{const id=b.dataset.g,g=GIFTS.find(x=>x.id===id);if(!chFreed(g.ch)){toast('Free this Guardian first!');return;}if(sel.has(id))sel.delete(id);else if(sel.size<3)sel.add(id);else{toast('You can take only 3 gifts. Tap one to put it back.');return;}sfx('tap');draw();});
+    $('#go').onclick=()=>{if(sel.size!==3)return;F.gifts=[...sel];F.stage='link';save();sfx('good');showFinale();};};
+  draw();
+}
+function finInterlude(round){
+  const L=[[{who:'kancil',text:'<b>Round 1 of 3.</b> The edge of the storm! Get ready, Rangers.'}],[{who:'narr',art:()=>ART.storm(.6),text:'The storm is smaller now… but it is still angry and grey.'},{who:'kancil',text:'<b>Round 2 of 3.</b> The questions get harder. Help each other!'}],[{who:'narr',art:()=>ART.storm(.3),text:'Through the clouds you can see a calm place in the middle — the <b>Eye of the Storm</b>.'},{who:'kancil',text:'<b>Round 3 of 3.</b> The last round! Be brave!'}]][round];
+  story(L.concat([{who:'kancil',text:`When your partner is on this screen too, count <b>"1… 2… 3!"</b> together and both tap <b>Next</b>.`}]),()=>finBattle(),BG.night);
+}
+function finBattle(){
+  const F=finState();const round=F.round;const r=rng(cyrb53(`${sd()}|fin|${round}|${F.att}`));
+  const S={hp:100,t:FIN_TIME[round],qn:0,used:{},shield:false,double:false,freeze:0,noHeal:false,memory:false,cur:null,busy:false};
+  startPuzzle('final');window.__finS=S;
+  const myRune=finRune(G.role),theirRune=finRune(isNav()?'swift':'nav');
+  shell(`Storm · Round ${round+1} of 3`,isNav()?'🧭 Navigator side of the Badai Kabut':'⚡ Swift side of the Badai Kabut',`<div id="finb"><div class="fintop"><div class="finclock"><i id="ftb"></i></div><b id="ftt"></b></div>
+    <div class="finstorm"><div id="fst">${ART.storm(1)}</div><div class="hpbar"><i id="fhp"></i></div><div class="small center" style="color:#cfd8dc">Storm: <b id="fhpn">100</b> / 100</div><div id="fdmg" class="fdmg"></div></div>
+    <div class="runebox">🔮 Your rune for your partner: <b>${myRune}</b></div>
+    <div class="card q" id="fq"></div><div id="fa"></div>
+    <div class="giftrow">${F.gifts.map(id=>{const g=GIFTS.find(x=>x.id===id);return `<button class="gbtn" data-u="${id}"><span>${ART[g.g](false)}</span>${g.nm}</button>`;}).join('')}</div></div>`,{bg:'linear-gradient(180deg,#263238 0%,#37474f 60%,#455a64 100%)',cls:'night',onBack:()=>{clearInterval(S.iv);showChapters();}});
+  const hpUI=()=>{const h=Math.max(0,S.hp);$('#fhp').style.width=h+'%';$('#fhpn').textContent=Math.round(h);$('#fst').innerHTML=ART.storm(h/100);};
+  const tUI=()=>{$('#ftb').style.width=Math.max(0,S.t/FIN_TIME[round]*100)+'%';$('#ftt').textContent=`${Math.ceil(Math.max(0,S.t))} s${S.freeze>0?' ⏸':''}`;};
+  const pop=(txt,good)=>{const d=$('#fdmg');d.textContent=txt;d.className='fdmg '+(good?'good':'bad');void d.offsetWidth;d.classList.add('go');};
+  const hit=(dmg,txt)=>{S.hp-=dmg;pop(txt||('−'+dmg),true);$('#fst').classList.remove('shake');void $('#fst').offsetWidth;$('#fst').classList.add('shake');hpUI();if(S.hp<=0)win();};
+  const heal=()=>{if(S.noHeal){pop('🐃 No healing!',true);return;}if(S.shield){S.shield=false;pop('🛡️ Blocked!',true);return;}S.hp=Math.min(100,S.hp+10);pop('+10',false);hpUI();};
+  const next=()=>{if(S.hp<=0)return;S.qn++;S.cur=(S.qn%4===0)?{team:true}:bq(r,round);showQ();};
+  const showQ=()=>{const Q=S.cur;S.busy=false;
+    if(Q.team){$('#fq').innerHTML=`⚡ <b>TEAM STRIKE!</b> Ask your partner: <b>"What is your rune number?"</b> Type it to hit the storm hard!`;
+      if(S.memory){S.memory=false;$('#fa').innerHTML='<p class="center" style="color:#fff">🧡 Oma remembers your partner\'s rune…</p>';setTimeout(()=>{if(!$('#finb'))return;logA('team','final team strike',true);hit(S.double?60:30,'⚡ −'+(S.double?60:30));S.double=false;next();},900);return;}
+      numpad($('#fa'),{max:2,label:'Strike! ⚡',onSubmit:(v,clr)=>{if(+v===theirRune){logA('team','final team strike',true);sfx('good');const d=S.double?60:30;S.double=false;hit(d,'⚡ −'+d);next();}else{pzMiss('team','final team strike');sfx('bad');clr();heal();toast(+v===myRune?'That\'s YOUR rune! Ask your partner for theirs.':'Not the right rune. Ask your partner again!',2000);}}});return;}
+    $('#fq').innerHTML=Q.q;$('#fa').innerHTML=`<div class="choices fch">${Q.opts.map((o,i)=>`<button data-c="${i}">${o}</button>`).join('')}</div>`;
+    $$('#fa [data-c]').forEach(b=>b.onclick=()=>{if(S.busy)return;const o=Q.opts[+b.dataset.c];if(o===Q.ans){S.busy=true;logA(Q.skill,'final '+Q.it,true);sfx('good');b.classList.add('ok');const d=S.double?40:20;S.double=false;setTimeout(()=>{hit(d);next();},250);}else{logA(Q.skill,'final '+Q.it,false);sfx('bad');b.classList.add('no');b.disabled=true;heal();}});};
+  const use=id=>{if(S.used[id]||S.hp<=0)return;const Q=S.cur;const mc=Q&&!Q.team;
+    if((id==='eyes'||id==='far')&&!mc){toast('Use this gift on a normal question.',1500);return;}
+    if(id==='memory'&&Q&&Q.team){}
+    S.used[id]=true;$(`[data-u="${id}"]`).classList.add('used');sfx('sparkle');const g=GIFTS.find(x=>x.id===id);toast(`✨ ${g.nm}!`,1200);
+    if(id==='eyes'){let k=0;$$('#fa [data-c]').forEach(b=>{if(Q.opts[+b.dataset.c]!==Q.ans&&!b.disabled&&k<2){b.disabled=true;b.classList.add('no');k++;}});}
+    if(id==='far')$$('#fa [data-c]').forEach(b=>{if(Q.opts[+b.dataset.c]===Q.ans)b.classList.add('hint');});
+    if(id==='sky')next();
+    if(id==='iron')S.shield=true;
+    if(id==='stomp')hit(25,'🦏 −25');
+    if(id==='heal'){S.t+=15;tUI();}
+    if(id==='nest'){S.t+=20;tUI();}
+    if(id==='current')S.double=true;
+    if(id==='paws')S.freeze=10;
+    if(id==='leap'){hit(10,'🐒 −10');next();}
+    if(id==='memory'){S.memory=true;if(Q&&Q.team)showQ();}
+    if(id==='horns')S.noHeal=true;};
+  $$('[data-u]').forEach(b=>b.onclick=()=>use(b.dataset.u));
+  const win=()=>{clearInterval(S.iv);IN_PUZZLE=false;sfx('win');F.round++;F.att=0;if(F.round>=3){F.stage='remember';}save();
+    flash(true,F.round>=3?'Your side of the storm is calm!':`Round ${F.round} cleared! Your side of the storm is calmer.`,()=>{F.round>=3?finRemember():finInterlude(F.round);});};
+  const lose=()=>{clearInterval(S.iv);IN_PUZZLE=false;F.att++;save();sfx('bad');
+    story([{who:'narr',art:()=>ART.storm(1),text:'Oh no! The clock ran out and the storm grew back.'},{who:'kancil',text:'Take a deep breath, Rangers. Let\'s try this round again — with new questions. You can do it!'}],()=>finInterlude(round),BG.night);};
+  let last=Date.now();S.iv=setInterval(()=>{if(!$('#finb')){clearInterval(S.iv);return;}const now=Date.now(),dt=(now-last)/1000;last=now;if(S.freeze>0)S.freeze-=dt;else S.t-=dt;tUI();if(S.t<=0&&S.hp>0)lose();},100);
+  hpUI();tUI();next();
+}
+function finRemember(){
+  const F=finState();F.stage='remember';save();
+  const MEM=[['🎉','He called everyone to the Mountain Festival with a loud "KAAK! KAAK!"','KAAK! You… you remember my festival call?'],['🍈','He brought fruit to every Guardian on their birthday.','You remember the birthday fruit…'],['🌱','He planted many trees in Borneo by carrying fruit seeds.','The trees… yes, I planted them for everyone.'],['🌈','Long ago his feathers were bright red and gold.','Red and gold… I had almost forgotten myself.'],['🫱','In the old cave painting, he is in the middle of the circle.','In the middle… with all my friends.'],['🎁','He kept a present wrapped in leaves for every Guardian.','I kept them all, hoping someone would come.']];
+  story([
+    {who:'narr',art:ART.hornbill,text:'The storm grows quiet… In the calm Eye of the Storm, on a tiny island, sits a small grey hornbill.'},
+    {who:'hornbill',text:'You… came? Nobody ever comes. I thought everyone had forgotten me.'},
+    {who:'kancil',text:'Tell him what you remember about him, Ranger! Choose <b>3 memories</b>.'}
+  ],()=>{const picked=new Set();const draw=()=>{shell('Remember Raja','Chapter 8 · The Eye of the Storm',`<div class="q card">Tap <b>3 things you remember</b> about Raja Kelabu. Your partner will choose too!</div><div class="memgrid">${MEM.map((m,i)=>`<button class="memc ${picked.has(i)?'on':''}" data-m="${i}"><span>${m[0]}</span>${m[1]}</button>`).join('')}</div>`,{bg:BG.night,cls:'night',onBack:showChapters});
+      $$('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(picked.has(i))return;picked.add(i);sfx('sparkle');story([{who:'hornbill',text:MEM[i][2]}],()=>{if(picked.size>=3)final();else draw();},BG.night);});};
+    const final=()=>{shell('All together now!','Chapter 8 · The Eye of the Storm',`<div class="q card center" style="font-size:19px">Stand next to your partner.<br>Count <b>1… 2… 3…</b> and shout together:<div class="codebig" style="font-size:26px;margin:14px 0;letter-spacing:1px">"WE REMEMBER YOU, RAJA!"</div></div><button class="btn primary" id="sh">📣 We said it together!</button>`,{bg:BG.night,cls:'night',onBack:showChapters});
+      $('#sh').onclick=()=>{sfx('win');finEnding();};};
+    draw();},BG.night);
+}
+function finEnding(){
+  story([
+    {who:'narr',art:ART.hornbill,text:'Raja Kelabu\'s grey feathers begin to glow…'},
+    {who:'narr',art:()=>ART.rajagold(false),cls:'thaw',text:'…red… then gold! The last of the Grey Mist melts away into sunshine.'},
+    {who:'rajagold',text:'You remembered me. Thank you, Rangers. I don\'t feel cold any more.'},
+    {who:'orangutan',text:'Welcome back, old friend. His real name is <b>Raja Rangkong</b> — the Guardian who brings us all together.'},
+    {who:'maleo',text:'My Warm Nest gift is for you, Raja. Nobody will forget you again.'},
+    {who:'narr',art:()=>ART.tree(false),text:'All thirteen Guardians stand in a circle, holding hands and wings — just like the old cave painting.'},
+    {who:'rajagold',text:'KAAK! KAAK! Let\'s have the Mountain Festival again — every year, all together!'},
+    {who:'kancil',text:'You did it, Ranger {name}! You used your brains, your courage and your teamwork. Nusantara is safe. 🌏'}
+  ],()=>{const F=finState();F.stage='done';G.progress.tarsi=true;G.progress.done.final={stars:3};save();finCertificate();},BG.river);
+}
+function finCertificate(){
+  SCREEN='reward';IN_PUZZLE=false;
+  const cps=Object.assign({},G.cp||{});cps[G.chap||1]={progress:G.progress};
+  let feathers=0,treasures=0;Object.values(cps).forEach(b=>{const T=(b.progress&&b.progress.treasures)||{};feathers+=['f1','f2','f3'].filter(k=>T[k]).length;treasures+=Object.keys(T).length;});
+  const solved=(G.log||[]).filter(l=>l.o).length;const freed=[1,2,3,4,5,6,7,8,9,10,11,12,13].filter(chFreed).length;
+  app.innerHTML=`<div class="screen story" style="background:${BG.river}"><div class="cert"><div class="certh">🏅 Guardians of Nusantara 🏅</div><div class="small">This certifies that</div><div class="certn">Ranger ${esc(G.name)}</div><div>${isNav()?'🧭 Navigator':'⚡ Swift'}</div><p>calmed the <b>Badai Kabut</b> and helped free <b>all 13 Guardians</b> of Nusantara.</p><div class="certs"><div><b>${freed}</b><span>Guardians</span></div><div><b>${feathers}</b><span>Golden feathers</span></div><div><b>${treasures}</b><span>Treasures</span></div><div><b>${solved}</b><span>Right answers</span></div></div><div class="certg">${['tarsi','cendra','komo','bara','dugong','shark','leopard','eagle','bekantan','orangutan','anoa','maleo','rajagold'].map(k=>`<span>${ART[k](false)}</span>`).join('')}</div><div class="small">${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div></div>
+    <button class="btn primary" id="ch">Back to chapters ▸</button><p class="small center" style="color:#cfd8dc">Tip: play any chapter again with <b>New Game</b> for brand-new puzzles, or hunt for golden feathers you missed.</p></div>`;
+  $('#ch').onclick=showChapters;
+}
+
+CH[13]={n:13,label:'Chapter 8 · Finale',name:'The Badai Kabut',guardian:'Raja Kelabu',gArt:'rajagold',finale:true,map:WMAP12,style:'sula',beach:true,nodes:{nav:[],swift:[]},art:{nav:[],swift:[]},nn:{nav:[],swift:[]},intro:()=>showFinaleIntro(),clues:()=>[],hints:[],objective:()=>'Calm the Badai Kabut!',spots:FEATHER_SPOTS12,crates:()=>({vals:[],t:[0,1],expr:''}),sign:()=>'',mist:()=>'',guardTalk:'KAAK! KAAK!',gateName:'Eye of the Storm',gate:()=>showFinale()};
 
 /* ========== JOURNAL ========== */
 function showJournal(back){
   SCREEN='journal';const T=G.progress.treasures,Cl=G.progress.clues;
-  const HN=CHP().hints;const items=[['f1','🪶','Golden Feather',HN[0]],['f2','🪶','Golden Feather',HN[1]],['f3','🪶','Golden Feather',HN[2]],['riddle','🔮','Riddle Pearl','A stone that asks questions'],['shrine','💠','Crystal Pawn','A shrine for chess masters'],['twin','🍂','Silver Leaf','Two halves make one']];
+  const HN=CHP().hints||[];const items=CHP().finale?[]:[['f1','🪶','Golden Feather',HN[0]],['f2','🪶','Golden Feather',HN[1]],['f3','🪶','Golden Feather',HN[2]],['riddle','🔮','Riddle Pearl','A stone that asks questions'],['shrine','💠','Crystal Pawn','A shrine for chess masters'],['twin','🍂','Silver Leaf','Two halves make one']];
   const clues=CHP().clues();
   const n=items.filter(i=>T[i[0]]).length;
   app.innerHTML=`<div class="screen mapscreen"><div class="bar"><button class="iconbtn" id="bk">‹</button><div class="who">Ranger Journal<span>${esc(G.name)} · ${isNav()?'NAVIGATOR':'SWIFT'}</span></div></div>
-    <h3>💎 Secret treasures · ${CHP().label} (${n}/6)</h3><div class="jgrid">${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
-    <h3 style="margin-top:14px">🔍 My clues</h3>${clues.filter(c=>Cl[c[0]]).map(c=>`<div class="clue">${c[1]}</div>`).join('')||'<p class="small">No clues yet. Explore the map!</p>'}
-    <h3 style="margin-top:14px">🐾 Guardians freed (${[1,2,3,4,5,6,7,8,9,10,11,12].filter(chFreed).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>{const g=[['tarsi',1],['cendra',2],['komo',3],['bara',4],['dugong',5],['shark',6],['leopard',7],['eagle',8],['bekantan',9],['orangutan',10],['anoa',11],['maleo',12]][i];return g&&chFreed(g[1])?`<div style="background:#fdf6e3">${ART[g[0]](false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>';}).join('')}</div>
-    <p class="small">${[chFreed(1)?'Tarsi — Night Eyes.':'',chFreed(2)?'Cendra — Sky Dance.':'',chFreed(3)?'Komo — Iron Scales.':'',chFreed(4)?'Bara — Mighty Stomp.':'',chFreed(5)?'Duyu — Healing Song.':'',chFreed(6)?'Bintang — Great Current.':'',chFreed(7)?'Tutul — Silent Paws.':'',chFreed(8)?'Jaya — Far Sight.':'',chFreed(9)?'Bekan — River Leap.':'',chFreed(10)?'Oma — Forest Memory.':'',chFreed(11)?'Tanduk — Brave Horns.':'',chFreed(12)?'Mala — Warm Nest.':''].filter(Boolean).join(' ')}</p></div>`;
+    ${CHP().finale?'<h3>🌀 Chapter 8 · Finale</h3><p class="small">No treasures inside the storm — look for golden feathers in the other chapters!</p><div class="jgrid">':`<h3>💎 Secret treasures · ${CHP().label} (${n}/6)</h3><div class="jgrid">`}${items.map(([id,e,nm,h])=>T[id]?`<div class="jitem"><span class="e">${e}</span>${nm}</div>`:`<div class="jitem no"><span class="e">${e}</span>???<div class="small" style="font-weight:400">${h}</div></div>`).join('')}</div>
+    <h3 style="margin-top:14px">🔍 My clues</h3>${clues.filter(c=>Cl[c[0]]).map(c=>`<div class="clue">${c[1]}</div>`).join('')||(CHP().finale?'<p class="small">You remembered Raja Kelabu. That was the most important clue of all! 🧡</p>':'<p class="small">No clues yet. Explore the map!</p>')}
+    <h3 style="margin-top:14px">🐾 Guardians freed (${[1,2,3,4,5,6,7,8,9,10,11,12,13].filter(chFreed).length}/13)</h3><div class="guard">${Array.from({length:13},(_,i)=>{const g=[['tarsi',1],['cendra',2],['komo',3],['bara',4],['dugong',5],['shark',6],['leopard',7],['eagle',8],['bekantan',9],['orangutan',10],['anoa',11],['maleo',12],['rajagold',13]][i];return g&&chFreed(g[1])?`<div style="background:#fdf6e3">${ART[g[0]](false)}</div>`:i===12?'<div style="font-size:18px">🪶?</div>':'<div>?</div>';}).join('')}</div>
+    <p class="small">${[chFreed(1)?'Tarsi — Night Eyes.':'',chFreed(2)?'Cendra — Sky Dance.':'',chFreed(3)?'Komo — Iron Scales.':'',chFreed(4)?'Bara — Mighty Stomp.':'',chFreed(5)?'Duyu — Healing Song.':'',chFreed(6)?'Bintang — Great Current.':'',chFreed(7)?'Tutul — Silent Paws.':'',chFreed(8)?'Jaya — Far Sight.':'',chFreed(9)?'Bekan — River Leap.':'',chFreed(10)?'Oma — Forest Memory.':'',chFreed(11)?'Tanduk — Brave Horns.':'',chFreed(12)?'Mala — Warm Nest.':'',chFreed(13)?'Raja Rangkong — brings everyone together.':''].filter(Boolean).join(' ')}</p></div>`;
   $('#bk').onclick=back;
 }
 
@@ -2918,7 +3099,7 @@ function showParent(){
       <label>Role on this phone</label><select id="rl"><option value="nav" ${isNav()?'selected':''}>Navigator (older)</option><option value="swift" ${!isNav()?'selected':''}>Swift (younger)</option></select>
       <div class="small">Changing the role restarts Chapter 1 for this phone.</div><button class="btn green" id="sp">Save profile</button></div>
     <div class="card"><b>Reset</b><button class="btn ghost" id="rc">New Game with new puzzles (keeps report)</button><button class="btn danger" id="rx">Reset this phone completely</button></div>
-    <p class="small center">Guardians of Nusantara · prototype v0.10</p></div>`;
+    <p class="small center">Guardians of Nusantara · version 1.0</p></div>`;
   $('#bk').onclick=showTitle;
   $('#p15').onclick=()=>{G.daily.extra+=15;G.daily.up=false;G.daily.warned=false;save();toast('+15 minutes added');showParent();};
   $('#rd').onclick=()=>{G.daily.ok=false;save();toast('Duty check undone');showParent();};
